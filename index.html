@@ -3,37 +3,53 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <!-- JS-ის არსებობის მარკერი: .reveal ანიმაციები მხოლოდ მაშინ იმალება, თუ JS მუშაობს -->
+  <script>document.documentElement.classList.add("js");</script>
 
   <!-- ============ SEO / Meta ============ -->
-  <title>KEPLER DIGITAL INSTITUTE — განათლება, რისკ-კონსალტინგი, AI ავტომატიზაცია და კრეატივი</title>
-  <meta name="description" content="KEPLER DIGITAL INSTITUTE — ინტეგრირებული ეკოსისტემა: პროფესიული განათლება, ბიზნეს- და რისკ-კონსალტინგი, ოპერაციული / AI ავტომატიზაცია და კრეატიულ-მარკეტინგული სტუდია. Education · Business · Technology · Marketing." />
-  <meta name="keywords" content="Kepler, Kepler Digital Institute, განათლება, რისკ-კონსალტინგი, AML, Compliance, AI ავტომატიზაცია, მარკეტინგი, Creative Studio, Georgia" />
-  <meta name="theme-color" content="#070b14" />
+  <title>KEPLER DIGITAL INSTITUTE — განათლება, კონსალტინგი, AI და კრეატივი</title>
+  <meta name="description" content="KEPLER DIGITAL INSTITUTE — 9 მიმართულება ერთ ეკოსისტემაში: პროფესიული განათლება, რისკ- და ბიზნეს-კონსალტინგი, AI ავტომატიზაცია და კრეატიულ-მარკეტინგული სტუდია. Education · Business · Technology · Marketing." />
+  <meta name="keywords" content="Kepler, Kepler Digital Institute, პროფესიული განათლება, რისკ-კონსალტინგი, AML, Compliance, AI ავტომატიზაცია, ციფრული მარკეტინგი, Creative Studio, საქართველო" />
+  <meta name="theme-color" content="#060a14" />
+  <!-- ატვირთვის შემდეგ დაამატეთ: <link rel="canonical" href="https://USERNAME.github.io/REPO/" /> -->
 
-  <!-- ============ Open Graph ============ -->
+  <!-- ============ Open Graph / Twitter ============ -->
   <meta property="og:type" content="website" />
   <meta property="og:locale" content="ka_GE" />
   <meta property="og:site_name" content="KEPLER DIGITAL INSTITUTE" />
   <meta property="og:title" content="KEPLER DIGITAL INSTITUTE — Education · Business · Technology · Marketing" />
-  <meta property="og:description" content="პროფესიული განათლება, რისკ-კონსალტინგი, AI ავტომატიზაცია და კრეატიულ-მარკეტინგული სტუდია ერთ ეკოსისტემაში. Professional education, risk consulting, AI automation and creative studio." />
-  <!-- ატვირთეთ og-image.jpg (1200x630) და ჩაანაცვლეთ ბმული თქვენი GitHub Pages მისამართით -->
+  <meta property="og:description" content="განათლება, რისკ-კონსალტინგი, AI ავტომატიზაცია და კრეატიული სტუდია ერთ ეკოსისტემაში. Professional education, risk consulting, AI automation and creative studio." />
+  <!-- ატვირთეთ og-image.jpg (1200x630) და მოხსენით კომენტარი, ბმული ჩაანაცვლეთ თქვენი მისამართით -->
   <!-- <meta property="og:image" content="https://USERNAME.github.io/REPO/og-image.jpg" /> -->
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="KEPLER DIGITAL INSTITUTE" />
   <meta name="twitter:description" content="Education · Business · Technology · Marketing" />
 
-  <!-- ============ Fonts ============ -->
+  <!-- Favicon (inline SVG — ცალკე ფაილი არ სჭირდება) -->
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%238b5cf6'/%3E%3Cstop offset='1' stop-color='%2322d3ee'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='url(%23g)'/%3E%3Ctext x='32' y='45' font-family='Arial,sans-serif' font-weight='800' font-size='38' text-anchor='middle' fill='white'%3EK%3C/text%3E%3C/svg%3E" />
+
+  <!-- Structured data (Google-ისთვის) -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Organization",
+    "name": "KEPLER DIGITAL INSTITUTE",
+    "slogan": "Education · Business · Technology · Marketing",
+    "description": "პროფესიული განათლება, რისკ-კონსალტინგი, AI ავტომატიზაცია და კრეატიულ-მარკეტინგული სტუდია ერთ ეკოსისტემაში."
+  }
+  </script>
+
+  <!-- ============ Fonts (მხოლოდ საჭირო წონები) ============ -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Georgian:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Georgian:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" />
 
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
-  <!-- Accessibility: skip link -->
   <a class="skip-link" href="#main">მთავარ შინაარსზე გადასვლა</a>
 
-  <!-- Ambient background glows -->
+  <!-- Ambient background -->
   <div class="bg-glow bg-glow-1" aria-hidden="true"></div>
   <div class="bg-glow bg-glow-2" aria-hidden="true"></div>
   <div class="bg-grid" aria-hidden="true"></div>
@@ -45,10 +61,8 @@
         <span class="brand-mark">K</span>
         <span class="brand-text">
           <strong>KEPLER DIGITAL INSTITUTE</strong>
-          <!-- თითოეული სიტყვა nowrap-შია, რომ 'Business' აღარ გაიყოს -->
-          <small>
-            <span>Education</span> · <span>Business</span> · <span>Technology</span> · <span>Marketing</span>
-          </small>
+          <!-- თითოეული სიტყვა nowrap-შია, რომ 'Business' არ გაიყოს -->
+          <small><span>Education</span> · <span>Business</span> · <span>Technology</span> · <span>Marketing</span></small>
         </span>
       </a>
 
@@ -59,7 +73,7 @@
         <a href="#contact" class="btn btn-primary btn-sm nav-cta">კონსულტაცია</a>
       </nav>
 
-      <button class="burger" id="burgerBtn" aria-label="მენიუს გახსნა" aria-expanded="false" aria-controls="navMenu">
+      <button type="button" class="burger" id="burgerBtn" aria-label="მენიუს გახსნა" aria-expanded="false" aria-controls="navMenu">
         <span></span><span></span><span></span>
       </button>
     </div>
@@ -70,13 +84,14 @@
     <section class="hero">
       <div class="container hero-grid">
         <div class="hero-content">
-          <div class="badge"><i class="badge-dot" aria-hidden="true"></i>განახლებული მომსახურების პორტფელი</div>
-          <h1>KEPLER DIGITAL <span class="grad-text">INSTITUTE</span></h1>
+          <div class="badge">KEPLER DIGITAL INSTITUTE</div>
+          <h1>პროფესიული განათლება, რისკ-კონსალტინგი და <span class="grad-text">ბიზნეს-ავტომატიზაცია</span></h1>
           <p class="hero-sub">Education · Business · Technology · Marketing</p>
           <p class="hero-desc">
             ინტეგრირებული ეკოსისტემა, რომელიც აერთიანებს პროფესიულ განათლებას,
-            ბიზნეს- და რისკ-საკონსულტაციო სერვისებს, ოპერაციულ ავტომატიზაციასა
-            და თანამედროვე კრეატიულ-მარკეტინგულ გადაწყვეტილებებს.
+            ბიზნეს- და რისკ-საკონსულტაციო სერვისებს, ოპერაციულ ავტომატიზაციასა და
+            კრეატიულ-მარკეტინგულ გადაწყვეტილებებს — მკაფიო სტრუქტურით და პრაქტიკულ
+            შედეგზე ორიენტირებით.
           </p>
           <div class="hero-actions">
             <a href="#portfolio" class="btn btn-primary btn-lg">
@@ -86,7 +101,6 @@
             <a href="#business-model" class="btn btn-secondary btn-lg">ბიზნესმოდელი</a>
           </div>
 
-          <!-- Quick facts -->
           <dl class="hero-stats">
             <div><dt>9</dt><dd>მიმართულება</dd></div>
             <div><dt>3</dt><dd>სტრატეგიული საყრდენი</dd></div>
@@ -94,7 +108,7 @@
           </dl>
         </div>
 
-        <!-- Direction cards (jump to filtered portfolio) -->
+        <!-- Direction cards: ფილტრავენ პორტფელს და გადადიან მასზე -->
         <div class="hero-pillars">
           <button type="button" class="pillar-card glass tilt" data-jump="education">
             <span class="pillar-icon pi-edu" aria-hidden="true">
@@ -135,25 +149,117 @@
       </div>
     </section>
 
-    <!-- ================= Portfolio ================= -->
+    <!-- ================= Portfolio =================
+         ბარათები პირდაპირ HTML-შია (SEO + მუშაობს JS-ის გარეშეც);
+         script.js მხოლოდ აჩენს/მალავს მათ ფილტრის მიხედვით. -->
     <section class="section section-portfolio" id="portfolio">
       <div class="container">
         <div class="section-header">
-          <div>
-            <span class="eyebrow">01 — 09 მიმართულება</span>
-            <h2>განახლებული მომსახურების პორტფელი</h2>
+          <div class="section-heading">
+            <span class="eyebrow">სერვისები და მიმართულებები</span>
+            <h2>მომსახურების პორტფელი: 9 მიმართულება, 3 საყრდენი</h2>
+            <p class="section-lead">განათლება, საკონსულტაციო და საოპერაციო სერვისები, კრეატიულ-მარკეტინგული პროდუქტები — ინდივიდუალური და კორპორატიული სეგმენტებისთვის.</p>
           </div>
 
-          <!-- Category filter (cards are rendered by script.js) -->
           <div class="filter-bar" role="group" aria-label="მიმართულებების ფილტრი">
             <button type="button" class="filter-btn active" data-filter="all" aria-pressed="true">ყველა (9)</button>
-            <button type="button" class="filter-btn" data-filter="education" aria-pressed="false">Education</button>
-            <button type="button" class="filter-btn" data-filter="services" aria-pressed="false">Services</button>
-            <button type="button" class="filter-btn" data-filter="creative" aria-pressed="false">Creative</button>
+            <button type="button" class="filter-btn" data-filter="education" aria-pressed="false">Education (2)</button>
+            <button type="button" class="filter-btn" data-filter="services" aria-pressed="false">Services (5)</button>
+            <button type="button" class="filter-btn" data-filter="creative" aria-pressed="false">Creative (2)</button>
           </div>
         </div>
 
-        <div class="cards-grid" id="portfolioGrid" aria-live="polite"></div>
+        <p class="sr-only" id="filterStatus" role="status" aria-live="polite"></p>
+
+        <div class="cards-grid reveal" id="portfolioGrid">
+          <article class="service-card" data-category="education">
+            <div>
+              <div class="card-top"><span class="service-num">01</span><span class="category-pill pill-education">Education</span></div>
+              <h3>Kepler Academy</h3>
+              <p class="service-summary">ონლაინკურსები, პროფესიული განათლება და ტრენინგები.</p>
+            </div>
+          </article>
+
+          <article class="service-card" data-category="services">
+            <div>
+              <div class="card-top"><span class="service-num">02</span><span class="category-pill pill-services">Services</span></div>
+              <h3>Kepler Legal</h3>
+              <p class="service-summary">სამართლებრივი მხარდაჭერა და იურიდიული კონსულტაციები.</p>
+            </div>
+          </article>
+
+          <article class="service-card" data-category="services">
+            <div>
+              <div class="card-top"><span class="service-num">03</span><span class="category-pill pill-services">Services</span></div>
+              <h3>Kepler Contact Center</h3>
+              <p class="service-summary">ქოლცენტრი, მომხმარებელთა მომსახურება და გაყიდვების მხარდაჭერა.</p>
+            </div>
+          </article>
+
+          <article class="service-card" data-category="services">
+            <div>
+              <div class="card-top"><span class="service-num">04</span><span class="category-pill pill-services">Services</span></div>
+              <h3>Kepler Operational Risk</h3>
+              <p class="service-summary">საოპერაციო რისკები, RCSA, KRI, შიდა კონტროლი და ბიზნესუწყვეტობა.</p>
+            </div>
+          </article>
+
+          <article class="service-card" data-category="services">
+            <div>
+              <div class="card-top"><span class="service-num">05</span><span class="category-pill pill-services">Services</span></div>
+              <h3>Kepler AML &amp; Compliance</h3>
+              <p class="service-summary">AML/CFT, KYC/CDD, მონიტორინგი და შესაბამისობის მხარდაჭერა.</p>
+            </div>
+          </article>
+
+          <article class="service-card" data-category="services">
+            <div>
+              <div class="card-top"><span class="service-num">06</span><span class="category-pill pill-services">Services</span></div>
+              <h3>Kepler Business Solutions</h3>
+              <p class="service-summary">ბიზნესპროცესების ოპტიმიზაცია, აუთსორსინგი და ავტომატიზაცია.</p>
+            </div>
+          </article>
+
+          <article class="service-card" data-category="education">
+            <div>
+              <div class="card-top"><span class="service-num">07</span><span class="category-pill pill-education">Education</span></div>
+              <h3>Kepler Corporate</h3>
+              <p class="service-summary">კორპორაციული ტრენინგები და თანამშრომელთა განვითარება.</p>
+            </div>
+          </article>
+
+          <article class="service-card" data-category="creative">
+            <div>
+              <div class="card-top"><span class="service-num">08</span><span class="category-pill pill-creative">Creative</span></div>
+              <h3>Kepler Creative Studio</h3>
+              <p class="service-summary">კრეატიული პროდუქტები და ვიზუალური წარმოება:</p>
+            </div>
+            <ul class="sub-items">
+              <li>სოციალური მედიის კონტენტის შექმნა</li>
+              <li>ვიდეოპროდუქცია და მონტაჟი</li>
+              <li>AI-კონტენტის წარმოება</li>
+              <li>გრაფიკული დიზაინი</li>
+              <li>ბრენდინგი და ვიზუალური იდენტობა</li>
+              <li>სარეკლამო ვიდეორგოლები</li>
+            </ul>
+          </article>
+
+          <article class="service-card" data-category="creative">
+            <div>
+              <div class="card-top"><span class="service-num">09</span><span class="category-pill pill-creative">Creative</span></div>
+              <h3>Kepler Marketing</h3>
+              <p class="service-summary">მარკეტინგული სისტემები, ზრდა და ანალიტიკა:</p>
+            </div>
+            <ul class="sub-items">
+              <li>ციფრული მარკეტინგის სტრატეგია</li>
+              <li>სოციალური მედიის მართვა</li>
+              <li>Meta და Google რეკლამები</li>
+              <li>SEO და კონტენტმარკეტინგი</li>
+              <li>ლიდების გენერაცია</li>
+              <li>მარკეტინგული ანალიტიკა</li>
+            </ul>
+          </article>
+        </div>
       </div>
     </section>
 
@@ -162,12 +268,11 @@
       <div class="container">
         <div class="section-header center-header">
           <span class="eyebrow">სტრატეგიული არქიტექტურა</span>
-          <h2>როგორ უნდა გამოიყურებოდეს Kepler-ის ბიზნესმოდელი?</h2>
+          <h2>ბიზნესმოდელი: სამი საყრდენი, ერთი სისტემა</h2>
           <p class="section-lead">
-            სამი ძირითადი მიმართულება ქმნის მდგრად, ურთიერთგამაძლიერებელ მოდელს —
-            სადაც განათლება ქმნის ავტორიტეტსა და ლიდებს, სერვისები უზრუნველყოფს
-            მაღალი ღირებულების B2B კონტრაქტებს, ხოლო კრეატივი და მარკეტინგი
-            მასშტაბირებასა და მუდმივ მოთხოვნას ამუშავებს.
+            განათლება აძლიერებს ექსპერტიზას, სერვისები წყვეტს კრიტიკულ ბიზნესამოცანებს,
+            ხოლო კრეატივი და მარკეტინგი ზრდას მასშტაბირებს. სამივე მიმართულება ერთმანეთს
+            ავსებს და ქმნის მდგრად, გრძელვადიან ღირებულებას.
           </p>
         </div>
 
@@ -177,10 +282,10 @@
             <div class="model-top">
               <span class="model-tag">მიმართულება 01</span>
               <h3>Education</h3>
-              <p class="model-subtitle">ცოდნის გაყიდვა</p>
+              <p class="model-subtitle">ცოდნა და უნარები</p>
             </div>
             <p class="model-desc">
-              პრაქტიკული ცოდნისა და ექსპერტიზის მონეტიზაცია ინდივიდუალური და კორპორატიული სეგმენტებისთვის.
+              პრაქტიკული ცოდნა და ექსპერტიზა ინდივიდუალური და კორპორატიული სეგმენტებისთვის.
             </p>
             <ul class="model-list">
               <li>ონლაინკურსები, პროფესიული განათლება და ტრენინგები (Kepler Academy)</li>
@@ -195,7 +300,7 @@
             <div class="model-top">
               <span class="model-tag">მიმართულება 02</span>
               <h3>Services</h3>
-              <p class="model-subtitle">მომსახურების გაყიდვა</p>
+              <p class="model-subtitle">პროფესიონალური მომსახურება</p>
             </div>
             <p class="model-desc">
               კრიტიკული ბიზნეს-, სამართლებრივი, რისკ-, კომპლაენს- და საოპერაციო ამოცანების პროფესიონალური შესრულება.
@@ -215,7 +320,7 @@
             <div class="model-top">
               <span class="model-tag">მიმართულება 03</span>
               <h3>Creative</h3>
-              <p class="model-subtitle">კრეატიული პროდუქტები</p>
+              <p class="model-subtitle">კრეატივი და ზრდა</p>
             </div>
             <p class="model-desc">
               ვიზუალური, ვიდეო-, AI-კონტენტისა და მარკეტინგული პროდუქტების შექმნა და ზრდის მართვა.
@@ -234,13 +339,13 @@
     <section class="section contact-section" id="contact">
       <div class="container contact-box glass reveal">
         <div class="contact-intro">
-          <span class="eyebrow">თანამშრომლობა</span>
-          <h2>დავიწყოთ პროექტზე მუშაობა</h2>
-          <p>აირჩიე სასურველი მიმართულება ან სერვისი და გამოგვიგზავნე მოკლე მოთხოვნა. კონსულტაციას მალევე დაგიდგენთ.</p>
+          <span class="eyebrow">კონტაქტი</span>
+          <h2>კონსულტაციის მოთხოვნა</h2>
+          <p>აირჩიეთ სასურველი მიმართულება და მოკლედ აღწერეთ ამოცანა — ჩვენი გუნდი დაგიკავშირდებით.</p>
           <ul class="contact-points">
-            <li>უფასო საწყისი კონსულტაცია</li>
-            <li>პასუხი 1–2 სამუშაო დღეში</li>
             <li>ინდივიდუალური და კორპორატიული სეგმენტები</li>
+            <li>განათლებიდან რისკ-მენეჯმენტამდე და კრეატივამდე</li>
+            <li>ერთი საკონტაქტო წერტილი 9 მიმართულებისთვის</li>
           </ul>
         </div>
 
@@ -274,7 +379,9 @@
             <span>შეტყობინება</span>
             <textarea id="messageInput" name="message" rows="4" placeholder="მოკლედ აღწერეთ ამოცანა..."></textarea>
           </label>
-          <button type="submit" class="btn btn-primary btn-lg">მოთხოვნის გაგზავნა</button>
+          <!-- Honeypot: ადამიანი ვერ ხედავს, სპამბოტები ავსებენ -->
+          <input type="text" name="website" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true" />
+          <button type="submit" class="btn btn-primary btn-lg" id="submitBtn">მოთხოვნის გაგზავნა</button>
           <p class="form-status" id="formStatus" role="status" aria-live="polite"></p>
         </form>
       </div>
@@ -302,12 +409,12 @@
         </nav>
       </div>
       <div class="footer-bottom">
-        <p class="copyright">© <span id="year"></span> KEPLER DIGITAL INSTITUTE. ყველა უფლება დაცულია.</p>
+        <p class="copyright">© <span id="year">2026</span> KEPLER DIGITAL INSTITUTE. ყველა უფლება დაცულია.</p>
         <a href="#top" class="to-top">მაღლა ↑</a>
       </div>
     </div>
   </footer>
 
-  <script src="script.js"></script>
+  <script src="script.js" defer></script>
 </body>
 </html>
