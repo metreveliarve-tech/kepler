@@ -3,220 +3,308 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>KEPLER DIGITAL INSTITUTE — Education · Business · Technology · Marketing</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+Georgian:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <!-- ============ SEO / Meta ============ -->
+  <title>KEPLER DIGITAL INSTITUTE — განათლება, რისკ-კონსალტინგი, AI ავტომატიზაცია და კრეატივი</title>
+  <meta name="description" content="KEPLER DIGITAL INSTITUTE — ინტეგრირებული ეკოსისტემა: პროფესიული განათლება, ბიზნეს- და რისკ-კონსალტინგი, ოპერაციული / AI ავტომატიზაცია და კრეატიულ-მარკეტინგული სტუდია. Education · Business · Technology · Marketing." />
+  <meta name="keywords" content="Kepler, Kepler Digital Institute, განათლება, რისკ-კონსალტინგი, AML, Compliance, AI ავტომატიზაცია, მარკეტინგი, Creative Studio, Georgia" />
+  <meta name="theme-color" content="#070b14" />
+
+  <!-- ============ Open Graph ============ -->
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="ka_GE" />
+  <meta property="og:site_name" content="KEPLER DIGITAL INSTITUTE" />
+  <meta property="og:title" content="KEPLER DIGITAL INSTITUTE — Education · Business · Technology · Marketing" />
+  <meta property="og:description" content="პროფესიული განათლება, რისკ-კონსალტინგი, AI ავტომატიზაცია და კრეატიულ-მარკეტინგული სტუდია ერთ ეკოსისტემაში. Professional education, risk consulting, AI automation and creative studio." />
+  <!-- ატვირთეთ og-image.jpg (1200x630) და ჩაანაცვლეთ ბმული თქვენი GitHub Pages მისამართით -->
+  <!-- <meta property="og:image" content="https://USERNAME.github.io/REPO/og-image.jpg" /> -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="KEPLER DIGITAL INSTITUTE" />
+  <meta name="twitter:description" content="Education · Business · Technology · Marketing" />
+
+  <!-- ============ Fonts ============ -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Georgian:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
-  <div class="bg-glow bg-glow-1"></div>
-  <div class="bg-glow bg-glow-2"></div>
+  <!-- Accessibility: skip link -->
+  <a class="skip-link" href="#main">მთავარ შინაარსზე გადასვლა</a>
 
-  <!-- Header -->
+  <!-- Ambient background glows -->
+  <div class="bg-glow bg-glow-1" aria-hidden="true"></div>
+  <div class="bg-glow bg-glow-2" aria-hidden="true"></div>
+  <div class="bg-grid" aria-hidden="true"></div>
+
+  <!-- ================= Header ================= -->
   <header class="header" id="top">
     <div class="container nav-wrapper">
-      <a href="#top" class="brand">
+      <a href="#top" class="brand" aria-label="KEPLER DIGITAL INSTITUTE — მთავარი">
         <span class="brand-mark">K</span>
         <span class="brand-text">
           <strong>KEPLER DIGITAL INSTITUTE</strong>
-          <small>Education · Busin  ess · Technology · Marketing</small>
+          <!-- თითოეული სიტყვა nowrap-შია, რომ 'Business' აღარ გაიყოს -->
+          <small>
+            <span>Education</span> · <span>Business</span> · <span>Technology</span> · <span>Marketing</span>
+          </small>
         </span>
       </a>
 
-      <nav class="nav" id="navMenu">
+      <nav class="nav" id="navMenu" aria-label="მთავარი ნავიგაცია">
         <a href="#portfolio">პორტფელი</a>
         <a href="#business-model">ბიზნესმოდელი</a>
         <a href="#contact">კონტაქტი</a>
+        <a href="#contact" class="btn btn-primary btn-sm nav-cta">კონსულტაცია</a>
       </nav>
 
-      <button class="burger" id="burgerBtn" aria-label="მენიუ">
-        <span></span>
-        <span></span>
-        <span></span>
+      <button class="burger" id="burgerBtn" aria-label="მენიუს გახსნა" aria-expanded="false" aria-controls="navMenu">
+        <span></span><span></span><span></span>
       </button>
     </div>
   </header>
 
-  <!-- Hero Section -->
-  <section class="hero">
-    <div class="container hero-grid">
-      <div class="hero-content">
-        <div class="badge">განახლებული მომსახურების პორტფელი</div>
-        <h1>KEPLER DIGITAL <span>INSTITUTE</span></h1>
-        <p class="hero-sub">Education · Business · Technology · Marketing</p>
-        <p class="hero-desc">
-          ინტეგრირებული ეკოსისტემა, რომელიც აერთიანებს პროფესიულ განათლებას,
-          ბიზნეს- და რისკ-საკონსულტაციო სერვისებს, ოპერაციულ ავტომატიზაციასა
-          და თანამედროვე კრეატიულ-მარკეტინგულ გადაწყვეტილებებს.
-        </p>
-        <div class="hero-actions">
-          <a href="#portfolio" class="btn btn-primary">პორტფელის ნახვა</a>
-          <a href="#business-model" class="btn btn-secondary">ბიზნესმოდელი</a>
-        </div>
-      </div>
-
-      <div class="hero-pillars">
-        <div class="pillar-card" data-jump="education">
-          <span class="pillar-num">01</span>
-          <h3>Education</h3>
-          <p>ციფრული ინსტიტუტი</p>
-        </div>
-        <div class="pillar-card" data-jump="services">
-          <span class="pillar-num">02</span>
-          <h3>Services</h3>
-          <p>პროდუქტები ბიზნესისთვის</p>
-        </div>
-        <div class="pillar-card" data-jump="creative">
-          <span class="pillar-num">03</span>
-          <h3>Creative</h3>
-          <p>Kepler Creative Studio</p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- Portfolio Section -->
-  <section class="section" id="portfolio">
-    <div class="container">
-      <div class="section-header">
-        <div>
-          <span class="eyebrow">01 — 09 მიმართულება</span>
-          <h2>განახლებული მომსახურების პორტფელი</h2>
-        </div>
-
-        <div class="filter-bar" role="tablist" aria-label="მიმართულებების ფილტრი">
-          <button class="filter-btn active" data-filter="all">ყველა (9)</button>
-          <button class="filter-btn" data-filter="education">Education</button>
-          <button class="filter-btn" data-filter="services">Services</button>
-          <button class="filter-btn" data-filter="creative">Creative</button>
-        </div>
-      </div>
-
-      <div class="cards-grid" id="portfolioGrid"></div>
-    </div>
-  </section>
-
-  <!-- Business Model Section -->
-  <section class="section model-section" id="business-model">
-    <div class="container">
-      <div class="section-header center-header">
-        <span class="eyebrow">სტრატეგიული არქიტექტურა</span>
-        <h2>როგორ უნდა გამოიყურებოდეს Kepler-ის ბიზნესმოდელი?</h2>
-        <p class="section-lead">
-          სამი ძირითადი მიმართულება ქმნის მდგრად, ურთიერთგამაძლიერებელ მოდელს —
-          სადაც განათლება ქმნის ავტორიტეტსა და ლიდებს, სერვისები უზრუნველყოფს
-          მაღალი ღირებულების B2B კონტრაქტებს, ხოლო კრეატივი და მარკეტინგი
-          მასშტაბირებასა და მუდმივ მოთხოვნას ამუშავებს.
-        </p>
-      </div>
-
-      <div class="model-grid">
-        <!-- Education -->
-        <article class="model-card model-education">
-          <div class="model-top">
-            <span class="model-tag">მიმართულება 01</span>
-            <h3>Education</h3>
-            <p class="model-subtitle">ცოდნის გაყიდვა</p>
-          </div>
-          <p class="model-desc">
-            პრაქტიკული ცოდნისა და ექსპერტიზის მონეტიზაცია ინდივიდუალური და კორპორატიული სეგმენტებისთვის.
+  <main id="main">
+    <!-- ================= Hero ================= -->
+    <section class="hero">
+      <div class="container hero-grid">
+        <div class="hero-content">
+          <div class="badge"><i class="badge-dot" aria-hidden="true"></i>განახლებული მომსახურების პორტფელი</div>
+          <h1>KEPLER DIGITAL <span class="grad-text">INSTITUTE</span></h1>
+          <p class="hero-sub">Education · Business · Technology · Marketing</p>
+          <p class="hero-desc">
+            ინტეგრირებული ეკოსისტემა, რომელიც აერთიანებს პროფესიულ განათლებას,
+            ბიზნეს- და რისკ-საკონსულტაციო სერვისებს, ოპერაციულ ავტომატიზაციასა
+            და თანამედროვე კრეატიულ-მარკეტინგულ გადაწყვეტილებებს.
           </p>
-          <ul class="model-list">
-            <li>ონლაინკურსები, პროფესიული განათლება და ტრენინგები (Kepler Academy)</li>
-            <li>კორპორაციული ტრენინგები და თანამშრომელთა განვითარება (Kepler Corporate)</li>
-            <li>მოდულური პროგრამები, ვორქშოპები და B2B სასწავლო პაკეტები</li>
-          </ul>
-          <div class="model-footer">
-            <span>მოდული: 01, 07</span>
+          <div class="hero-actions">
+            <a href="#portfolio" class="btn btn-primary btn-lg">
+              <span>პორტფელის ნახვა</span>
+              <svg class="btn-arrow" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+            </a>
+            <a href="#business-model" class="btn btn-secondary btn-lg">ბიზნესმოდელი</a>
           </div>
-        </article>
 
-        <!-- Services -->
-        <article class="model-card model-services featured">
-          <div class="model-top">
-            <span class="model-tag">მიმართულება 02</span>
-            <h3>Services</h3>
-            <p class="model-subtitle">მომსახურების გაყიდვა</p>
-          </div>
-          <p class="model-desc">
-            კრიტიკული ბიზნეს-, სამართლებრივი, რისკ-, კომპლაენს- და საოპერაციო ამოცანების პროფესიონალური შესრულება.
-          </p>
-          <ul class="model-list">
-            <li>სამართლებრივი მხარდაჭერა და იურიდიული კონსულტაციები (Kepler Legal)</li>
-            <li>ქოლცენტრი, მომხმარებელთა მომსახურება და გაყიდვების მხარდაჭერა (Kepler Contact Center)</li>
-            <li>საოპერაციო რისკები — RCSA, KRI, შიდა კონტროლი და ბიზნესუწყვეტობა (Kepler Operational Risk)</li>
-            <li>AML/CFT, KYC/CDD, მონიტორინგი და შესაბამისობის მხარდაჭერა (Kepler AML & Compliance)</li>
-            <li>ბიზნესპროცესების ოპტიმიზაცია, აუთსორსინგი და ავტომატიზაცია (Kepler Business Solutions)</li>
-          </ul>
-          <div class="model-footer">
-            <span>მოდული: 02, 03, 04, 05, 06</span>
-          </div>
-        </article>
-
-        <!-- Creative -->
-        <article class="model-card model-creative">
-          <div class="model-top">
-            <span class="model-tag">მიმართულება 03</span>
-            <h3>Creative</h3>
-            <p class="model-subtitle">კრეატიული პროდუქტები</p>
-          </div>
-          <p class="model-desc">
-            ვიზუალური, ვიდეო-, AI-კონტენტისა და მარკეტინგული პროდუქტების შექმნა და ზრდის მართვა.
-          </p>
-          <ul class="model-list">
-            <li>სოციალური მედიის კონტენტი, ვიდეოპროდუქცია, მონტაჟი, AI-კონტენტი, გრაფიკული დიზაინი, ბრენდინგი და სარეკლამო ვიდეორგოლები (Kepler Creative Studio)</li>
-            <li>ციფრული მარკეტინგის სტრატეგია, SMM, Meta & Google რეკლამები, SEO, ლიდების გენერაცია და ანალიტიკა (Kepler Marketing)</li>
-          </ul>
-          <div class="model-footer">
-            <span>მოდული: 08, 09</span>
-          </div>
-        </article>
-      </div>
-    </div>
-  </section>
-
-  <!-- Contact / CTA Section -->
-  <section class="section contact-section" id="contact">
-    <div class="container contact-box">
-      <div>
-        <span class="eyebrow">თანამშრომლობა</span>
-        <h2>დავიწყოთ პროექტზე მუშაობა</h2>
-        <p>აირჩიე სასურველი მიმართულება ან სერვისი და გამოგვიგზავნე მოკლე მოთხოვნა.</p>
-      </div>
-
-      <form class="contact-form" id="inquiryForm">
-        <div class="form-row">
-          <input type="text" id="nameInput" placeholder="თქვენი სახელი და გვარი" required />
-          <input type="email" id="emailInput" placeholder="ელ. ფოსტა" required />
+          <!-- Quick facts -->
+          <dl class="hero-stats">
+            <div><dt>9</dt><dd>მიმართულება</dd></div>
+            <div><dt>3</dt><dd>სტრატეგიული საყრდენი</dd></div>
+            <div><dt>B2B + B2C</dt><dd>სეგმენტები</dd></div>
+          </dl>
         </div>
-        <select id="serviceSelect">
-          <option value="">აირჩიეთ მიმართულება / სერვისი</option>
-          <option>01. Kepler Academy</option>
-          <option>02. Kepler Legal</option>
-          <option>03. Kepler Contact Center</option>
-          <option>04. Kepler Operational Risk</option>
-          <option>05. Kepler AML & Compliance</option>
-          <option>06. Kepler Business Solutions</option>
-          <option>07. Kepler Corporate</option>
-          <option>08. Kepler Creative Studio</option>
-          <option>09. Kepler Marketing</option>
-        </select>
-        <textarea id="messageInput" rows="3" placeholder="მოკლედ აღწერეთ ამოცანა..."></textarea>
-        <button type="submit" class="btn btn-primary">მოთხოვნის გაგზავნა</button>
-        <p class="form-status" id="formStatus"></p>
-      </form>
-    </div>
-  </section>
 
-  <!-- Footer -->
+        <!-- Direction cards (jump to filtered portfolio) -->
+        <div class="hero-pillars">
+          <button type="button" class="pillar-card glass tilt" data-jump="education">
+            <span class="pillar-icon pi-edu" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10 12 5 2 10l10 5 10-5z"/><path d="M6 12v5c3 2 9 2 12 0v-5"/></svg>
+            </span>
+            <span class="pillar-body">
+              <span class="pillar-num">01</span>
+              <strong>Education</strong>
+              <span class="pillar-desc">ციფრული ინსტიტუტი</span>
+            </span>
+            <svg class="pillar-go" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg>
+          </button>
+
+          <button type="button" class="pillar-card glass tilt" data-jump="services">
+            <span class="pillar-icon pi-srv" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 4 6v6c0 4.5 3.2 7.8 8 9 4.8-1.2 8-4.5 8-9V6l-8-3z"/><path d="m9 12 2 2 4-4"/></svg>
+            </span>
+            <span class="pillar-body">
+              <span class="pillar-num">02</span>
+              <strong>Services</strong>
+              <span class="pillar-desc">პროდუქტები ბიზნესისთვის</span>
+            </span>
+            <svg class="pillar-go" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg>
+          </button>
+
+          <button type="button" class="pillar-card glass tilt" data-jump="creative">
+            <span class="pillar-icon pi-cre" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3 1.8 4.7L18.5 9.5l-4.7 1.8L12 16l-1.8-4.7L5.5 9.5l4.7-1.8L12 3z"/><path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8L19 15z"/></svg>
+            </span>
+            <span class="pillar-body">
+              <span class="pillar-num">03</span>
+              <strong>Creative</strong>
+              <span class="pillar-desc">Kepler Creative Studio</span>
+            </span>
+            <svg class="pillar-go" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= Portfolio ================= -->
+    <section class="section section-portfolio" id="portfolio">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="eyebrow">01 — 09 მიმართულება</span>
+            <h2>განახლებული მომსახურების პორტფელი</h2>
+          </div>
+
+          <!-- Category filter (cards are rendered by script.js) -->
+          <div class="filter-bar" role="group" aria-label="მიმართულებების ფილტრი">
+            <button type="button" class="filter-btn active" data-filter="all" aria-pressed="true">ყველა (9)</button>
+            <button type="button" class="filter-btn" data-filter="education" aria-pressed="false">Education</button>
+            <button type="button" class="filter-btn" data-filter="services" aria-pressed="false">Services</button>
+            <button type="button" class="filter-btn" data-filter="creative" aria-pressed="false">Creative</button>
+          </div>
+        </div>
+
+        <div class="cards-grid" id="portfolioGrid" aria-live="polite"></div>
+      </div>
+    </section>
+
+    <!-- ================= Business Model ================= -->
+    <section class="section model-section" id="business-model">
+      <div class="container">
+        <div class="section-header center-header">
+          <span class="eyebrow">სტრატეგიული არქიტექტურა</span>
+          <h2>როგორ უნდა გამოიყურებოდეს Kepler-ის ბიზნესმოდელი?</h2>
+          <p class="section-lead">
+            სამი ძირითადი მიმართულება ქმნის მდგრად, ურთიერთგამაძლიერებელ მოდელს —
+            სადაც განათლება ქმნის ავტორიტეტსა და ლიდებს, სერვისები უზრუნველყოფს
+            მაღალი ღირებულების B2B კონტრაქტებს, ხოლო კრეატივი და მარკეტინგი
+            მასშტაბირებასა და მუდმივ მოთხოვნას ამუშავებს.
+          </p>
+        </div>
+
+        <div class="model-grid">
+          <!-- Education -->
+          <article class="model-card glass model-education reveal">
+            <div class="model-top">
+              <span class="model-tag">მიმართულება 01</span>
+              <h3>Education</h3>
+              <p class="model-subtitle">ცოდნის გაყიდვა</p>
+            </div>
+            <p class="model-desc">
+              პრაქტიკული ცოდნისა და ექსპერტიზის მონეტიზაცია ინდივიდუალური და კორპორატიული სეგმენტებისთვის.
+            </p>
+            <ul class="model-list">
+              <li>ონლაინკურსები, პროფესიული განათლება და ტრენინგები (Kepler Academy)</li>
+              <li>კორპორაციული ტრენინგები და თანამშრომელთა განვითარება (Kepler Corporate)</li>
+              <li>მოდულური პროგრამები, ვორქშოპები და B2B სასწავლო პაკეტები</li>
+            </ul>
+            <div class="model-footer"><span>მოდული: 01, 07</span></div>
+          </article>
+
+          <!-- Services -->
+          <article class="model-card glass model-services featured reveal">
+            <div class="model-top">
+              <span class="model-tag">მიმართულება 02</span>
+              <h3>Services</h3>
+              <p class="model-subtitle">მომსახურების გაყიდვა</p>
+            </div>
+            <p class="model-desc">
+              კრიტიკული ბიზნეს-, სამართლებრივი, რისკ-, კომპლაენს- და საოპერაციო ამოცანების პროფესიონალური შესრულება.
+            </p>
+            <ul class="model-list">
+              <li>სამართლებრივი მხარდაჭერა და იურიდიული კონსულტაციები (Kepler Legal)</li>
+              <li>ქოლცენტრი, მომხმარებელთა მომსახურება და გაყიდვების მხარდაჭერა (Kepler Contact Center)</li>
+              <li>საოპერაციო რისკები — RCSA, KRI, შიდა კონტროლი და ბიზნესუწყვეტობა (Kepler Operational Risk)</li>
+              <li>AML/CFT, KYC/CDD, მონიტორინგი და შესაბამისობის მხარდაჭერა (Kepler AML &amp; Compliance)</li>
+              <li>ბიზნესპროცესების ოპტიმიზაცია, აუთსორსინგი და ავტომატიზაცია (Kepler Business Solutions)</li>
+            </ul>
+            <div class="model-footer"><span>მოდული: 02, 03, 04, 05, 06</span></div>
+          </article>
+
+          <!-- Creative -->
+          <article class="model-card glass model-creative reveal">
+            <div class="model-top">
+              <span class="model-tag">მიმართულება 03</span>
+              <h3>Creative</h3>
+              <p class="model-subtitle">კრეატიული პროდუქტები</p>
+            </div>
+            <p class="model-desc">
+              ვიზუალური, ვიდეო-, AI-კონტენტისა და მარკეტინგული პროდუქტების შექმნა და ზრდის მართვა.
+            </p>
+            <ul class="model-list">
+              <li>სოციალური მედიის კონტენტი, ვიდეოპროდუქცია, მონტაჟი, AI-კონტენტი, გრაფიკული დიზაინი, ბრენდინგი და სარეკლამო ვიდეორგოლები (Kepler Creative Studio)</li>
+              <li>ციფრული მარკეტინგის სტრატეგია, SMM, Meta &amp; Google რეკლამები, SEO, ლიდების გენერაცია და ანალიტიკა (Kepler Marketing)</li>
+            </ul>
+            <div class="model-footer"><span>მოდული: 08, 09</span></div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= Contact ================= -->
+    <section class="section contact-section" id="contact">
+      <div class="container contact-box glass reveal">
+        <div class="contact-intro">
+          <span class="eyebrow">თანამშრომლობა</span>
+          <h2>დავიწყოთ პროექტზე მუშაობა</h2>
+          <p>აირჩიე სასურველი მიმართულება ან სერვისი და გამოგვიგზავნე მოკლე მოთხოვნა. კონსულტაციას მალევე დაგიდგენთ.</p>
+          <ul class="contact-points">
+            <li>უფასო საწყისი კონსულტაცია</li>
+            <li>პასუხი 1–2 სამუშაო დღეში</li>
+            <li>ინდივიდუალური და კორპორატიული სეგმენტები</li>
+          </ul>
+        </div>
+
+        <form class="contact-form" id="inquiryForm" novalidate>
+          <div class="form-row">
+            <label class="field">
+              <span>სახელი და გვარი</span>
+              <input type="text" id="nameInput" name="name" placeholder="მაგ. გიორგი გიორგაძე" autocomplete="name" required />
+            </label>
+            <label class="field">
+              <span>ელ. ფოსტა</span>
+              <input type="email" id="emailInput" name="email" placeholder="name@company.com" autocomplete="email" required />
+            </label>
+          </div>
+          <label class="field">
+            <span>მიმართულება / სერვისი</span>
+            <select id="serviceSelect" name="service">
+              <option value="">აირჩიეთ მიმართულება / სერვისი</option>
+              <option>01. Kepler Academy</option>
+              <option>02. Kepler Legal</option>
+              <option>03. Kepler Contact Center</option>
+              <option>04. Kepler Operational Risk</option>
+              <option>05. Kepler AML &amp; Compliance</option>
+              <option>06. Kepler Business Solutions</option>
+              <option>07. Kepler Corporate</option>
+              <option>08. Kepler Creative Studio</option>
+              <option>09. Kepler Marketing</option>
+            </select>
+          </label>
+          <label class="field">
+            <span>შეტყობინება</span>
+            <textarea id="messageInput" name="message" rows="4" placeholder="მოკლედ აღწერეთ ამოცანა..."></textarea>
+          </label>
+          <button type="submit" class="btn btn-primary btn-lg">მოთხოვნის გაგზავნა</button>
+          <p class="form-status" id="formStatus" role="status" aria-live="polite"></p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <!-- ================= Footer ================= -->
   <footer class="footer">
-    <div class="container footer-inner">
-      <div>
-        <strong>KEPLER DIGITAL INSTITUTE</strong>
-        <p>Education · Business · Technology · Marketing</p>
+    <div class="container">
+      <div class="footer-top">
+        <div class="footer-brand">
+          <a href="#top" class="brand" aria-label="მთავარი">
+            <span class="brand-mark">K</span>
+            <span class="brand-text">
+              <strong>KEPLER DIGITAL INSTITUTE</strong>
+              <small><span>Education</span> · <span>Business</span> · <span>Technology</span> · <span>Marketing</span></small>
+            </span>
+          </a>
+          <p>პროფესიული განათლება, რისკ-კონსალტინგი, AI ავტომატიზაცია და კრეატიული სტუდია ერთ ეკოსისტემაში.</p>
+        </div>
+        <nav class="footer-nav" aria-label="ფუტერის ნავიგაცია">
+          <a href="#portfolio">პორტფელი</a>
+          <a href="#business-model">ბიზნესმოდელი</a>
+          <a href="#contact">კონტაქტი</a>
+        </nav>
       </div>
-      <p class="copyright">© <span id="year"></span> KEPLER DIGITAL INSTITUTE. ყველა უფლება დაცულია.</p>
+      <div class="footer-bottom">
+        <p class="copyright">© <span id="year"></span> KEPLER DIGITAL INSTITUTE. ყველა უფლება დაცულია.</p>
+        <a href="#top" class="to-top">მაღლა ↑</a>
+      </div>
     </div>
   </footer>
 
