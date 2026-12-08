@@ -168,3 +168,121 @@ inquiryForm.addEventListener("submit", async (e) => {
 
 /* ---------- 7. Footer year ---------- */
 document.getElementById("year").textContent = new Date().getFullYear();
+// KEPLER AI COURSE ASSISTANT WIDGET
+(() => {
+  const KEPLER_CHAT_ENDPOINT = "https://tark-vak100.metreveliarve.workers.dev/";
+  const WELCOME_MESSAGE =
+    "გამარჯობა! მე ვარ Kepler Digital Institute-ის AI მრჩეველი. დაგეხმარებით კურსის შერჩევაში, ფორმატისა და პირობების გარკვევაში ან კურსზე ჩაწერაში.";
+
+  const toggleBtn = document.getElementById("keplerChatToggle");
+  const panel = document.getElementById("keplerChatPanel");
+  const closeBtn = document.getElementById("keplerChatClose");
+  const clearBtn = document.getElementById("keplerChatClear");
+  const chipsContainer = document.getElementById("keplerChatChips");
+  const messagesEl = document.getElementById("keplerChatMessages");
+  const form = document.getElementById("keplerChatForm");
+  const input = document.getElementById("keplerChatInput");
+  const sendBtn = document.getElementById("keplerChatSend");
+  const contactLink = document.getElementById("keplerChatGoContact");
+
+  if (!toggleBtn || !panel || !messagesEl || !form || !input || !sendBtn) return;
+
+  let history = [];
+  let isSending = false;
+
+  function appendMessage(text, role, extraClass = "") {
+    const bubble = document.createElement("div");
+    bubble.className = `kepler-chat-msg kepler-chat-msg--${role}${extraClass ? ` ${extraClass}` : ""}`;
+    bubble.textContent = text;
+    messagesEl.appendChild(bubble);
+    messagesEl.scrollTop = messagesEl.scrollHeight;
+    return bubble;
+  }
+
+  function resetConversation() {
+    history = [];
+    messagesEl.innerHTML = "";
+    appendMessage(WELCOME_MESSAGE, "assistant");
+  }
+
+  function setOpen(open) {
+    panel.classList.toggle("is-open", open);
+    panel.setAttribute("aria-hidden", String(!open));
+    toggleBtn.setAttribute("aria-expanded", String(open));
+    if (open) {
+      if (messagesEl.children.length === 0) {
+        resetConversation();
+      }
+      setTimeout(() => input.focus(), 50);
+    }
+  }
+
+  async function sendMessage(rawText) {
+    const text = String(rawText || "").trim();
+    if (!text || isSending) return;
+
+    isSending = true;
+    sendBtn.disabled = true;
+    appendMessage(text, "user");
+
+    const typingBubble = appendMessage("ბეჭდავს...", "assistant", "kepler-chat-msg--status");
+
+    try {
+      const res = await fetch(KEPLER_CHAT_ENDPOINT, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          message: text,
+          history: history.slice(-8)
+        })
+      });
+
+      const data = await res.json().catch(() => ({}));
+      typingBubble.remove();
+
+      const replyText =
+        res.ok && data && typeof data.reply === "string" && data.reply.trim()
+          ? data.reply.trim()
+          : "პასუხის მიღება ვერ მოხერხდა. სცადეთ თავიდან ან გადადით განაცხადის ფორმაზე.";
+
+      appendMessage(replyText, "assistant");
+      history.push({ role: "user", text }, { role: "assistant", text: replyText });
+    } catch (_) {
+      typingBubble.remove();
+      appendMessage(
+        "კავშირის შეფერხება დაფიქსირდა. სცადეთ თავიდან ან შეავსეთ საკონტაქტო/ჩაწერის ფორმა.",
+        "assistant"
+      );
+    } finally {
+      isSending = false;
+      sendBtn.disabled = false;
+      input.focus();
+    }
+  }
+
+  toggleBtn.addEventListener("click", () => {
+    const willOpen = !panel.classList.contains("is-open");
+    setOpen(willOpen);
+  });
+
+  closeBtn?.addEventListener("click", () => setOpen(false));
+  clearBtn?.addEventListener("click", resetConversation);
+  contactLink?.addEventListener("click", () => setOpen(false));
+
+  chipsContainer?.addEventListener("click", (e) => {
+    const chip = e.target.closest(".kepler-chat-chip");
+    if (!chip) return;
+    const prompt = chip.getAttribute("data-prompt");
+    if (prompt) sendMessage(prompt);
+  });
+
+  form.addEventListener("submit", (e) => {
+    e.preventDefault();
+    const text = input.value.trim();
+    if (!text) return;
+    input.value = "";
+    sendMessage(text);
+  });
+
+  resetConversation();
+})();
