@@ -22,6 +22,75 @@
   }
   </script>
 </head>
+<!-- KEPLER AI COURSE ASSISTANT WIDGET -->
+  <button
+    id="keplerChatToggle"
+    class="kepler-chat-fab"
+    type="button"
+    aria-label="გახსენი AI კურსების მრჩეველი"
+    aria-expanded="false"
+  >
+    <span class="kepler-chat-fab-dot" aria-hidden="true"></span>
+    <span class="kepler-chat-fab-label">AI მრჩეველი</span>
+  </button>
+
+  <section
+    id="keplerChatPanel"
+    class="kepler-chat-panel"
+    aria-label="Kepler Digital Institute AI კურსების ასისტენტი"
+    aria-hidden="true"
+  >
+    <header class="kepler-chat-header">
+      <div>
+        <div class="kepler-chat-title">Kepler Course Advisor</div>
+        <div class="kepler-chat-subtitle">კურსების შერჩევა და კონსულტაცია</div>
+      </div>
+      <div class="kepler-chat-actions">
+        <button id="keplerChatClear" class="kepler-chat-icon-btn" type="button" title="საუბრის გასუფთავება">
+          გასუფთავება
+        </button>
+        <button id="keplerChatClose" class="kepler-chat-icon-btn" type="button" aria-label="ჩატის დახურვა">
+          ✕
+        </button>
+      </div>
+    </header>
+
+    <div id="keplerChatChips" class="kepler-chat-chips" role="group" aria-label="სწრაფი კითხვები">
+      <button class="kepler-chat-chip" type="button" data-prompt="რომელი კურსი შემეფერება დამწყებს ან პრაქტიკოსს?">
+        რომელი კურსი შემეფერება?
+      </button>
+      <button class="kepler-chat-chip" type="button" data-prompt="რა ფორმატითაა კურსები და როგორ ხდება ჩაწერა?">
+        ფორმატი და ჩაწერა
+      </button>
+      <button class="kepler-chat-chip" type="button" data-prompt="გაიცემა თუ არა სერტიფიკატი და რა შედეგი მექნება?">
+        სერტიფიკატი და შედეგი
+      </button>
+    </div>
+
+    <div id="keplerChatMessages" class="kepler-chat-messages" aria-live="polite"></div>
+
+    <div class="kepler-chat-footer-cta">
+      <a href="#contact" id="keplerChatGoContact" class="kepler-chat-contact-link">
+        კურსზე ჩაწერა / განაცხადი →
+      </a>
+    </div>
+
+    <form id="keplerChatForm" class="kepler-chat-form">
+      <input
+        id="keplerChatInput"
+        class="kepler-chat-input"
+        type="text"
+        name="message"
+        placeholder="დაწერეთ კითხვა კურსებზე..."
+        autocomplete="off"
+        maxlength="1200"
+        required
+      />
+      <button id="keplerChatSend" class="kepler-chat-send" type="submit">
+        გაგზავნა
+      </button>
+    </form>
+  </section>
 <body>
   <a class="skip-link" href="#main">შიგთავსზე გადასვლა</a>
   <div class="bg-glow bg-glow-1" aria-hidden="true"></div>
