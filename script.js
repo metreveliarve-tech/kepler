@@ -17,7 +17,7 @@ const CONFIG = {
 };
 
 /* ---------- 1. Portfolio filter ----------
-   ბარათები HTML-შია; აქ მხოლოდ ვაჩენთ/ვმალავთ [hidden] ატრიბუტით. */
+/* ---------- 1. Portfolio filter ---------- */
 const cards = document.querySelectorAll("#portfolioGrid .service-card");
 const filterBtns = document.querySelectorAll(".filter-btn");
 const pillarCards = document.querySelectorAll(".pillar-card");
@@ -35,7 +35,6 @@ function applyFilter(name) {
     const show = name === "all" || card.dataset.category === name;
     card.hidden = !show;
     if (show) {
-      // ანიმაციის გადატვირთვა + თანმიმდევრული შემოსვლა
       card.classList.remove("is-in");
       card.style.animationDelay = `${visible * 60}ms`;
       void card.offsetWidth;
@@ -44,38 +43,39 @@ function applyFilter(name) {
     }
   });
 
-  // ეკრანის წამკითხველისთვის მოკლე შეტყობინება (მთელი სია აღარ იკითხება თავიდან)
-  filterStatus.textContent = `ნაჩვენებია ${visible} მიმართულება`;
+  if (filterStatus) {
+    filterStatus.textContent = `ნაჩვენებია ${visible} მიმართულება`;
+  }
 }
 
 filterBtns.forEach((btn) => btn.addEventListener("click", () => applyFilter(btn.dataset.filter)));
 
-// Hero ბარათები: ფილტრი + გადასვლა პორტფელზე
 pillarCards.forEach((card) => {
   card.addEventListener("click", () => {
     applyFilter(card.dataset.jump);
-    document.getElementById("portfolio").scrollIntoView({ behavior: "smooth" });
+    document.getElementById("portfolio")?.scrollIntoView({ behavior: "smooth" });
   });
 });
 
 /* ---------- 3. Mobile menu ---------- */
-const burgerBtn = document.getElementById("burgerBtn");
-const navMenu = document.getElementById("navMenu");
+const burgerBtn = document.getElementById("burgerBtn") || document.getElementById("menuToggle");
+const navMenu = document.getElementById("navMenu") || document.getElementById("mainNav");
 
 function setMenu(open) {
+  if (!navMenu || !burgerBtn) return;
   navMenu.classList.toggle("open", open);
   burgerBtn.setAttribute("aria-expanded", String(open));
   burgerBtn.setAttribute("aria-label", open ? "მენიუს დახურვა" : "მენიუს გახსნა");
 }
 
-burgerBtn.addEventListener("click", () => setMenu(!navMenu.classList.contains("open")));
-navMenu.querySelectorAll("a").forEach((link) => link.addEventListener("click", () => setMenu(false)));
+burgerBtn?.addEventListener("click", () => setMenu(!navMenu?.classList.contains("open")));
+navMenu?.querySelectorAll("a").forEach((link) => link.addEventListener("click", () => setMenu(false)));
 document.addEventListener("keydown", (e) => { if (e.key === "Escape") setMenu(false); });
 window.addEventListener("resize", () => { if (window.innerWidth > 760) setMenu(false); });
 
 /* ---------- 4. Header state on scroll ---------- */
-const header = document.querySelector(".header");
-const onScroll = () => header.classList.toggle("scrolled", window.scrollY > 8);
+const header = document.querySelector(".header") || document.querySelector(".site-header");
+const onScroll = () => header?.classList.toggle("scrolled", window.scrollY > 8);
 window.addEventListener("scroll", onScroll, { passive: true });
 onScroll();
 
@@ -91,7 +91,6 @@ if ("IntersectionObserver" in window) {
         }
       });
     },
-    // threshold 0: მაღალი ელემენტი (მობილურზე ბარათების ბადე) აუცილებლად გამოჩნდება
     { threshold: 0, rootMargin: "0px 0px -8% 0px" }
   );
   revealEls.forEach((el) => io.observe(el));
@@ -102,39 +101,37 @@ if ("IntersectionObserver" in window) {
 /* ---------- 6. Contact form ---------- */
 const inquiryForm = document.getElementById("inquiryForm");
 const formStatus = document.getElementById("formStatus");
-const submitBtn = document.getElementById("submitBtn");
+const submitBtn = document.getElementById("submitBtn") || inquiryForm?.querySelector('button[type="submit"]');
 const nameEl = document.getElementById("nameInput");
 const emailEl = document.getElementById("emailInput");
 
 function setStatus(message, type) {
+  if (!formStatus) return;
   formStatus.textContent = message;
   formStatus.classList.toggle("error", type === "error");
 }
 
-[nameEl, emailEl].forEach((el) => el.addEventListener("input", () => el.classList.remove("invalid")));
+[nameEl, emailEl].forEach((el) => el?.addEventListener("input", () => el.classList.remove("invalid")));
 
-inquiryForm.addEventListener("submit", async (e) => {
+inquiryForm?.addEventListener("submit", async (e) => {
   e.preventDefault();
-
-  // Honeypot — თუ შევსებულია, სავარაუდოდ ბოტია
   if (inquiryForm.elements.website && inquiryForm.elements.website.value) return;
 
-  const name = nameEl.value.trim();
-  const email = emailEl.value.trim();
-  const service = document.getElementById("serviceSelect").value || "ზოგადი მოთხოვნა";
-  const message = document.getElementById("messageInput").value.trim();
+  const name = nameEl?.value.trim() || "";
+  const email = emailEl?.value.trim() || "";
+  const service = document.getElementById("serviceSelect")?.value || "ზოგადი მოთხოვნა";
+  const message = document.getElementById("messageInput")?.value.trim() || "";
 
   const emailOk = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
-  nameEl.classList.toggle("invalid", !name);
-  emailEl.classList.toggle("invalid", !emailOk);
+  nameEl?.classList.toggle("invalid", !name);
+  emailEl?.classList.toggle("invalid", !emailOk);
   if (!name || !emailOk) {
     setStatus("გთხოვთ, სწორად შეავსოთ სახელი და ელ. ფოსტა.", "error");
     return;
   }
 
-  // ვარიანტი 1: რეალური გაგზავნა endpoint-ზე
   if (CONFIG.FORM_ENDPOINT) {
-    submitBtn.disabled = true;
+    if (submitBtn) submitBtn.disabled = true;
     setStatus("იგზავნება...");
     try {
       const res = await fetch(CONFIG.FORM_ENDPOINT, {
@@ -148,12 +145,11 @@ inquiryForm.addEventListener("submit", async (e) => {
     } catch (err) {
       setStatus("გაგზავნა ვერ მოხერხდა. სცადეთ თავიდან ან მოგვწერეთ ელ. ფოსტით.", "error");
     } finally {
-      submitBtn.disabled = false;
+      if (submitBtn) submitBtn.disabled = false;
     }
     return;
   }
 
-  // ვარიანტი 2: mailto (ვიზიტორის ელ. ფოსტის აპლიკაცია)
   if (CONFIG.CONTACT_EMAIL) {
     const subject = encodeURIComponent(`კონსულტაციის მოთხოვნა — ${service}`);
     const body = encodeURIComponent(`სახელი: ${name}\nელ. ფოსტა: ${email}\nმიმართულება: ${service}\n\n${message}`);
@@ -162,17 +158,18 @@ inquiryForm.addEventListener("submit", async (e) => {
     return;
   }
 
-  // ვარიანტი 3: დემო — არაფერი იგზავნება და ამას პირდაპირ ვწერთ
   setStatus("დემო რეჟიმი: ფორმა ჯერ არ არის დაკავშირებული, მოთხოვნა არ გაიგზავნა. იხილეთ CONFIG script.js-ის თავში.", "error");
 });
 
 /* ---------- 7. Footer year ---------- */
-document.getElementById("year").textContent = new Date().getFullYear();
+const yearEl = document.getElementById("year");
+if (yearEl) yearEl.textContent = new Date().getFullYear();
+
 // KEPLER AI COURSE ASSISTANT WIDGET
 (() => {
   const KEPLER_CHAT_ENDPOINT = "https://tark-vak100.metreveliarve.workers.dev/";
   const WELCOME_MESSAGE =
-    "გამარჯობა! მე ვარ Kepler Digital Institute-ის AI მრჩეველი. დაგეხმარებით კურსის შერჩევაში, ფორმატისა და პირობების გარკვევაში ან კურსზე ჩაწერაში.";
+    "გამარჯობა! მე ვარ ტარკ-ვაკ100. დაგეხმარებით კურსის შერჩევაში, ფორმატისა და პირობების გარკვევაში ან კურსზე ჩაწერაში.";
 
   const toggleBtn = document.getElementById("keplerChatToggle");
   const panel = document.getElementById("keplerChatPanel");
