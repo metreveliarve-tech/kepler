@@ -3,585 +3,434 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#080d18">
-  <meta name="description" content="KEPLER DIGITAL INSTITUTE — პრაქტიკული ონლაინკურსები, ონლაინ გადახდა და ბანკის განვადება (BOG, TBC), დაცული სტუდენტის კაბინეტი, ბიზნესისა და რისკების კონსალტინგი, ტექნოლოგიები და მარკეტინგი.">
-  <meta property="og:title" content="KEPLER DIGITAL INSTITUTE — კურსები, ბიზნესი, ტექნოლოგიები და მარკეტინგი">
+  <meta name="theme-color" content="#ffffff">
+  <meta name="description" content="KEPLER ECOSYSTEM — პრაქტიკული ონლაინკურსები, ონლაინ გადახდა და ბანკის განვადება (BOG, TBC), დაცული პირადი სივრცე, კორპორაციული სერვისები და Kepler Creative Studio.">
+  <meta property="og:title" content="KEPLER ECOSYSTEM — Education · Business · Technology · Marketing">
   <meta property="og:description" content="პროფესიული ონლაინკურსები, ბიზნესის მხარდაჭერა და კრეატიული ზრდა. ონლაინ გადახდა და განვადება.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://keplerdigitalinstitute.com">
-  <title>KEPLER DIGITAL INSTITUTE — Education · Business · Technology · Marketing</title>
+  <title>KEPLER ECOSYSTEM — Education · Business · Technology · Marketing</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Georgian:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="style.css?v=202632">
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
     "@type": "EducationalOrganization",
-    "name": "KEPLER DIGITAL INSTITUTE",
+    "name": "KEPLER ECOSYSTEM",
     "url": "https://keplerdigitalinstitute.com",
     "description": "Education, Business, Technology and Marketing"
   }
   </script>
 </head>
 <body>
-  <a class="skip-link" href="#main">შიგთავსზე გადასვლა</a>
-  <div class="bg-glow bg-glow-1" aria-hidden="true"></div>
-  <div class="bg-glow bg-glow-2" aria-hidden="true"></div>
-  <div class="bg-grid" aria-hidden="true"></div>
+  <a class="skip-link" href="#main" data-i18n="skip">შიგთავსზე გადასვლა</a>
 
-  <!-- HEADER -->
+  <!-- HEADER (TBC STYLE) -->
   <header class="header" id="top">
     <div class="container nav-wrapper">
-      <a class="brand" href="#top" aria-label="Kepler Digital Institute — მთავარი">
-        <span class="brand-mark">K.</span>
-        <span class="brand-text">
-          <strong>KEPLER DIGITAL INSTITUTE</strong>
-          <small><span>Education</span> · <span>Business</span> · <span>Technology</span> · <span>Marketing</span></small>
-        </span>
-      </a>
+      <div class="header-left">
+        <a class="brand" href="#top" aria-label="Kepler Ecosystem — მთავარი">
+          <span class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 40 40" width="36" height="36" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <ellipse cx="20" cy="20" rx="16.5" ry="9.5" transform="rotate(-32 20 20)" stroke="#00ADEE" stroke-width="1.5" stroke-opacity="0.45"/>
+              <circle cx="20" cy="20" r="14.5" stroke="#00ADEE" stroke-width="1.35" stroke-dasharray="62 14" stroke-linecap="round"/>
+              <path d="M15.2 12.6v14.8M24.4 13l-8.2 7 8.8 7.4" stroke="#141719" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/>
+              <circle cx="31.8" cy="11.2" r="2.4" fill="#00ADEE"/>
+            </svg>
+          </span>
+          <span class="brand-text">
+            <strong>KEPLER <span class="brand-accent">ECOSYSTEM</span></strong>
+          </span>
+        </a>
 
-      <button class="burger" id="burgerBtn" type="button" aria-label="მენიუს გახსნა" aria-expanded="false" aria-controls="navMenu">
-        <span></span><span></span><span></span>
-      </button>
+        <nav class="nav" id="navMenu" aria-label="მთავარი ნავიგაცია">
+          <a class="nav-pill is-active" href="#courses" data-i18n="nav.education">განათლება</a>
+          <a class="nav-pill" href="#portfolio" data-nav-filter="corporate" data-i18n="nav.corporate">კორპორაციული სერვისები</a>
+          <a class="nav-pill" href="#portfolio" data-nav-filter="creative">KEPLER CREATIVE STUDIO</a>
+        </nav>
+      </div>
 
-      <nav class="nav" id="navMenu" aria-label="მთავარი ნავიგაცია">
-        <a href="#courses">კურსები</a>
-        <a href="#portfolio">პორტფელი</a>
-        <a href="#business-model">ბიზნესმოდელი</a>
-        <a href="#cabinet">კაბინეტი</a>
-        <a href="#contact">კონტაქტი</a>
-        <a class="btn btn-primary btn-sm nav-cta" href="#courses">კურსის შეძენა <span class="btn-arrow">↗</span></a>
-      </nav>
+      <div class="header-right">
+        <button class="nav-space-btn" id="openCabinetBtn" type="button" data-open-cabinet="true">
+          <svg class="nav-icon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="8" r="4"></circle>
+            <path d="M5 20a7 7 0 0 1 14 0"></path>
+          </svg>
+          <span data-i18n="nav.space">ჩემი სივრცე</span>
+        </button>
+
+        <div class="lang-switch" id="langSwitch">
+          <button class="nav-lang-btn" id="langToggleBtn" type="button" aria-haspopup="listbox" aria-expanded="false" aria-label="ენის არჩევა">
+            <svg class="nav-icon" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="9"></circle>
+              <path d="M3 12h18"></path>
+              <path d="M12 3a13.5 13.5 0 0 1 0 18"></path>
+              <path d="M12 3a13.5 13.5 0 0 0 0 18"></path>
+            </svg>
+            <span id="langCurrentLabel">ქარ</span>
+          </button>
+          <div class="lang-menu" id="langMenu" role="listbox" aria-label="ენები" hidden>
+            <button class="lang-option active" type="button" role="option" data-lang="ka" aria-selected="true">ქართული (ქარ)</button>
+            <button class="lang-option" type="button" role="option" data-lang="en" aria-selected="false">English (ENG)</button>
+          </div>
+        </div>
+      </div>
     </div>
   </header>
 
   <main id="main">
-    <!-- HERO -->
-    <section class="hero">
-      <div class="container hero-grid">
-        <div class="reveal">
-          <div class="badge">KEPLER ECOSYSTEM · KEPLERDIGITALINSTITUTE.COM</div>
-          <h1>პრაქტიკული ცოდნა და <span class="grad-text">გაზომვადი შედეგი.</span></h1>
-          <p class="hero-sub">EDUCATION · BUSINESS · TECHNOLOGY · MARKETING</p>
-          <p class="hero-desc">
-            Kepler Digital Institute აერთიანებს სერტიფიცირებულ ონლაინკურსებს, ბიზნესისა და რისკების კონსალტინგს, ოპერაციულ ავტომატიზაციასა და კრეატიულ მარკეტინგს. შეიძინე კურსი ონლაინ ან განვადებით და ისწავლე დაცულ სტუდენტის კაბინეტში.
-          </p>
-          <div class="hero-actions">
-            <a class="btn btn-primary btn-lg" href="#courses">კურსების ნახვა <span class="btn-arrow">↗</span></a>
-            <a class="btn btn-secondary btn-lg" href="#cabinet">სტუდენტის კაბინეტი</a>
+    <!-- HERO BANNER CAROUSEL (TBC STYLE) -->
+    <section class="hero-banner-section" aria-label="მთავარი შეთავაზებები">
+      <div class="container">
+        <div class="hero-carousel" id="heroCarousel">
+          <div class="hero-slides">
+            <article class="hero-slide hero-slide--1 is-active" data-slide="0">
+              <img class="hero-slide-bg" src="images/slide-1.jpg" alt="Kepler Digital Institute — პრაქტიკული ონლაინ განათლება" loading="eager">
+              <div class="hero-slide-content">
+                <span class="hero-kicker">KEPLER DIGITAL INSTITUTE</span>
+                <h1 data-i18n="slide1.title">პრაქტიკული ცოდნა და გაზომვადი შედეგი</h1>
+                <p data-i18n="slide1.desc">სერტიფიცირებული ონლაინკურსები დაცულ პირად სივრცეში — ონლაინ გადახდითა და ბანკის განვადებით.</p>
+                <a class="btn btn-primary" href="#courses" data-i18n="slide1.cta">ვრცლად</a>
+              </div>
+            </article>
+
+            <article class="hero-slide hero-slide--2" data-slide="1" hidden>
+              <img class="hero-slide-bg" src="images/slide-2.jpg" alt="ონლაინკურსები 0%-იანი განვადებით" loading="lazy">
+              <div class="hero-slide-content">
+                <span class="hero-kicker" data-i18n="slide2.kicker">0% განვადება · BOG &amp; TBC</span>
+                <h2 class="hero-slide-h1" data-i18n="slide2.title">შეიძინე კურსი ბარათით ან განვადებით</h2>
+                <p data-i18n="slide2.desc">საქართველოს ბანკისა და თიბისი ბანკის ონლაინ განვადება 3-დან 18 თვემდე, მომენტალური წვდომით.</p>
+                <a class="btn btn-primary" href="#courses" data-i18n="slide2.cta">კურსების არჩევა</a>
+              </div>
+            </article>
+
+            <article class="hero-slide hero-slide--3" data-slide="2" hidden>
+              <img class="hero-slide-bg" src="images/slide-3.jpg" alt="კორპორაციული სერვისები და Kepler Creative Studio" loading="lazy">
+              <div class="hero-slide-content">
+                <span class="hero-kicker">CORPORATE &amp; CREATIVE STUDIO</span>
+                <h2 class="hero-slide-h1" data-i18n="slide3.title">ბიზნესის მხარდაჭერა და AI კრეატივი</h2>
+                <p data-i18n="slide3.desc">AI ავტომატიზაცია, რისკები და შესაბამისობა, იურიდიული მხარდაჭერა და Kepler Creative Studio.</p>
+                <a class="btn btn-primary" href="#portfolio" data-i18n="slide3.cta">სერვისების ნახვა</a>
+              </div>
+            </article>
           </div>
-          <dl class="hero-stats">
-            <div><dt>04</dt><dd>პრაქტიკული კურსი</dd></div>
-            <div><dt>09</dt><dd>ბიზნეს სერვისი</dd></div>
-            <div><dt>2 ბანკი</dt><dd>ონლაინ განვადება</dd></div>
-            <div><dt>24/7</dt><dd>დაცული ვიდეო-კაბინეტი</dd></div>
-          </dl>
+
+          <div class="carousel-controls">
+            <button class="carousel-arrow" id="heroPrev" type="button" aria-label="წინა სლაიდი">‹</button>
+            <button class="carousel-arrow" id="heroNext" type="button" aria-label="შემდეგი სლაიდი">›</button>
+          </div>
         </div>
 
-        <div class="hero-pillars reveal" aria-label="Kepler-ის სამი ძირითადი მიმართულება">
-          <button class="pillar-card glass" type="button" data-jump="education">
-            <span class="pillar-icon pi-edu">01</span>
-            <span class="pillar-body">
-              <span class="pillar-num">EDUCATION</span>
-              <strong>ონლაინკურსები და აკადემია</strong>
-              <span class="pillar-desc">პრაქტიკული პროგრამები, დაცული კაბინეტი და სერტიფიკატი</span>
-            </span>
-            <span class="pillar-go" aria-hidden="true">↗</span>
-          </button>
-
-          <button class="pillar-card glass" type="button" data-jump="services">
-            <span class="pillar-icon pi-srv">02</span>
-            <span class="pillar-body">
-              <span class="pillar-num">SERVICES</span>
-              <strong>ბიზნესის მხარდაჭერა</strong>
-              <span class="pillar-desc">AML/CFT, საოპერაციო რისკები, იურიდიული და ოპერაციული სერვისები</span>
-            </span>
-            <span class="pillar-go" aria-hidden="true">↗</span>
-          </button>
-
-          <button class="pillar-card glass" type="button" data-jump="creative">
-            <span class="pillar-icon pi-cre">03</span>
-            <span class="pillar-body">
-              <span class="pillar-num">CREATIVE</span>
-              <strong>იდეები და ზრდა</strong>
-              <span class="pillar-desc">AI-კონტენტი, ვიდეოპროდუქცია და შედეგზე ორიენტირებული მარკეტინგი</span>
-            </span>
-            <span class="pillar-go" aria-hidden="true">↗</span>
-          </button>
+        <div class="carousel-bars" id="heroDots" role="tablist" aria-label="სლაიდების ნავიგაცია">
+          <button class="carousel-bar is-active" type="button" role="tab" aria-selected="true" data-slide-to="0" aria-label="სლაიდი 1"></button>
+          <button class="carousel-bar" type="button" role="tab" aria-selected="false" data-slide-to="1" aria-label="სლაიდი 2"></button>
+          <button class="carousel-bar" type="button" role="tab" aria-selected="false" data-slide-to="2" aria-label="სლაიდი 3"></button>
         </div>
       </div>
     </section>
 
-    <!-- COURSES CATALOG & SALES -->
-    <section class="section section-courses" id="courses">
+    <!-- PORTFOLIO / SERVICES RIGHT BELOW SLIDER -->
+    <section class="section portfolio-lead-section" id="portfolio">
       <div class="container">
         <div class="section-header reveal">
           <div class="section-heading">
-            <p class="eyebrow">01 — KEPLER ACADEMY · ონლაინკურსები</p>
-            <h2>შეიძინე კურსი და დაიწყე სწავლა დღესვე.</h2>
-            <p class="section-lead">
-              ყველა კურსი მოიცავს სტრუქტურირებულ ვიდეოგაკვეთილებს დაცულ კაბინეტში (გარე სტრიმინგ-პლატფორმაზე, ჩამოტვირთვის შეზღუდვით), პრაქტიკულ დავალებებსა და ორენოვან სერტიფიკატს.
-            </p>
-          </div>
-          <div class="payment-badges" aria-label="გადახდის და განვადების მეთოდები">
-            <span class="pay-pill">Visa / Mastercard</span>
-            <span class="pay-pill pay-pill-bog">საქართველოს ბანკი (BOG)</span>
-            <span class="pay-pill pay-pill-tbc">თიბისი ბანკი (TBC)</span>
-          </div>
-        </div>
-
-        <div class="courses-grid" id="coursesGrid">
-          <article class="course-card glass reveal">
-            <div class="course-top">
-              <span class="course-badge badge-popular">ყველაზე მოთხოვნადი</span>
-              <span class="course-meta">8 კვირა · 16 გაკვეთილი</span>
-            </div>
-            <h3>AI და ბიზნესპროცესების ავტომატიზაცია</h3>
-            <p class="course-desc">
-              ისწავლე ხელოვნური ინტელექტის პრაქტიკული გამოყენება ყოველდღიურ სამუშაოში, გაყიდვებში, ანალიტიკასა და ავტომატიზაციაში კოდის გარეშე.
-            </p>
-            <ul class="course-features">
-              <li>პრომპტ-ინჟინერია და AI სამუშაო ნაკადები</li>
-              <li>CRM, დოკუმენტაციისა და რეპორტინგის ავტომატიზაცია</li>
-              <li>დაცული ვიდეო-კაბინეტი + ორენოვანი სერტიფიკატი</li>
-            </ul>
-            <div class="course-pricing">
-              <div>
-                <span class="course-price">790 ₾</span>
-                <span class="course-installment">განვადებით 66 ₾/თვე-დან (BOG / TBC)</span>
-              </div>
-            </div>
-            <div class="course-actions">
-              <button class="btn btn-primary" type="button" data-buy-course="ai-automation">
-                ყიდვა / განვადება <span class="btn-arrow">↗</span>
-              </button>
-              <button class="btn btn-secondary btn-sm" type="button" data-preview-course="ai-automation">
-                კაბინეტის ნახვა
-              </button>
-            </div>
-          </article>
-
-          <article class="course-card glass reveal">
-            <div class="course-top">
-              <span class="course-badge badge-pro">სერტიფიცირებული</span>
-              <span class="course-meta">6 კვირა · 14 გაკვეთილი</span>
-            </div>
-            <h3>AML / CFT და კომპლაენსის პრაქტიკული კურსი</h3>
-            <p class="course-desc">
-              ფულის გათეთრების პრევენცია, KYC/CDD პროცედურები, საეჭვო ოპერაციების გამოვლენა და ეროვნული/საერთაშორისო სტანდარტების პრაქტიკული გამოყენება.
-            </p>
-            <ul class="course-features">
-              <li>რეალური საბანკო და ფინტექ ქეისების გარჩევა</li>
-              <li>შიდა პოლიტიკების, რისკ-მატრიცისა და ანგარიშგების შაბლონები</li>
-              <li>დაცული ვიდეო-კაბინეტი + ორენოვანი სერტიფიკატი</li>
-            </ul>
-            <div class="course-pricing">
-              <div>
-                <span class="course-price">890 ₾</span>
-                <span class="course-installment">განვადებით 75 ₾/თვე-დან (BOG / TBC)</span>
-              </div>
-            </div>
-            <div class="course-actions">
-              <button class="btn btn-primary" type="button" data-buy-course="aml-compliance">
-                ყიდვა / განვადება <span class="btn-arrow">↗</span>
-              </button>
-              <button class="btn btn-secondary btn-sm" type="button" data-preview-course="aml-compliance">
-                კაბინეტის ნახვა
-              </button>
-            </div>
-          </article>
-
-          <article class="course-card glass reveal">
-            <div class="course-top">
-              <span class="course-badge badge-pro">პრაქტიკული</span>
-              <span class="course-meta">6 კვირა · 12 გაკვეთილი</span>
-            </div>
-            <h3>საოპერაციო რისკების მართვა და შიდა კონტროლი</h3>
-            <p class="course-desc">
-              რისკების იდენტიფიცირება, RCSA მეთოდოლოგია, ინციდენტების მართვა და შიდა კონტროლის გამართვა ფინანსური და კორპორაციული გუნდებისთვის.
-            </p>
-            <ul class="course-features">
-              <li>რისკების რუკისა და KRI ინდიკატორების აწყობა</li>
-              <li>ბიზნესის უწყვეტობისა და შიდა აუდიტის პრაქტიკა</li>
-              <li>დაცული ვიდეო-კაბინეტი + ორენოვანი სერტიფიკატი</li>
-            </ul>
-            <div class="course-pricing">
-              <div>
-                <span class="course-price">850 ₾</span>
-                <span class="course-installment">განვადებით 71 ₾/თვე-დან (BOG / TBC)</span>
-              </div>
-            </div>
-            <div class="course-actions">
-              <button class="btn btn-primary" type="button" data-buy-course="operational-risk">
-                ყიდვა / განვადება <span class="btn-arrow">↗</span>
-              </button>
-              <button class="btn btn-secondary btn-sm" type="button" data-preview-course="operational-risk">
-                კაბინეტის ნახვა
-              </button>
-            </div>
-          </article>
-
-          <article class="course-card glass reveal">
-            <div class="course-top">
-              <span class="course-badge badge-new">განახლებული პროგრამა</span>
-              <span class="course-meta">8 კვირა · 18 გაკვეთილი</span>
-            </div>
-            <h3>ციფრული მარკეტინგი, Meta/Google Ads &amp; AI კონტენტი</h3>
-            <p class="course-desc">
-              სრული ციფრული გაყიდვების ძაბრის აწყობა: სარეკლამო კამპანიები, ანალიტიკა, კონვერსიის ოპტიმიზაცია და AI-ვიზუალური/ვიდეო კონტენტის შექმნა.
-            </p>
-            <ul class="course-features">
-              <li>Meta Ads, Google Ads და გაყიდვების ანალიტიკა</li>
-              <li>AI ვიზუალების, სცენარებისა და რეკლამის წარმოება</li>
-              <li>დაცული ვიდეო-კაბინეტი + პორტფოლიოს პროექტი</li>
-            </ul>
-            <div class="course-pricing">
-              <div>
-                <span class="course-price">740 ₾</span>
-                <span class="course-installment">განვადებით 62 ₾/თვე-დან (BOG / TBC)</span>
-              </div>
-            </div>
-            <div class="course-actions">
-              <button class="btn btn-primary" type="button" data-buy-course="digital-marketing">
-                ყიდვა / განვადება <span class="btn-arrow">↗</span>
-              </button>
-              <button class="btn btn-secondary btn-sm" type="button" data-preview-course="digital-marketing">
-                კაბინეტის ნახვა
-              </button>
-            </div>
-          </article>
-        </div>
-
-        <div class="trust-strip glass reveal" aria-label="კურსის უპირატესობები">
-          <div class="trust-item">
-            <strong>ონლაინ გადახდა</strong>
-            <span>Visa, Mastercard, Apple Pay და Google Pay — მომენტალური წვდომა</span>
-          </div>
-          <div class="trust-item">
-            <strong>განვადება 2+ ბანკში</strong>
-            <span>საქართველოს ბანკი (BOG) და თიბისი ბანკი (TBC) — 3-დან 18 თვემდე</span>
-          </div>
-          <div class="trust-item">
-            <strong>დაცული ვიდეო-სტრიმინგი</strong>
-            <span>ვიდეოები განთავსებულია დაცულ გარე პლატფორმაზე ჩამოტვირთვის გარეშე</span>
-          </div>
-          <div class="trust-item">
-            <strong>ორენოვანი სერტიფიკატი</strong>
-            <span>კურსის დასრულების შემდეგ გაიცემა ვერიფიცირებული სერტიფიკატი</span>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- PORTFOLIO -->
-    <section class="section section-portfolio" id="portfolio">
-      <div class="container">
-        <div class="section-header reveal">
-          <div class="section-heading">
-            <p class="eyebrow">02 — ჩვენი პორტფელი</p>
-            <h2>ექსპერტიზა, რომელიც მოქმედებაში გადადის.</h2>
-            <p class="section-lead">შეარჩიე მიმართულება და აღმოაჩინე, როგორ შეგვიძლია შენი ინდივიდუალური ან კორპორაციული მიზნების მხარდაჭერა.</p>
+            <p class="eyebrow" data-i18n="portfolio.eyebrow">სერვისები და პორტფელი</p>
+            <h2 data-i18n="portfolio.title">ბიზნესის ოპტიმიზაცია, ტექნოლოგიები და პრაქტიკული განათლება.</h2>
+            <p class="section-lead" data-i18n="portfolio.lead">შეარჩიე მიმართულება და აღმოაჩინე, როგორ ვეხმარებით კომპანიებს ხარჯების ოპტიმიზაციასა და ზრდაში — იმავე პრაქტიკულ გამოცდილებას კი სასწავლო პროგრამებით გაწვდით.</p>
           </div>
 
           <div class="filter-bar" role="group" aria-label="მომსახურებების ფილტრი">
-            <button class="filter-btn active" type="button" data-filter="all" aria-pressed="true">ყველა (09)</button>
-            <button class="filter-btn" type="button" data-filter="education" aria-pressed="false">Education</button>
-            <button class="filter-btn" type="button" data-filter="services" aria-pressed="false">Services</button>
-            <button class="filter-btn" type="button" data-filter="creative" aria-pressed="false">Creative</button>
+            <button class="filter-btn active" type="button" data-filter="all" aria-pressed="true" data-i18n="filter.all">ყველა (06)</button>
+            <button class="filter-btn" type="button" data-filter="tech" aria-pressed="false" data-i18n="filter.tech">AI &amp; Tech</button>
+            <button class="filter-btn" type="button" data-filter="operations" aria-pressed="false" data-i18n="filter.operations">ოპერაციები</button>
+            <button class="filter-btn" type="button" data-filter="risk" aria-pressed="false" data-i18n="filter.risk">რისკები და სამართალი</button>
+            <button class="filter-btn" type="button" data-filter="creative" aria-pressed="false" data-i18n="filter.creative">მარკეტინგი</button>
+            <button class="filter-btn" type="button" data-filter="education" aria-pressed="false" data-i18n="filter.education">განათლება</button>
           </div>
         </div>
 
         <p class="sr-only" id="filterStatus" aria-live="polite"></p>
 
         <div class="cards-grid" id="portfolioGrid">
-          <article class="service-card" data-category="education">
+          <article class="service-card" data-category="tech" data-group="corporate">
             <div>
-              <div class="card-top"><span class="service-num">01</span><span class="category-pill pill-education">Education</span></div>
-              <h3>Kepler Academy</h3>
-              <p class="service-summary">პრაქტიკული ონლაინკურსები და პროფესიული განათლება თანამედროვე უნარების ასათვისებლად.</p>
-            </div>
-            <div class="card-bottom">
-              <ul class="sub-items">
-                <li>პრაქტიკაზე დაფუძნებული სასწავლო მოდულები</li>
-                <li>დაცული სტუდენტის კაბინეტი და მენტორობა</li>
+              <div class="card-top"><span class="service-num">01</span><span class="category-pill pill-tech" data-i18n="pill.tech">AI &amp; Tech</span></div>
+              <h3 data-i18n="p1.title">ტექნოლოგიები, AI და ციფრული ტრანსფორმაცია</h3>
+              <ul class="sub-items sub-items--plain">
+                <li data-i18n="p1.i1">ბიზნესპროცესების ციფრული ტრანსფორმაცია და სამუშაო ნაკადების (workflows) ავტომატიზაცია</li>
+                <li data-i18n="p1.i2">ბიზნესზე მორგებული AI ინსტრუმენტებისა და ასისტენტების დანერგვა</li>
+                <li data-i18n="p1.i3">კონკრეტულად კომპანიის მონაცემებსა და ამოცანებზე შექმნილი LLM მოდელების ინტეგრაცია</li>
+                <li data-i18n="p1.i4">TECH გუნდების დატვირთვისა და ხარჯების ოპტიმიზაცია</li>
+                <li data-i18n="p1.i5">მონაცემთა მართვა, რეპორტინგის ავტომატიზაცია და ანალიტიკა</li>
               </ul>
-              <button class="card-action-link" type="button" data-select-service="Kepler Academy">კონსულტაციის მოთხოვნა →</button>
             </div>
           </article>
 
-          <article class="service-card" data-category="education">
+          <article class="service-card" data-category="operations" data-group="corporate">
             <div>
-              <div class="card-top"><span class="service-num">02</span><span class="category-pill pill-education">Education</span></div>
-              <h3>Kepler Corporate</h3>
-              <p class="service-summary">კორპორაციული ტრენინგები და გუნდების გადამზადება კომპანიის სპეციფიკურ საჭიროებებზე.</p>
-            </div>
-            <div class="card-bottom">
-              <ul class="sub-items">
-                <li>ინდივიდუალურად მორგებული სასწავლო პროგრამები</li>
-                <li>ინტენსიური ვორქშოპები გუნდებისთვის</li>
+              <div class="card-top"><span class="service-num">02</span><span class="category-pill pill-support" data-i18n="pill.support">CX &amp; სერვისი</span></div>
+              <h3 data-i18n="p2.title">მომხმარებელთა მომსახურება, ქოლცენტრი და ჩატი</h3>
+              <ul class="sub-items sub-items--plain">
+                <li data-i18n="p2.i1">ქოლცენტრისა და ჩატის თანამშრომლების რესურსების, ცვლებისა და დატვირთვის ოპტიმიზაცია</li>
+                <li data-i18n="p2.i2">AI/LLM ბოტებისა და ადამიანური მხარდაჭერის ჰიბრიდული მოდელის გამართვა</li>
+                <li data-i18n="p2.i3">კომუნიკაციის სტანდარტების, სკრიპტების, SLA-ებისა და ხარისხის კონტროლის დანერგვა</li>
               </ul>
-              <button class="card-action-link" type="button" data-select-service="Kepler Corporate">კონსულტაციის მოთხოვნა →</button>
             </div>
           </article>
 
-          <article class="service-card" data-category="services">
+          <article class="service-card" data-category="risk" data-group="corporate">
             <div>
-              <div class="card-top"><span class="service-num">03</span><span class="category-pill pill-services">Services</span></div>
-              <h3>Kepler Operational Risk</h3>
-              <p class="service-summary">საოპერაციო რისკების იდენტიფიცირება, შეფასება და შიდა კონტროლის სისტემების გამართვა.</p>
-            </div>
-            <div class="card-bottom">
-              <ul class="sub-items">
-                <li>რისკების რუკა და კონტროლის მექანიზმები</li>
-                <li>რეგულაციებთან შესაბამისობის პროცესები</li>
+              <div class="card-top"><span class="service-num">03</span><span class="category-pill pill-risk" data-i18n="pill.risk">Risk &amp; Legal</span></div>
+              <h3 data-i18n="p3.title">რისკები, შესაბამისობა და იურიდიული მიმართულება</h3>
+              <ul class="sub-items sub-items--plain">
+                <li data-i18n="p3.i1">საოპერაციო რისკების მართვა და შიდა კონტროლის სისტემები</li>
+                <li data-i18n="p3.i2">AML/CFT და რეგულაციებთან შესაბამისობის (Compliance) პროცესების ოპტიმიზაცია</li>
+                <li data-i18n="p3.i3">იურიდიული მხარდაჭერა, ხელშეკრულებები და სამართლებრივი დანახარჯების შემცირება</li>
               </ul>
-              <button class="card-action-link" type="button" data-select-service="Kepler Operational Risk">კონსულტაციის მოთხოვნა →</button>
             </div>
           </article>
 
-          <article class="service-card" data-category="services">
+          <article class="service-card" data-category="operations" data-group="corporate">
             <div>
-              <div class="card-top"><span class="service-num">04</span><span class="category-pill pill-services">Services</span></div>
-              <h3>Kepler AML &amp; Compliance</h3>
-              <p class="service-summary">ფულის გათეთრების წინააღმდეგ ბრძოლის (AML/CFT) და შესაბამისობის სრული მხარდაჭერა.</p>
-            </div>
-            <div class="card-bottom">
-              <ul class="sub-items">
-                <li>შიდა პოლიტიკებისა და პროცედურების შემუშავება</li>
-                <li>კომპლაენს-აუდიტი და კონსულტაცია</li>
+              <div class="card-top"><span class="service-num">04</span><span class="category-pill pill-operations" data-i18n="pill.operations">ოპერაციები</span></div>
+              <h3 data-i18n="p4.title">ადმინისტრაციული და საოპერაციო რესურსები</h3>
+              <ul class="sub-items sub-items--plain">
+                <li data-i18n="p4.i1">ადმინისტრაციული და ბექ-ოფისის რესურსების ოპტიმიზაცია</li>
+                <li data-i18n="p4.i2">დოკუმენტბრუნვისა და რუტინული ოპერაციების გამარტივება</li>
               </ul>
-              <button class="card-action-link" type="button" data-select-service="Kepler AML & Compliance">კონსულტაციის მოთხოვნა →</button>
-            </div>
-          </article>
-
-          <article class="service-card" data-category="services">
-            <div>
-              <div class="card-top"><span class="service-num">05</span><span class="category-pill pill-services">Services</span></div>
-              <h3>Kepler Legal</h3>
-              <p class="service-summary">ბიზნესის სამართლებრივი მხარდაჭერა, ხელშეკრულებების მომზადება და რისკების პრევენცია.</p>
-            </div>
-            <div class="card-bottom">
-              <ul class="sub-items">
-                <li>კორპორაციული და სახელშეკრულებო სამართალი</li>
-                <li>სამართლებრივი ექსპერტიზა და დოკუმენტაცია</li>
-              </ul>
-              <button class="card-action-link" type="button" data-select-service="Kepler Legal">კონსულტაციის მოთხოვნა →</button>
-            </div>
-          </article>
-
-          <article class="service-card" data-category="services">
-            <div>
-              <div class="card-top"><span class="service-num">06</span><span class="category-pill pill-services">Services</span></div>
-              <h3>Kepler Business Solutions</h3>
-              <p class="service-summary">ბიზნესპროცესების ოპტიმიზაცია, ციფრული ტრანსფორმაცია და სამუშაო ნაკადების ავტომატიზაცია.</p>
-            </div>
-            <div class="card-bottom">
-              <ul class="sub-items">
-                <li>AI და ოპერაციული ავტომატიზაციის დანერგვა</li>
-                <li>ეფექტურობის ზრდა და ხარჯების ოპტიმიზაცია</li>
-              </ul>
-              <button class="card-action-link" type="button" data-select-service="Kepler Business Solutions">კონსულტაციის მოთხოვნა →</button>
-            </div>
-          </article>
-
-          <article class="service-card" data-category="services">
-            <div>
-              <div class="card-top"><span class="service-num">07</span><span class="category-pill pill-services">Services</span></div>
-              <h3>Kepler Contact Center</h3>
-              <p class="service-summary">მომხმარებელთა მომსახურების, ქოლცენტრისა და გაყიდვების ოპერაციული მხარდაჭერა.</p>
-            </div>
-            <div class="card-bottom">
-              <ul class="sub-items">
-                <li>მომხმარებელთან კომუნიკაციის სტანდარტები</li>
-                <li>გაყიდვების მხარდაჭერა და ლიდების დამუშავება</li>
-              </ul>
-              <button class="card-action-link" type="button" data-select-service="Kepler Contact Center">კონსულტაციის მოთხოვნა →</button>
             </div>
           </article>
 
           <article class="service-card" data-category="creative">
             <div>
-              <div class="card-top"><span class="service-num">08</span><span class="category-pill pill-creative">Creative</span></div>
-              <h3>Kepler Creative Studio</h3>
-              <p class="service-summary">ვიდეოპროდუქცია, AI-კონტენტი, გრაფიკული დიზაინი და ბრენდის ვიზუალური იდენტობა.</p>
-            </div>
-            <div class="card-bottom">
-              <ul class="sub-items">
-                <li>ვიდეოგადაღება, მონტაჟი და AI-ვიზუალები</li>
-                <li>ბრენდინგი და საკომუნიკაციო დიზაინი</li>
+              <div class="card-top"><span class="service-num">05</span><span class="category-pill pill-creative" data-i18n="pill.creative">Marketing</span></div>
+              <h3 data-i18n="p5.title">მარკეტინგი და ზრდა</h3>
+              <ul class="sub-items sub-items--plain">
+                <li data-i18n="p5.i1">მარკეტინგული დანახარჯების ოპტიმიზაცია, კონტენტი, ვიდეოპროდუქცია და ციფრული კამპანიები</li>
               </ul>
-              <button class="card-action-link" type="button" data-select-service="Kepler Creative Studio">კონსულტაციის მოთხოვნა →</button>
             </div>
           </article>
 
-          <article class="service-card" data-category="creative">
+          <article class="service-card" data-category="education">
             <div>
-              <div class="card-top"><span class="service-num">09</span><span class="category-pill pill-creative">Creative</span></div>
-              <h3>Kepler Marketing</h3>
-              <p class="service-summary">ციფრული მარკეტინგი, სოციალური მედიის მართვა და გაზომვადი სარეკლამო კამპანიები.</p>
+              <div class="card-top"><span class="service-num">06</span><span class="category-pill pill-education" data-i18n="pill.education">Education</span></div>
+              <h3 data-i18n="p6.title">პრაქტიკული განათლება და სასწავლო პროგრამები</h3>
+              <ul class="sub-items sub-items--plain">
+                <li data-i18n="p6.i1">რეალურ გამოცდილებაზე დაფუძნებული კურსები, ტრენინგები და ვორქშოპები</li>
+                <li data-i18n="p6.i2">0%-იანი ონლაინ განვადება</li>
+              </ul>
+              <div class="bank-logos-mini" aria-label="განვადების პარტნიორი ბანკები">
+                <span class="bank-mini-badge bank-mini-tbc" title="თიბისი ბანკი">
+                  <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true">
+                    <path d="M12 2.4 21.4 19a1.1 1.1 0 0 1-.95 1.65H3.55A1.1 1.1 0 0 1 2.6 19L12 2.4Z" fill="#00ADEE"/>
+                    <path d="M12 6.8v7.1m0 0-5.4 4.1m5.4-4.1 5.4 4.1" stroke="#ffffff" stroke-width="1.8" stroke-linecap="round"/>
+                  </svg>
+                  <span>TBC</span>
+                </span>
+                <span class="bank-mini-badge bank-mini-bog" title="საქართველოს ბანკი">
+                  <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true">
+                    <circle cx="12" cy="12" r="10" fill="#FF6000"/>
+                    <path d="M8.4 16.2c.6-2.4 2.1-3.8 3.6-3.8s3 1.4 3.6 3.8M12 6.4l1.5 2.4-1.5 2.2-1.5-2.2L12 6.4Z" fill="none" stroke="#ffffff" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"/>
+                  </svg>
+                  <span>BOG</span>
+                </span>
+              </div>
             </div>
             <div class="card-bottom">
-              <ul class="sub-items">
-                <li>Meta &amp; Google რეკლამები, SEO და ანალიტიკა</li>
-                <li>კონტენტ-სტრატეგია და ბრენდის ზრდა</li>
-              </ul>
-              <button class="card-action-link" type="button" data-select-service="Kepler Marketing">კონსულტაციის მოთხოვნა →</button>
+              <a class="card-action-link" href="#courses" data-i18n="portfolio.catalog">→ სასერტიფიკაციო პროგრამების კატალოგი</a>
             </div>
           </article>
         </div>
+
       </div>
     </section>
 
-    <!-- BUSINESS MODEL -->
-    <section class="section model-section" id="business-model">
+    <!-- COURSES CATALOG & POPULAR COURSES SLIDER -->
+    <section class="section section-alt" id="courses">
       <div class="container">
-        <div class="section-header center-header reveal">
-          <p class="eyebrow">03 — სტრატეგიული არქიტექტურა</p>
-          <h2>ერთი ეკოსისტემა. სამი ძლიერი მიმართულება.</h2>
-          <p class="section-lead">განათლება ქმნის ცოდნასა და ნდობას, სერვისები ეხმარება ბიზნესს რთული ამოცანების გადაჭრაში, ხოლო კრეატივი ზრდის ბრენდის ცნობადობასა და მოთხოვნას.</p>
-        </div>
-
-        <div class="model-grid">
-          <article class="model-card model-education glass reveal">
-            <div>
-              <div class="model-tag">01 / KNOWLEDGE</div>
-              <h3>Education</h3>
-              <p class="model-subtitle">ცოდნის გაზიარება და განვითარება</p>
-            </div>
-            <p class="model-desc">პრაქტიკული ცოდნისა და ექსპერტიზის გადაცემა ინდივიდუალური და კორპორაციული სეგმენტებისთვის.</p>
-            <ul class="model-list">
-              <li>ონლაინკურსები და დაცული სტუდენტის კაბინეტი</li>
-              <li>კორპორაციული ტრენინგები და ვორქშოპები</li>
-              <li>ონლაინ გადახდა და ბანკის განვადება (BOG, TBC)</li>
-            </ul>
-            <div class="model-footer">KEPLER ACADEMY · KEPLER CORPORATE</div>
-          </article>
-
-          <article class="model-card model-services featured glass reveal">
-            <div>
-              <div class="model-tag">02 / EXPERTISE</div>
-              <h3>Services</h3>
-              <p class="model-subtitle">ბიზნესის კომპლექსური მხარდაჭერა</p>
-            </div>
-            <p class="model-desc">კრიტიკული ბიზნეს-, სამართლებრივი, რისკ-, კომპლაენს- და საოპერაციო ამოცანების პროფესიონალური შესრულება.</p>
-            <ul class="model-list">
-              <li>საოპერაციო რისკები და შიდა კონტროლი</li>
-              <li>AML/CFT და შესაბამისობის მხარდაჭერა</li>
-              <li>სამართლებრივი და ქოლცენტრის მხარდაჭერა</li>
-              <li>პროცესების ოპტიმიზაცია და ავტომატიზაცია</li>
-            </ul>
-            <div class="model-footer">LEGAL · RISK · COMPLIANCE · OPERATIONS</div>
-          </article>
-
-          <article class="model-card model-creative glass reveal">
-            <div>
-              <div class="model-tag">03 / GROWTH</div>
-              <h3>Creative</h3>
-              <p class="model-subtitle">კრეატიული პროდუქტები და ზრდა</p>
-            </div>
-            <p class="model-desc">ვიზუალური, ვიდეო, AI-კონტენტისა და მარკეტინგული პროდუქტების შექმნა და ზრდის მართვა.</p>
-            <ul class="model-list">
-              <li>ვიდეოპროდუქცია და მონტაჟი</li>
-              <li>AI-კონტენტი, დიზაინი და ბრენდინგი</li>
-              <li>SMM, Meta &amp; Google რეკლამები და ანალიტიკა</li>
-            </ul>
-            <div class="model-footer">KEPLER CREATIVE STUDIO · KEPLER MARKETING</div>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <!-- PROTECTED STUDENT CABINET (EXTERNAL STREAMING, NO DOWNLOAD) -->
-    <section class="section section-cabinet" id="cabinet">
-      <div class="container">
-        <div class="section-header reveal">
+        <div class="section-header courses-header reveal">
           <div class="section-heading">
-            <p class="eyebrow">04 — სტუდენტის დაცული კაბინეტი</p>
-            <h2>ვიდეოგაკვეთილები დაცულ პლატფორმაზე, ჩამოტვირთვის გარეშე.</h2>
-            <p class="section-lead">
-              შეძენილი კურსები ხელმისაწვდომია პირად კაბინეტში. ვიდეოები ინახება დაცულ გარე სტრიმინგ-სერვერზე (Bunny Stream / Cloudflare Stream / Vimeo Private) დომენის შეზღუდვით, ჩამოტვირთვის ბლოკირებითა და პერსონალური წყლის ნიშნით.
+            <p class="eyebrow" data-i18n="courses.eyebrow">KEPLER DIGITAL INSTITUTE · მზა ონლაინკურსები</p>
+            <h2 data-i18n="courses.title">პოპულარული კურსები — დაიწყე სწავლა დღესვე.</h2>
+            <p class="section-lead" data-i18n="courses.lead">
+              ყველა კურსი მოიცავს სტრუქტურირებულ ვიდეოგაკვეთილებს დაცულ პირად სივრცეში, პრაქტიკულ დავალებებსა და ორენოვან სერტიფიკატს.
             </p>
+          </div>
+          <div class="courses-slider-nav" aria-label="კურსების სლაიდერის მართვა">
+            <button class="slider-circle-btn" id="coursesPrev" type="button" aria-label="წინა კურსები">‹</button>
+            <button class="slider-circle-btn" id="coursesNext" type="button" aria-label="შემდეგი კურსები">›</button>
           </div>
         </div>
 
-        <!-- Login view -->
-        <div class="cabinet-auth glass reveal" id="cabinetAuthBox">
-          <div class="cabinet-auth-info">
-            <h3>შესვლა პირად კაბინეტში</h3>
-            <p>
-              შეიყვანე კურსის შეძენისას მიღებული ელ. ფოსტა და წვდომის კოდი. წვდომა აქტიურდება ონლაინ გადახდის ან განვადების დადასტურებისთანავე.
-            </p>
-            <ul class="contact-points">
-              <li>ვიდეოს ჩამოტვირთვა და პირდაპირი ბმულის კოპირება გამორთულია</li>
-              <li>სტრიმინგი გარე დაცული პლატფორმიდან (HLS / DRM მზაობა)</li>
-              <li>სტუდენტის დინამიური Watermark და პროგრესის კონტროლი</li>
-            </ul>
-          </div>
-
-          <form class="cabinet-login-form" id="cabinetLoginForm" novalidate>
-            <label class="field">
-              <span>სტუდენტის ელ. ფოსტა</span>
-              <input type="email" id="cabinetEmailInput" name="cabinetEmail" autocomplete="email" placeholder="student@example.com" required>
-            </label>
-            <label class="field">
-              <span>წვდომის კოდი</span>
-              <input type="password" id="cabinetCodeInput" name="cabinetCode" autocomplete="current-password" placeholder="მაგ. KEPLER-2026" required minlength="4">
-            </label>
-            <div class="cabinet-login-actions">
-              <button class="btn btn-primary" type="submit">კაბინეტში შესვლა <span class="btn-arrow">↗</span></button>
-              <button class="btn btn-secondary" id="cabinetDemoBtn" type="button">დემო კაბინეტის ნახვა</button>
-            </div>
-            <p class="form-status" id="cabinetAuthStatus" role="status" aria-live="polite"></p>
-          </form>
-        </div>
-
-        <!-- Authenticated cabinet workspace -->
-        <div class="cabinet-workspace glass" id="cabinetWorkspace" hidden>
-          <div class="cabinet-topbar">
-            <div>
-              <span class="cabinet-status-dot" aria-hidden="true"></span>
-              <strong id="cabinetStudentBadge">სტუდენტი</strong>
-              <span class="cabinet-shield-tag">დაცული სტრიმინგი · ჩამოტვირთვა გამორთულია</span>
-            </div>
-            <button class="btn btn-secondary btn-sm" id="cabinetLogoutBtn" type="button">გასვლა</button>
-          </div>
-
-          <div class="cabinet-courses-bar" id="cabinetCourseList" role="tablist" aria-label="შეძენილი კურსები"></div>
-
-          <div class="cabinet-grid">
-            <div class="cabinet-player-col">
-              <div class="cabinet-player-shell" id="cabinetPlayerShell" oncontextmenu="return false;">
-                <div class="cabinet-watermark" id="cabinetWatermark" aria-hidden="true"></div>
-                <iframe
-                  id="cabinetVideoFrame"
-                  class="cabinet-video-frame"
-                  title="Kepler დაცული ვიდეოგაკვეთილი"
-                  allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; fullscreen"
-                  referrerpolicy="strict-origin-when-cross-origin"
-                  allowfullscreen
-                  hidden
-                ></iframe>
-                <div class="cabinet-player-placeholder" id="cabinetPlayerPlaceholder">
-                  <span class="player-lock-badge">PROTECTED EXTERNAL STREAM</span>
-                  <h4 id="cabinetPlaceholderTitle">ვიდეოგაკვეთილი მზადაა გარე პლატფორმასთან დასაკავშირებლად</h4>
-                  <p id="cabinetPlaceholderDesc">
-                    მიუთითე Bunny Stream, Cloudflare Stream ან Vimeo Private-ის embed ბმული <code>script.js</code>-ში (<code>CONFIG.COURSES</code>). ჩამოტვირთვა, მარჯვენა ღილაკი და ფაილის პირდაპირი შენახვა შეზღუდულია.
-                  </p>
+        <div class="courses-slider-wrap">
+          <div class="courses-slider-track" id="coursesGrid">
+            <article class="course-card reveal">
+              <div class="course-top">
+                <span class="course-badge badge-popular" data-i18n="c1.badge">ყველაზე მოთხოვნადი</span>
+                <span class="course-meta" data-i18n="c1.meta">8 კვირა · 16 გაკვეთილი</span>
+              </div>
+              <h3 data-i18n="c1.title">AI და ბიზნესპროცესების ავტომატიზაცია</h3>
+              <p class="course-desc" data-i18n="c1.desc">
+                ისწავლე ხელოვნური ინტელექტის პრაქტიკული გამოყენება ყოველდღიურ სამუშაოში, გაყიდვებში, ანალიტიკასა და ავტომატიზაციაში კოდის გარეშე.
+              </p>
+              <ul class="course-features">
+                <li data-i18n="c1.f1">პრომპტ-ინჟინერია და AI სამუშაო ნაკადები</li>
+                <li data-i18n="c1.f2">CRM, დოკუმენტაციისა და რეპორტინგის ავტომატიზაცია</li>
+                <li data-i18n="c1.f3">დაცული ვიდეო-სივრცე + ორენოვანი სერტიფიკატი</li>
+              </ul>
+              <div class="course-pricing">
+                <div>
+                  <div class="price-row">
+                    <span class="course-price">119 ₾</span>
+                    <span class="course-price-old">790 ₾</span>
+                    <span class="discount-tag">-85%</span>
+                  </div>
+                  <span class="course-installment" data-i18n="c1.inst">0% განვადებით 10 ₾/თვე-დან (BOG / TBC)</span>
                 </div>
+                <button class="btn btn-primary" type="button" data-buy-course="ai-automation">
+                  <span data-i18n="courses.buyBtn">ყიდვა / განვადება</span> <span class="btn-arrow">→</span>
+                </button>
               </div>
+            </article>
 
-              <div class="cabinet-lesson-details">
-                <div class="cabinet-lesson-meta" id="cabinetLessonMeta">მოდული 01 · დაცული ვიდეო</div>
-                <h3 id="cabinetLessonTitle">გაკვეთილის სათაური</h3>
-                <p id="cabinetLessonSummary">გაკვეთილის აღწერა.</p>
+            <article class="course-card reveal">
+              <div class="course-top">
+                <span class="course-badge badge-pro" data-i18n="c2.badge">სერტიფიცირებული</span>
+                <span class="course-meta" data-i18n="c2.meta">6 კვირა · 14 გაკვეთილი</span>
               </div>
-            </div>
+              <h3 data-i18n="c2.title">SQL და მონაცემთა ბაზების პრაქტიკული კურსი</h3>
+              <p class="course-desc" data-i18n="c2.desc">
+                ისწავლე SQL ნულიდან პროფესიულ დონემდე: მონაცემთა ბაზების მართვა, რთული მოთხოვნები (JOIN, CTE, Window Functions) და რეალური ბიზნეს-რეპორტინგი.
+              </p>
+              <ul class="course-features">
+                <li data-i18n="c2.f1">SELECT, JOIN, აგრეგაცია, CTE და Window Functions პრაქტიკაში</li>
+                <li data-i18n="c2.f2">რეალური საბანკო, ფინანსური და CRM მონაცემთა ბაზების ამოცანები</li>
+                <li data-i18n="c2.f3">დაცული ვიდეო-სივრცე + ორენოვანი სერტიფიკატი</li>
+              </ul>
+              <div class="course-pricing">
+                <div>
+                  <div class="price-row">
+                    <span class="course-price">71 ₾</span>
+                    <span class="course-price-old">890 ₾</span>
+                    <span class="discount-tag">-92%</span>
+                  </div>
+                  <span class="course-installment" data-i18n="c2.inst">0% განვადებით 6 ₾/თვე-დან (BOG / TBC)</span>
+                </div>
+                <button class="btn btn-primary" type="button" data-buy-course="sql-databases">
+                  <span data-i18n="courses.buyBtn">ყიდვა / განვადება</span> <span class="btn-arrow">→</span>
+                </button>
+              </div>
+            </article>
 
-            <aside class="cabinet-sidebar" aria-label="კურსის გაკვეთილები">
-              <h4>კურსის მოდულები</h4>
-              <div class="cabinet-lesson-list" id="cabinetLessonList"></div>
-            </aside>
+            <article class="course-card reveal">
+              <div class="course-top">
+                <span class="course-badge badge-pro" data-i18n="c3.badge">პრაქტიკული</span>
+                <span class="course-meta" data-i18n="c3.meta">6 კვირა · 12 გაკვეთილი</span>
+              </div>
+              <h3 data-i18n="c3.title">საოპერაციო რისკების მართვა და შიდა კონტროლი</h3>
+              <p class="course-desc" data-i18n="c3.desc">
+                რისკების იდენტიფიცირება, RCSA მეთოდოლოგია, ინციდენტების მართვა და შიდა კონტროლის გამართვა ფინანსური და კორპორაციული გუნდებისთვის.
+              </p>
+              <ul class="course-features">
+                <li data-i18n="c3.f1">რისკების რუკისა და KRI ინდიკატორების აწყობა</li>
+                <li data-i18n="c3.f2">ბიზნესის უწყვეტობისა და შიდა აუდიტის პრაქტიკა</li>
+                <li data-i18n="c3.f3">დაცული ვიდეო-სივრცე + ორენოვანი სერტიფიკატი</li>
+              </ul>
+              <div class="course-pricing">
+                <div>
+                  <div class="price-row">
+                    <span class="course-price">212 ₾</span>
+                    <span class="course-price-old">850 ₾</span>
+                    <span class="discount-tag">-75%</span>
+                  </div>
+                  <span class="course-installment" data-i18n="c3.inst">0% განვადებით 18 ₾/თვე-დან (BOG / TBC)</span>
+                </div>
+                <button class="btn btn-primary" type="button" data-buy-course="operational-risk">
+                  <span data-i18n="courses.buyBtn">ყიდვა / განვადება</span> <span class="btn-arrow">→</span>
+                </button>
+              </div>
+            </article>
+
+            <article class="course-card reveal">
+              <div class="course-top">
+                <span class="course-badge badge-new" data-i18n="c4.badge">განახლებული პროგრამა</span>
+                <span class="course-meta" data-i18n="c4.meta">8 კვირა · 18 გაკვეთილი</span>
+              </div>
+              <h3 data-i18n="c4.title">ციფრული მარკეტინგი, Meta/Google Ads &amp; AI კონტენტი</h3>
+              <p class="course-desc" data-i18n="c4.desc">
+                სრული ციფრული გაყიდვების ძაბრის აწყობა: სარეკლამო კამპანიები, ანალიტიკა, კონვერსიის ოპტიმიზაცია და AI-ვიზუალური/ვიდეო კონტენტის შექმნა.
+              </p>
+              <ul class="course-features">
+                <li data-i18n="c4.f1">Meta Ads, Google Ads და გაყიდვების ანალიტიკა</li>
+                <li data-i18n="c4.f2">AI ვიზუალების, სცენარებისა და რეკლამის წარმოება</li>
+                <li data-i18n="c4.f3">დაცული ვიდეო-სივრცე + პორტფოლიოს პროექტი</li>
+              </ul>
+              <div class="course-pricing">
+                <div>
+                  <div class="price-row">
+                    <span class="course-price">148 ₾</span>
+                    <span class="course-price-old">740 ₾</span>
+                    <span class="discount-tag">-80%</span>
+                  </div>
+                  <span class="course-installment" data-i18n="c4.inst">0% განვადებით 13 ₾/თვე-დან (BOG / TBC)</span>
+                </div>
+                <button class="btn btn-primary" type="button" data-buy-course="digital-marketing">
+                  <span data-i18n="courses.buyBtn">ყიდვა / განვადება</span> <span class="btn-arrow">→</span>
+                </button>
+              </div>
+            </article>
+
+            <article class="course-card reveal">
+              <div class="course-top">
+                <span class="course-badge badge-popular" data-i18n="c5.badge">პოპულარული</span>
+                <span class="course-meta" data-i18n="c5.meta">6 კვირა · 14 გაკვეთილი</span>
+              </div>
+              <h3 data-i18n="c5.title">მონაცემთა ანალიტიკა, Power BI &amp; AI რეპორტინგი</h3>
+              <p class="course-desc" data-i18n="c5.desc">
+                ბიზნეს-მონაცემების დამუშავება, ავტომატიზებული დეშბორდების აწყობა, KPI ანალიტიკა და AI-ზე დაფუძნებული მენეჯერული რეპორტინგი.
+              </p>
+              <ul class="course-features">
+                <li data-i18n="c5.f1">Excel, Power BI და მონაცემთა ვიზუალიზაცია</li>
+                <li data-i18n="c5.f2">რეპორტინგის ავტომატიზაცია და ხარჯების ანალიზი</li>
+                <li data-i18n="c5.f3">დაცული ვიდეო-სივრცე + ორენოვანი სერტიფიკატი</li>
+              </ul>
+              <div class="course-pricing">
+                <div>
+                  <div class="price-row">
+                    <span class="course-price">234 ₾</span>
+                    <span class="course-price-old">780 ₾</span>
+                    <span class="discount-tag">-70%</span>
+                  </div>
+                  <span class="course-installment" data-i18n="c5.inst">0% განვადებით 20 ₾/თვე-დან (BOG / TBC)</span>
+                </div>
+                <button class="btn btn-primary" type="button" data-buy-course="data-analytics">
+                  <span data-i18n="courses.buyBtn">ყიდვა / განვადება</span> <span class="btn-arrow">→</span>
+                </button>
+              </div>
+            </article>
+          </div>
+
+          <div class="carousel-bars courses-dots" id="coursesDots" role="tablist" aria-label="პოპულარული კურსების სლაიდები"></div>
+        </div>
+
+        <div class="trust-strip reveal" aria-label="კურსის უპირატესობები">
+          <div class="trust-item">
+            <strong data-i18n="trust.t1">ონლაინ გადახდა</strong>
+            <span data-i18n="trust.d1">Visa, Mastercard, Apple Pay და Google Pay — მომენტალური წვდომა</span>
+          </div>
+          <div class="trust-item">
+            <strong data-i18n="trust.t2">განვადება 2+ ბანკში</strong>
+            <span data-i18n="trust.d2">საქართველოს ბანკი (BOG) და თიბისი ბანკი (TBC) — 3-დან 18 თვემდე</span>
+          </div>
+          <div class="trust-item">
+            <strong data-i18n="trust.t3">დაცული ვიდეო-სივრცე</strong>
+            <span data-i18n="trust.d3">ვიდეოგაკვეთილები ხელმისაწვდომია 24/7 დაცულ სტრიმინგ-პლატფორმაზე</span>
+          </div>
+          <div class="trust-item">
+            <strong data-i18n="trust.t4">ორენოვანი სერტიფიკატი</strong>
+            <span data-i18n="trust.d4">კურსის დასრულების შემდეგ გაიცემა ვერიფიცირებული სერტიფიკატი</span>
           </div>
         </div>
       </div>
@@ -590,15 +439,15 @@
     <!-- CONTACT -->
     <section class="section" id="contact">
       <div class="container">
-        <div class="contact-box glass reveal">
+        <div class="contact-box reveal">
           <div class="contact-intro">
-            <p class="eyebrow">05 — დავიწყოთ თანამშრომლობა</p>
-            <h2>შენი შემდეგი ნაბიჯი აქ იწყება.</h2>
-            <p>მოგვიყევი შენს მიზანზე, კურსზე ან ბიზნეს ამოცანაზე. ჩვენი გუნდი დაგიკავშირდება და შეგირჩევს ყველაზე ეფექტურ გადაწყვეტას.</p>
+            <p class="eyebrow" data-i18n="contact.eyebrow">დავიწყოთ თანამშრომლობა</p>
+            <h2 data-i18n="contact.title">შენი შემდეგი ნაბიჯი აქ იწყება.</h2>
+            <p data-i18n="contact.lead">მოგვიყევი შენს მიზანზე, კურსზე ან ბიზნეს ამოცანაზე. ჩვენი გუნდი დაგიკავშირდება და შეგირჩევს ყველაზე ეფექტურ გადაწყვეტას.</p>
             <ul class="contact-points">
-              <li>სწრაფი კონსულტაცია კურსებსა და სერვისებზე</li>
-              <li>ინდივიდუალური და კორპორაციული პაკეტები</li>
-              <li>ონლაინ გადახდისა და განვადების მხარდაჭერა</li>
+              <li data-i18n="contact.p1">სწრაფი კონსულტაცია კურსებსა და სერვისებზე</li>
+              <li data-i18n="contact.p2">ინდივიდუალური და კორპორაციული პაკეტები</li>
+              <li data-i18n="contact.p3">ონლაინ გადახდისა და განვადების მხარდაჭერა</li>
             </ul>
           </div>
 
@@ -606,38 +455,35 @@
             <input class="hp" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
             <div class="form-row">
               <label class="field">
-                <span>სახელი და გვარი</span>
-                <input type="text" id="nameInput" name="name" autocomplete="name" placeholder="მაგ. ნინო ბერიძე" required minlength="2">
+                <span data-i18n="form.name">სახელი და გვარი</span>
+                <input type="text" id="nameInput" name="name" autocomplete="name" placeholder="მაგ. ნინო ბერიძე" data-i18n-placeholder="form.namePh" required minlength="2">
               </label>
               <label class="field">
-                <span>ელ. ფოსტა</span>
+                <span data-i18n="form.email">ელ. ფოსტა</span>
                 <input type="email" id="emailInput" name="email" autocomplete="email" placeholder="name@example.com" required>
               </label>
             </div>
 
             <label class="field">
-              <span>საინტერესო მიმართულება</span>
+              <span data-i18n="form.service">საინტერესო მიმართულება</span>
               <select id="serviceSelect" name="service" required>
-                <option value="">აირჩიე მიმართულება</option>
-                <option>Kepler Academy</option>
-                <option>Kepler Corporate</option>
-                <option>Kepler Operational Risk</option>
-                <option>Kepler AML &amp; Compliance</option>
-                <option>Kepler Legal</option>
-                <option>Kepler Business Solutions</option>
-                <option>Kepler Contact Center</option>
-                <option>Kepler Creative Studio</option>
-                <option>Kepler Marketing</option>
-                <option>ზოგადი თანამშრომლობა</option>
+                <option value="" data-i18n="form.servicePh">აირჩიე მიმართულება</option>
+                <option value="ტექნოლოგიები, AI და ციფრული ტრანსფორმაცია" data-i18n="p1.title">ტექნოლოგიები, AI და ციფრული ტრანსფორმაცია</option>
+                <option value="მომხმარებელთა მომსახურება, ქოლცენტრი და ჩატი" data-i18n="p2.title">მომხმარებელთა მომსახურება, ქოლცენტრი და ჩატი</option>
+                <option value="რისკები, შესაბამისობა და იურიდიული მიმართულება" data-i18n="p3.title">რისკები, შესაბამისობა და იურიდიული მიმართულება</option>
+                <option value="ადმინისტრაციული და საოპერაციო რესურსები" data-i18n="p4.title">ადმინისტრაციული და საოპერაციო რესურსები</option>
+                <option value="მარკეტინგი და ზრდა" data-i18n="p5.title">მარკეტინგი და ზრდა</option>
+                <option value="პრაქტიკული განათლება და სასწავლო პროგრამები" data-i18n="p6.title">პრაქტიკული განათლება და სასწავლო პროგრამები</option>
+                <option value="ზოგადი თანამშრომლობა" data-i18n="form.general">ზოგადი თანამშრომლობა</option>
               </select>
             </label>
 
             <label class="field">
-              <span>მოკლედ აღწერე შენი მოთხოვნა</span>
-              <textarea id="messageInput" name="message" rows="4" placeholder="რომელი კურსი ან ბიზნეს სერვისი გაინტერესებს?"></textarea>
+              <span data-i18n="form.message">მოკლედ აღწერე შენი მოთხოვნა</span>
+              <textarea id="messageInput" name="message" rows="4" placeholder="რომელი კურსი ან ბიზნეს სერვისი გაინტერესებს?" data-i18n-placeholder="form.messagePh"></textarea>
             </label>
 
-            <button class="btn btn-primary" id="submitBtn" type="submit">მოთხოვნის გაგზავნა <span class="btn-arrow">↗</span></button>
+            <button class="btn btn-primary" id="submitBtn" type="submit"><span data-i18n="form.submit">მოთხოვნის გაგზავნა</span> <span class="btn-arrow">→</span></button>
             <p class="form-status" id="formStatus" role="status" aria-live="polite"></p>
           </form>
         </div>
@@ -651,38 +497,131 @@
       <div class="footer-top">
         <div class="footer-brand">
           <a class="brand" href="#top">
-            <span class="brand-mark">K.</span>
+            <span class="brand-mark" aria-hidden="true">
+              <svg viewBox="0 0 40 40" width="36" height="36" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <ellipse cx="20" cy="20" rx="16.5" ry="9.5" transform="rotate(-32 20 20)" stroke="#00ADEE" stroke-width="1.5" stroke-opacity="0.45"/>
+                <circle cx="20" cy="20" r="14.5" stroke="#00ADEE" stroke-width="1.35" stroke-dasharray="62 14" stroke-linecap="round"/>
+                <path d="M15.2 12.6v14.8M24.4 13l-8.2 7 8.8 7.4" stroke="#141719" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/>
+                <circle cx="31.8" cy="11.2" r="2.4" fill="#00ADEE"/>
+              </svg>
+            </span>
             <span class="brand-text">
-              <strong>KEPLER DIGITAL INSTITUTE</strong>
-              <small>Education · Business · Technology · Marketing</small>
+              <strong>KEPLER <span class="brand-accent">ECOSYSTEM</span></strong>
             </span>
           </a>
-          <p>ინტეგრირებული ეკოსისტემა პროფესიული ონლაინგანათლების, ბიზნესის მხარდაჭერისა და კრეატიული ზრდისთვის.</p>
+          <p data-i18n="footer.desc">ინტეგრირებული ეკოსისტემა პროფესიული ონლაინგანათლების, ბიზნესის მხარდაჭერისა და კრეატიული ზრდისთვის.</p>
         </div>
         <div class="footer-nav">
-          <a href="#courses">კურსები</a>
-          <a href="#portfolio">პორტფელი</a>
-          <a href="#business-model">ბიზნესმოდელი</a>
-          <a href="#cabinet">კაბინეტი</a>
-          <a href="#contact">კონტაქტი</a>
+          <a href="#courses" data-i18n="nav.education">განათლება</a>
+          <a href="#portfolio" data-nav-filter="corporate" data-i18n="nav.corporate">კორპორაციული სერვისები</a>
+          <a href="#portfolio" data-nav-filter="creative">KEPLER CREATIVE STUDIO</a>
+          <button class="footer-link-btn" type="button" data-open-cabinet="true" data-i18n="nav.space">ჩემი სივრცე</button>
+          <a href="#contact" data-i18n="footer.contact">კონტაქტი</a>
         </div>
       </div>
+      <div class="footer-legal" aria-label="სამართლებრივი დოკუმენტები და მომხმარებელთა უფლებები">
+        <button class="footer-legal-link" type="button" data-open-legal="terms" data-i18n="legal.terms">მომსახურების ხელშეკრულება და წესები</button>
+        <button class="footer-legal-link" type="button" data-open-legal="consumer" data-i18n="legal.consumer">მომხმარებელთა უფლებების დაცვა და დაბრუნების პოლიტიკა</button>
+        <button class="footer-legal-link" type="button" data-open-legal="privacy" data-i18n="legal.privacy">კონფიდენციალურობის პოლიტიკა</button>
+        <button class="footer-legal-link" type="button" data-open-legal="copyright" data-i18n="legal.copyright">საავტორო უფლებები და წვდომის პირობები</button>
+      </div>
       <div class="footer-bottom">
-        <span>© <span id="year"></span> KEPLER DIGITAL INSTITUTE. ყველა უფლება დაცულია.</span>
-        <span class="footer-payments">ონლაინ გადახდა: Visa · Mastercard · BOG განვადება · TBC განვადება</span>
-        <a class="to-top" href="#top">თავში დაბრუნება ↑</a>
+        <span>© <span id="year"></span> KEPLER ECOSYSTEM. <span data-i18n="footer.rights">ყველა უფლება დაცულია.</span></span>
+        <span class="footer-payments" data-i18n="footer.pay">ონლაინ გადახდა: Visa · Mastercard · BOG განვადება · TBC განვადება</span>
+        <a class="to-top" href="#top" data-i18n="footer.top">თავში დაბრუნება ↑</a>
       </div>
     </div>
   </footer>
 
-  <!-- COURSE CHECKOUT & BANK INSTALLMENT MODAL -->
-  <div class="kepler-modal" id="checkoutModal" role="dialog" aria-modal="true" aria-labelledby="checkoutModalTitle" aria-hidden="true">
-    <div class="kepler-modal-backdrop" data-close-modal="true"></div>
-    <div class="kepler-modal-dialog glass">
+  <!-- MY SPACE MODAL -->
+  <div class="kepler-modal" id="cabinetModal" role="dialog" aria-modal="true" aria-labelledby="cabinetModalTitle" aria-hidden="true" hidden>
+    <div class="kepler-modal-backdrop" data-close-cabinet="true"></div>
+    <div class="kepler-modal-dialog" id="cabinetModalDialog">
       <div class="kepler-modal-header">
         <div>
-          <span class="eyebrow modal-eyebrow">ონლაინ გადახდა და განვადება</span>
-          <h3 id="checkoutModalTitle">კურსის შეძენა</h3>
+          <span class="eyebrow modal-eyebrow" id="cabinetModalTitle" data-i18n="cabinet.eyebrow">KEPLER DIGITAL INSTITUTE · ჩემი სივრცე</span>
+        </div>
+        <button class="kepler-chat-icon-btn" id="cabinetClose" type="button" aria-label="დახურვა">✕</button>
+      </div>
+
+      <div id="cabinetAuthBox">
+        <p class="cabinet-modal-desc" data-i18n="cabinet.desc">
+          გაიარე ავტორიზაცია იმისთვის, რომ მიიღო წვდომა სასურველ კურსზე.
+        </p>
+        <form class="cabinet-login-form" id="cabinetLoginForm" novalidate>
+          <label class="field">
+            <span data-i18n="form.email">ელ. ფოსტა</span>
+            <input type="email" id="cabinetEmailInput" name="cabinetEmail" autocomplete="email" placeholder="student@example.com" required>
+          </label>
+          <label class="field">
+            <span data-i18n="cabinet.code">წვდომის კოდი</span>
+            <input type="password" id="cabinetCodeInput" name="cabinetCode" autocomplete="current-password" placeholder="შეიყვანე წვდომის კოდი" data-i18n-placeholder="cabinet.codePh" required minlength="4">
+          </label>
+          <div class="cabinet-login-actions">
+            <button class="btn btn-primary" type="submit"><span data-i18n="cabinet.login">ავტორიზაცია</span> <span class="btn-arrow">→</span></button>
+          </div>
+          <p class="form-status" id="cabinetAuthStatus" role="status" aria-live="polite"></p>
+        </form>
+      </div>
+
+      <div class="cabinet-workspace-modal" id="cabinetWorkspace" hidden>
+        <div class="cabinet-topbar">
+          <div>
+            <span class="cabinet-status-dot" aria-hidden="true"></span>
+            <strong id="cabinetStudentBadge">სტუდენტი</strong>
+            <span class="cabinet-shield-tag" data-i18n="cabinet.shield">დაცული სტრიმინგი · ჩამოტვირთვა გამორთულია</span>
+          </div>
+          <button class="btn btn-secondary btn-sm" id="cabinetLogoutBtn" type="button" data-i18n="cabinet.logout">გასვლა</button>
+        </div>
+
+        <div class="cabinet-courses-bar" id="cabinetCourseList" role="tablist" aria-label="შეძენილი კურსები"></div>
+
+        <div class="cabinet-grid">
+          <div class="cabinet-player-col">
+            <div class="cabinet-player-shell" id="cabinetPlayerShell" oncontextmenu="return false;">
+              <div class="cabinet-watermark" id="cabinetWatermark" aria-hidden="true"></div>
+              <iframe
+                id="cabinetVideoFrame"
+                class="cabinet-video-frame"
+                title="Kepler დაცული ვიდეოგაკვეთილი"
+                allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; fullscreen"
+                referrerpolicy="strict-origin-when-cross-origin"
+                allowfullscreen
+                hidden
+              ></iframe>
+              <div class="cabinet-player-placeholder" id="cabinetPlayerPlaceholder">
+                <span class="player-lock-badge" data-i18n="cabinet.badge">დაცული სტრიმინგი</span>
+                <h4 id="cabinetPlaceholderTitle" data-i18n="cabinet.playerTitle">ვიდეოგაკვეთილი იტვირთება დაცული პლატფორმიდან</h4>
+                <p id="cabinetPlaceholderDesc" data-i18n="cabinet.playerDesc">
+                  ეს გაკვეთილი ხელმისაწვდომია მხოლოდ ავტორიზებული სტუდენტებისთვის დაცულ სტრიმინგ-რეჟიმში, ჩამოტვირთვის გარეშე.
+                </p>
+              </div>
+            </div>
+
+            <div class="cabinet-lesson-details">
+              <div class="cabinet-lesson-meta" id="cabinetLessonMeta">მოდული 01 · დაცული ვიდეო</div>
+              <h4 id="cabinetLessonTitle">გაკვეთილის სათაური</h4>
+              <p id="cabinetLessonSummary">გაკვეთილის აღწერა.</p>
+            </div>
+          </div>
+
+          <aside class="cabinet-sidebar" aria-label="კურსის გაკვეთილები">
+            <h4 data-i18n="cabinet.modules">კურსის მოდულები</h4>
+            <div class="cabinet-lesson-list" id="cabinetLessonList"></div>
+          </aside>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- COURSE CHECKOUT & BANK INSTALLMENT MODAL -->
+  <div class="kepler-modal" id="checkoutModal" role="dialog" aria-modal="true" aria-labelledby="checkoutModalTitle" aria-hidden="true" hidden>
+    <div class="kepler-modal-backdrop" data-close-modal="true"></div>
+    <div class="kepler-modal-dialog">
+      <div class="kepler-modal-header">
+        <div>
+          <span class="eyebrow modal-eyebrow" data-i18n="checkout.eyebrow">ონლაინ გადახდა და განვადება</span>
+          <h3 id="checkoutModalTitle" data-i18n="checkout.title">კურსის შეძენა</h3>
         </div>
         <button class="kepler-chat-icon-btn" id="checkoutClose" type="button" aria-label="ფანჯრის დახურვა">✕</button>
       </div>
@@ -697,38 +636,38 @@
 
       <form class="checkout-form" id="checkoutForm" novalidate>
         <fieldset class="pay-methods">
-          <legend>აირჩიე გადახდის მეთოდი</legend>
+          <legend data-i18n="checkout.chooseMethod">აირჩიე გადახდის მეთოდი</legend>
           <label class="pay-option">
             <input type="radio" name="paymentMethod" value="card" checked>
             <span>
-              <strong>ბარათით ონლაინ გადახდა</strong>
-              <small>Visa / Mastercard / Apple Pay — მომენტალური წვდომა კაბინეტში</small>
+              <strong data-i18n="checkout.cardTitle">ბარათით ონლაინ გადახდა</strong>
+              <small data-i18n="checkout.cardDesc">Visa / Mastercard / Apple Pay — მომენტალური წვდომა</small>
             </span>
           </label>
           <label class="pay-option">
             <input type="radio" name="paymentMethod" value="bog_installment">
             <span>
-              <strong>საქართველოს ბანკის ონლაინ განვადება (BOG)</strong>
-              <small>სწრაფი ონლაინ დამტკიცება · 3-დან 18 თვემდე</small>
+              <strong data-i18n="checkout.bogTitle">საქართველოს ბანკის ონლაინ განვადება (BOG)</strong>
+              <small data-i18n="checkout.bogDesc">სწრაფი ონლაინ დამტკიცება · 3-დან 18 თვემდე</small>
             </span>
           </label>
           <label class="pay-option">
             <input type="radio" name="paymentMethod" value="tbc_installment">
             <span>
-              <strong>თიბისი ბანკის ონლაინ განვადება (TBC)</strong>
-              <small>ონლაინ განვადება და ნაწილ-ნაწილ · 3-დან 18 თვემდე</small>
+              <strong data-i18n="checkout.tbcTitle">თიბისი ბანკის ონლაინ განვადება (TBC)</strong>
+              <small data-i18n="checkout.tbcDesc">ონლაინ განვადება და ნაწილ-ნაწილ · 3-დან 18 თვემდე</small>
             </span>
           </label>
         </fieldset>
 
         <div class="installment-box" id="installmentBox" hidden>
           <label class="field">
-            <span>განვადების ვადა</span>
+            <span data-i18n="checkout.term">განვადების ვადა</span>
             <select id="installmentMonths" name="months">
-              <option value="3">3 თვე</option>
-              <option value="6">6 თვე</option>
-              <option value="12" selected>12 თვე</option>
-              <option value="18">18 თვე</option>
+              <option value="3" data-i18n="checkout.m3">3 თვე</option>
+              <option value="6" data-i18n="checkout.m6">6 თვე</option>
+              <option value="12" selected data-i18n="checkout.m12">12 თვე</option>
+              <option value="18" data-i18n="checkout.m18">18 თვე</option>
             </select>
           </label>
           <div class="installment-calc">
@@ -739,26 +678,47 @@
 
         <div class="form-row">
           <label class="field">
-            <span>სახელი და გვარი</span>
-            <input type="text" id="checkoutName" name="buyerName" autocomplete="name" placeholder="მაგ. ნინო ბერიძე" required minlength="2">
+            <span data-i18n="form.name">სახელი და გვარი</span>
+            <input type="text" id="checkoutName" name="buyerName" autocomplete="name" placeholder="მაგ. ნინო ბერიძე" data-i18n-placeholder="form.namePh" required minlength="2">
           </label>
           <label class="field">
-            <span>ელ. ფოსტა (კაბინეტის წვდომისთვის)</span>
+            <span data-i18n="checkout.emailLabel">ელ. ფოსტა (წვდომისთვის)</span>
             <input type="email" id="checkoutEmail" name="buyerEmail" autocomplete="email" placeholder="name@example.com" required>
           </label>
         </div>
 
         <label class="field">
-          <span>მობილურის ნომერი</span>
+          <span data-i18n="checkout.phone">მობილურის ნომერი</span>
           <input type="tel" id="checkoutPhone" name="buyerPhone" autocomplete="tel" placeholder="+995 5XX XX XX XX" required minlength="9">
         </label>
 
         <div class="checkout-actions">
-          <button class="btn btn-primary" id="checkoutSubmitBtn" type="submit">გადახდაზე გადასვლა <span class="btn-arrow">↗</span></button>
-          <button class="btn btn-secondary btn-sm" id="checkoutDemoUnlock" type="button" hidden>დემო კაბინეტში გახსნა</button>
+          <button class="btn btn-primary" id="checkoutSubmitBtn" type="submit">გადახდაზე გადასვლა <span class="btn-arrow">→</span></button>
+          <button class="btn btn-secondary btn-sm" id="checkoutDemoUnlock" type="button" hidden data-i18n="checkout.goSpace">ჩემს სივრცეში გადასვლა</button>
         </div>
+        <p class="checkout-legal-note">
+          <span data-i18n="checkout.legalPrefix">გადახდაზე გადასვლით ეთანხმებით</span>
+          <button class="inline-legal-btn" type="button" data-open-legal="terms" data-i18n="legal.termsShort">მომსახურების ხელშეკრულებას</button>
+          <span data-i18n="checkout.legalAnd">და</span>
+          <button class="inline-legal-btn" type="button" data-open-legal="consumer" data-i18n="legal.consumerShort">მომხმარებელთა უფლებების დაცვის პირობებს</button>.
+        </p>
         <p class="form-status" id="checkoutStatus" role="status" aria-live="polite"></p>
       </form>
+    </div>
+  </div>
+
+  <!-- LEGAL & CONSUMER RIGHTS MODAL -->
+  <div class="kepler-modal" id="legalModal" role="dialog" aria-modal="true" aria-labelledby="legalModalTitle" aria-hidden="true" hidden>
+    <div class="kepler-modal-backdrop" data-close-legal="true"></div>
+    <div class="kepler-modal-dialog kepler-modal-dialog--legal">
+      <div class="kepler-modal-header">
+        <div>
+          <span class="eyebrow modal-eyebrow" id="legalModalEyebrow">KEPLER ECOSYSTEM · სამართლებრივი დოკუმენტი</span>
+          <h3 id="legalModalTitle">მომსახურების ხელშეკრულება</h3>
+        </div>
+        <button class="kepler-chat-icon-btn" id="legalClose" type="button" aria-label="დახურვა">✕</button>
+      </div>
+      <div class="legal-doc-body" id="legalModalBody"></div>
     </div>
   </div>
 
@@ -772,7 +732,7 @@
     aria-controls="keplerChatPanel"
   >
     <span class="kepler-chat-fab-dot" aria-hidden="true"></span>
-    <span class="kepler-chat-fab-label">AI მრჩეველი</span>
+    <span class="kepler-chat-fab-label" data-i18n="chat.fab">AI მრჩეველი</span>
   </button>
 
   <section
@@ -784,10 +744,10 @@
     <header class="kepler-chat-header">
       <div>
         <div class="kepler-chat-title">Kepler Course Advisor</div>
-        <div class="kepler-chat-subtitle">კურსების შერჩევა, განვადება და კონსულტაცია</div>
+        <div class="kepler-chat-subtitle" data-i18n="chat.subtitle">კურსების შერჩევა, განვადება და კონსულტაცია</div>
       </div>
       <div class="kepler-chat-actions">
-        <button id="keplerChatClear" class="kepler-chat-icon-btn" type="button" title="საუბრის გასუფთავება">
+        <button id="keplerChatClear" class="kepler-chat-icon-btn" type="button" title="საუბრის გასუფთავება" data-i18n="chat.clear">
           გასუფთავება
         </button>
         <button id="keplerChatClose" class="kepler-chat-icon-btn" type="button" aria-label="ჩატის დახურვა">
@@ -797,21 +757,21 @@
     </header>
 
     <div id="keplerChatChips" class="kepler-chat-chips" role="group" aria-label="სწრაფი კითხვები">
-      <button class="kepler-chat-chip" type="button" data-prompt="რომელი კურსი შემეფერება დამწყებს ან პრაქტიკოსს?">
+      <button class="kepler-chat-chip" type="button" data-prompt="რომელი კურსი შემეფერება დამწყებს ან პრაქტიკოსს?" data-i18n="chat.chip1">
         რომელი კურსი შემეფერება?
       </button>
-      <button class="kepler-chat-chip" type="button" data-prompt="როგორ მუშაობს ონლაინ გადახდა და განვადება BOG და TBC ბანკებში?">
+      <button class="kepler-chat-chip" type="button" data-prompt="როგორ მუშაობს ონლაინ გადახდა და განვადება BOG და TBC ბანკებში?" data-i18n="chat.chip2">
         გადახდა და განვადება
       </button>
-      <button class="kepler-chat-chip" type="button" data-prompt="როგორ ვსარგებლობ სტუდენტის კაბინეტით და გაიცემა თუ არა სერტიფიკატი?">
-        კაბინეტი და სერტიფიკატი
+      <button class="kepler-chat-chip" type="button" data-prompt="როგორ ვსარგებლობ ჩემი სივრცით და გაიცემა თუ არა სერტიფიკატი?" data-i18n="chat.chip3">
+        ჩემი სივრცე და სერტიფიკატი
       </button>
     </div>
 
     <div id="keplerChatMessages" class="kepler-chat-messages" aria-live="polite"></div>
 
     <div class="kepler-chat-footer-cta">
-      <a href="#contact" id="keplerChatGoContact" class="kepler-chat-contact-link">
+      <a href="#contact" id="keplerChatGoContact" class="kepler-chat-contact-link" data-i18n="chat.cta">
         კურსზე ჩაწერა / განაცხადი →
       </a>
     </div>
@@ -823,16 +783,17 @@
         type="text"
         name="message"
         placeholder="დაწერეთ კითხვა კურსებზე..."
+        data-i18n-placeholder="chat.inputPh"
         autocomplete="off"
         maxlength="1200"
         required
       >
-      <button id="keplerChatSend" class="kepler-chat-send" type="submit">
+      <button id="keplerChatSend" class="kepler-chat-send" type="submit" data-i18n="chat.send">
         გაგზავნა
       </button>
     </form>
   </section>
 
-  <script src="script.js" defer></script>
+  <script src="script.js?v=202632" defer></script>
 </body>
 </html>
