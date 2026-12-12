@@ -1,0 +1,760 @@
+<!DOCTYPE html>
+<html lang="ka">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>KEPLER ADMIN — შეკვეთებისა და წვდომის მართვა</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Georgian:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #f5f7fa;
+      --surface: #ffffff;
+      --text: #14171a;
+      --text-soft: #4a5562;
+      --muted: #6c7785;
+      --primary: #00adee;
+      --primary-hover: #0095d0;
+      --accent-soft: #e6f7fd;
+      --accent-dark: #0077a8;
+      --border: #e5eaef;
+      --border-strong: #d3dce4;
+      --font-ka: "Noto Sans Georgian", system-ui, -apple-system, sans-serif;
+      --font-en: "Plus Jakarta Sans", "Noto Sans Georgian", sans-serif;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: var(--font-ka);
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      min-height: 100vh;
+    }
+    button, input, select { font-family: inherit; }
+    [hidden] { display: none !important; }
+
+    .topbar {
+      background: #ffffff;
+      border-bottom: 1px solid var(--border);
+      position: sticky; top: 0; z-index: 20;
+    }
+    .topbar-inner {
+      max-width: 1200px; margin: 0 auto; padding: 14px 20px;
+      display: flex; align-items: center; justify-content: space-between; gap: 14px; flex-wrap: wrap;
+    }
+    .brand {
+      display: inline-flex; align-items: center; gap: 10px; text-decoration: none; color: var(--text);
+      font-family: var(--font-en); font-weight: 800; font-size: 0.92rem; letter-spacing: 0.06em;
+    }
+    .brand-tag {
+      font-size: 0.7rem; font-weight: 700; padding: 3px 9px; border-radius: 999px;
+      background: var(--accent-soft); color: var(--accent-dark); letter-spacing: 0.04em;
+    }
+    .topbar-right { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+    .admin-email { font-size: 0.84rem; color: var(--text-soft); font-weight: 600; }
+
+    .wrap { max-width: 1200px; margin: 28px auto 60px; padding: 0 20px; }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 24px;
+      box-shadow: 0 6px 24px rgba(15, 28, 46, 0.05);
+    }
+
+    .setup-banner {
+      background: #fffbeb; border: 1px solid #fde68a; color: #92400e;
+      border-radius: 14px; padding: 18px 20px; margin-bottom: 20px;
+    }
+    .setup-banner h3 { font-size: 0.98rem; margin-bottom: 6px; color: #78350f; }
+    .setup-banner p, .setup-banner li { font-size: 0.86rem; line-height: 1.6; }
+    .setup-banner ol { padding-left: 20px; margin-top: 8px; }
+    .setup-banner code {
+      background: rgba(120, 53, 15, 0.08); padding: 1px 6px; border-radius: 5px;
+      font-family: monospace; font-size: 0.84rem;
+    }
+
+    .login-box { max-width: 440px; margin: 48px auto; }
+    .login-box h1 { font-size: 1.3rem; margin-bottom: 6px; }
+    .login-box p.sub { font-size: 0.88rem; color: var(--muted); margin-bottom: 20px; }
+
+    .field { display: flex; flex-direction: column; gap: 6px; margin-bottom: 14px; }
+    .field span { font-size: 0.82rem; font-weight: 700; color: var(--text-soft); }
+    .field input, .field select {
+      padding: 11px 13px; border-radius: 10px; border: 1px solid var(--border-strong);
+      background: #ffffff; color: var(--text); font-size: 0.9rem; outline: none;
+    }
+    .field input:focus, .field select:focus {
+      border-color: var(--primary); box-shadow: 0 0 0 3px rgba(0, 173, 238, 0.16);
+    }
+
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+      padding: 10px 16px; border-radius: 10px; border: 1px solid transparent;
+      font-size: 0.86rem; font-weight: 700; cursor: pointer; text-decoration: none;
+      transition: background .15s, border-color .15s, opacity .15s;
+    }
+    .btn-primary { background: var(--primary); color: #ffffff; }
+    .btn-primary:hover { background: var(--primary-hover); }
+    .btn-secondary { background: #ffffff; color: var(--text); border-color: var(--border-strong); }
+    .btn-secondary:hover { border-color: var(--primary); color: var(--accent-dark); }
+    .btn-approve { background: #10b981; color: #ffffff; padding: 6px 11px; font-size: 0.78rem; }
+    .btn-approve:hover { background: #059669; }
+    .btn-reject { background: #fef2f2; color: #b91c1c; border-color: #fecaca; padding: 6px 10px; font-size: 0.78rem; }
+    .btn-reject:hover { background: #fee2e2; }
+    .btn-sm { padding: 7px 12px; font-size: 0.8rem; }
+    .btn:disabled { opacity: 0.55; cursor: not-allowed; }
+
+    .status-msg { font-size: 0.85rem; margin-top: 10px; min-height: 20px; color: var(--accent-dark); font-weight: 600; }
+    .status-msg.error { color: #dc2626; }
+
+    .kpi-grid {
+      display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px;
+      margin-bottom: 22px;
+    }
+    .kpi-card {
+      background: #ffffff; border: 1px solid var(--border); border-radius: 14px; padding: 16px 18px;
+    }
+    .kpi-card span { display: block; font-size: 0.78rem; color: var(--muted); font-weight: 600; }
+    .kpi-card strong { display: block; font-family: var(--font-en); font-size: 1.55rem; font-weight: 800; margin-top: 4px; }
+    .kpi-card--pending strong { color: #d97706; }
+    .kpi-card--active strong { color: #059669; }
+
+    .tabs-bar {
+      display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 18px;
+    }
+    .tab-btn {
+      padding: 9px 16px; border-radius: 10px; border: 1px solid var(--border-strong);
+      background: #ffffff; color: var(--text-soft); font-size: 0.85rem; font-weight: 700; cursor: pointer;
+    }
+    .tab-btn.is-active { background: var(--primary); border-color: var(--primary); color: #ffffff; }
+
+    .toolbar {
+      display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px;
+      margin-bottom: 16px;
+    }
+    .filter-pills { display: flex; flex-wrap: wrap; gap: 6px; }
+    .filter-pill {
+      padding: 6px 12px; border-radius: 999px; border: 1px solid var(--border-strong);
+      background: var(--bg); color: var(--text-soft); font-size: 0.8rem; font-weight: 700; cursor: pointer;
+    }
+    .filter-pill.is-active { background: var(--text); border-color: var(--text); color: #ffffff; }
+    .search-box { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+    .search-box input {
+      width: 260px; max-width: 100%; padding: 8px 12px; border-radius: 9px;
+      border: 1px solid var(--border-strong); font-size: 0.84rem; outline: none;
+    }
+    .search-box input:focus { border-color: var(--primary); }
+
+    .table-wrap { overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.84rem; }
+    th, td { padding: 12px 10px; text-align: left; border-bottom: 1px solid var(--border); vertical-align: middle; }
+    th { font-size: 0.74rem; text-transform: uppercase; letter-spacing: 0.04em; color: var(--muted); background: var(--bg); }
+    .order-code {
+      font-family: var(--font-en); font-weight: 800; font-size: 0.8rem;
+      padding: 3px 8px; border-radius: 6px; background: #f1f5f9; border: 1px solid var(--border-strong);
+      white-space: nowrap;
+    }
+    .buyer-cell strong { display: block; color: var(--text); }
+    .buyer-cell small { display: block; color: var(--muted); font-size: 0.76rem; }
+    .badge {
+      display: inline-flex; align-items: center; gap: 5px; padding: 4px 9px; border-radius: 999px;
+      font-size: 0.74rem; font-weight: 700; white-space: nowrap;
+    }
+    .badge--pending { background: #fffbeb; color: #b45309; }
+    .badge--active { background: #ecfdf5; color: #047857; }
+    .badge--rejected { background: #fef2f2; color: #b91c1c; }
+    .row-actions { display: flex; gap: 6px; flex-wrap: nowrap; }
+
+    .form-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+    .empty-row { text-align: center; color: var(--muted); padding: 32px 12px; }
+
+    @media (max-width: 820px) {
+      .kpi-grid { grid-template-columns: repeat(2, 1fr); }
+      .form-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="index.html">
+        KEPLER DIGITAL INSTITUTE
+        <span class="brand-tag">ADMIN PANEL</span>
+      </a>
+      <div class="topbar-right">
+        <span class="admin-email" id="adminEmailLabel" hidden></span>
+        <a class="btn btn-secondary btn-sm" href="index.html">← მთავარ საიტზე</a>
+        <button class="btn btn-secondary btn-sm" id="adminLogoutBtn" type="button" hidden>გასვლა</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <div class="setup-banner" id="setupBanner" hidden>
+      <h3>Supabase ჯერ არ არის მიბმული</h3>
+      <p>რეალური შეკვეთების სამართავად შეასრულე ეს 3 მოკლე ნაბიჯი:</p>
+      <ol>
+        <li>გახსენი <strong>Supabase Dashboard → SQL Editor</strong> და გაუშვი ფაილი <code>supabase-schema.sql</code>.</li>
+        <li>ჩასვი შენი <code>Project URL</code> და <code>Publishable (anon) Key</code> ფაილში <code>supabase-config.js</code>.</li>
+        <li>დარეგისტრირდი მთავარ საიტზე შენი ადმინ-მეილით, შემდეგ SQL Editor-ში გაუშვი: <code>update public.profiles set is_admin = true where email = 'შენი@მეილი.ge';</code></li>
+      </ol>
+    </div>
+
+    <!-- ADMIN LOGIN -->
+    <section class="card login-box" id="adminLoginSection">
+      <h1>ადმინისტრატორის შესვლა</h1>
+      <p class="sub">შეიყვანე ადმინისტრატორის ელ. ფოსტა და პაროლი შეკვეთების დასადასტურებლად.</p>
+      <form id="adminLoginForm" novalidate>
+        <label class="field">
+          <span>ელ. ფოსტა</span>
+          <input type="email" id="adminEmailInput" autocomplete="email" placeholder="admin@keplerdigitalinstitute.com" required>
+        </label>
+        <label class="field">
+          <span>პაროლი</span>
+          <input type="password" id="adminPassInput" autocomplete="current-password" placeholder="შეიყვანე პაროლი" required>
+        </label>
+        <button class="btn btn-primary" id="adminLoginBtn" type="submit" style="width: 100%;">შესვლა →</button>
+        <p class="status-msg" id="adminLoginStatus" role="status" aria-live="polite"></p>
+      </form>
+    </section>
+
+    <!-- ADMIN DASHBOARD -->
+    <section id="adminDashboard" hidden>
+      <div class="kpi-grid">
+        <div class="kpi-card">
+          <span>სულ შეკვეთები</span>
+          <strong id="kpiTotal">0</strong>
+        </div>
+        <div class="kpi-card kpi-card--pending">
+          <span>დადასტურების მოლოდინში</span>
+          <strong id="kpiPending">0</strong>
+        </div>
+        <div class="kpi-card kpi-card--active">
+          <span>აქტიური წვდომები</span>
+          <strong id="kpiActive">0</strong>
+        </div>
+        <div class="kpi-card">
+          <span>დადასტურებული შემოსავალი</span>
+          <strong id="kpiRevenue">0 ₾</strong>
+        </div>
+      </div>
+
+      <div class="tabs-bar" role="tablist">
+        <button class="tab-btn is-active" type="button" data-admin-tab="orders">შეკვეთები და დადასტურება</button>
+        <button class="tab-btn" type="button" data-admin-tab="grant">+ ხელით წვდომის გახსნა</button>
+        <button class="tab-btn" type="button" data-admin-tab="videos">ვიდეო-ბმულების მართვა</button>
+      </div>
+
+      <!-- TAB 1: ORDERS -->
+      <div class="card" id="tabOrders">
+        <div class="toolbar">
+          <div class="filter-pills">
+            <button class="filter-pill is-active" type="button" data-status-filter="all">ყველა</button>
+            <button class="filter-pill" type="button" data-status-filter="pending">მოლოდინში</button>
+            <button class="filter-pill" type="button" data-status-filter="active">აქტიური</button>
+            <button class="filter-pill" type="button" data-status-filter="rejected">გათიშული</button>
+          </div>
+          <div class="search-box">
+            <input type="search" id="orderSearchInput" placeholder="ძებნა: KPL-..., მეილი, სახელი, ტელ...">
+            <button class="btn btn-secondary btn-sm" id="refreshOrdersBtn" type="button">↻ განახლება</button>
+          </div>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>შეკვეთის №</th>
+                <th>თარიღი</th>
+                <th>მომხმარებელი</th>
+                <th>კურსი</th>
+                <th>გადახდა</th>
+                <th>სტატუსი</th>
+                <th>მოქმედება</th>
+              </tr>
+            </thead>
+            <tbody id="ordersTableBody">
+              <tr><td colspan="7" class="empty-row">იტვირთება შეკვეთები...</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- TAB 2: MANUAL GRANT -->
+      <div class="card" id="tabGrant" hidden>
+        <h2 style="font-size: 1.08rem; margin-bottom: 6px;">ხელით წვდომის გახსნა (აქტიური შეკვეთის დამატება)</h2>
+        <p style="font-size: 0.85rem; color: var(--muted); margin-bottom: 18px;">
+          გამოიყენე მაშინ, როცა სტუდენტმა ან კორპორაციულმა კლიენტმა პირდაპირ გადმორიცხვით გადაიხადა. მითითებულ ელ. ფოსტაზე კურსი მომენტალურად გაიხსნება.
+        </p>
+        <form id="manualGrantForm" novalidate>
+          <div class="form-grid">
+            <label class="field">
+              <span>სტუდენტის სახელი და გვარი</span>
+              <input type="text" id="grantName" placeholder="მაგ. ნინო ბერიძე" required>
+            </label>
+            <label class="field">
+              <span>ელ. ფოსტა (ზუსტად ის, რითიც შედის კაბინეტში)</span>
+              <input type="email" id="grantEmail" placeholder="student@example.com" required>
+            </label>
+            <label class="field">
+              <span>მობილური (არასავალდებულო)</span>
+              <input type="tel" id="grantPhone" placeholder="+995 5XX XX XX XX">
+            </label>
+            <label class="field">
+              <span>კურსი</span>
+              <select id="grantCourse" required></select>
+            </label>
+            <label class="field">
+              <span>გადახდის მეთოდი</span>
+              <select id="grantPayment">
+                <option value="card">ბარათით / გადმორიცხვით</option>
+                <option value="bog_installment">საქართველოს ბანკის განვადება (BOG)</option>
+                <option value="tbc_installment">თიბისი ბანკის განვადება (TBC)</option>
+              </select>
+            </label>
+            <label class="field">
+              <span>გადახდილი თანხა (₾)</span>
+              <input type="number" id="grantAmount" min="0" step="1" value="119" required>
+            </label>
+          </div>
+          <button class="btn btn-primary" type="submit">✓ წვდომის მომენტალური გახსნა</button>
+          <p class="status-msg" id="grantStatus" role="status" aria-live="polite"></p>
+        </form>
+      </div>
+
+      <!-- TAB 3: PROTECTED VIDEOS -->
+      <div class="card" id="tabVideos" hidden>
+        <h2 style="font-size: 1.08rem; margin-bottom: 6px;">დაცული ვიდეოგაკვეთილების ბმულები</h2>
+        <p style="font-size: 0.85rem; color: var(--muted); margin-bottom: 18px;">
+          აქ შენახული Bunny Stream / Cloudflare Stream / Vimeo Private embed ბმულები ხელმისაწვდომია <strong>მხოლოდ</strong> აქტიური წვდომის მქონე სტუდენტებისთვის (დაცულია Postgres RLS-ით).
+        </p>
+        <form id="videoLinkForm" novalidate>
+          <div class="form-grid">
+            <label class="field">
+              <span>კურსი</span>
+              <select id="videoCourseSelect" required></select>
+            </label>
+            <label class="field">
+              <span>მოდული / გაკვეთილი</span>
+              <select id="videoLessonSelect" required></select>
+            </label>
+          </div>
+          <label class="field">
+            <span>დაცული Embed URL (https://...)</span>
+            <input type="url" id="videoEmbedUrl" placeholder="https://iframe.mediadelivery.net/embed/..." required>
+          </label>
+          <button class="btn btn-primary" type="submit">ბმულის შენახვა</button>
+          <p class="status-msg" id="videoStatus" role="status" aria-live="polite"></p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="supabase-config.js?v=202640"></script>
+  <script>
+    const COURSES = {
+      "ai-automation": {
+        title: "AI და ბიზნესპროცესების ავტომატიზაცია",
+        price: 119,
+        lessons: [
+          { id: "ai-1", title: "მოდული 01 · AI ეკოსისტემა და პრომპტ-ინჟინერია" },
+          { id: "ai-2", title: "მოდული 02 · სამუშაო ნაკადების ავტომატიზაცია" },
+          { id: "ai-3", title: "მოდული 03 · AI ასისტენტების დანერგვა" }
+        ]
+      },
+      "sql-databases": {
+        title: "SQL და მონაცემთა ბაზების პრაქტიკული კურსი",
+        price: 71,
+        lessons: [
+          { id: "sql-1", title: "მოდული 01 · რელაციური ბაზები, SELECT და აგრეგაცია" },
+          { id: "sql-2", title: "მოდული 02 · JOIN-ები, Subqueries და CTE" },
+          { id: "sql-3", title: "მოდული 03 · Window Functions და რეპორტინგი" }
+        ]
+      },
+      "operational-risk": {
+        title: "საოპერაციო რისკების მართვა და შიდა კონტროლი",
+        price: 212,
+        lessons: [
+          { id: "risk-1", title: "მოდული 01 · საოპერაციო რისკები და RCSA" },
+          { id: "risk-2", title: "მოდული 02 · KRI და შიდა კონტროლი" },
+          { id: "risk-3", title: "მოდული 03 · BCP და აუდიტის მზადყოფნა" }
+        ]
+      },
+      "digital-marketing": {
+        title: "ციფრული მარკეტინგი, Meta/Google Ads & AI კონტენტი",
+        price: 158,
+        lessons: [
+          { id: "mkt-1", title: "მოდული 01 · ციფრული სტრატეგია და ძაბრი" },
+          { id: "mkt-2", title: "მოდული 02 · Meta Ads და Google Ads" },
+          { id: "mkt-3", title: "მოდული 03 · AI ვიზუალური და ვიდეო კონტენტი" }
+        ]
+      },
+      "data-analytics": {
+        title: "მონაცემთა ანალიტიკა, Power BI & AI რეპორტინგი",
+        price: 237,
+        lessons: [
+          { id: "data-1", title: "მოდული 01 · მონაცემთა გაწმენდა და მოდელირება" },
+          { id: "data-2", title: "მოდული 02 · Power BI ინტერაქტიული დაშბორდები" },
+          { id: "data-3", title: "მოდული 03 · AI რეპორტინგი და KPI ანალიტიკა" }
+        ]
+      }
+    };
+
+    const cfg = window.KEPLER_SUPABASE_CONFIG || {};
+    const sb = (cfg.URL && cfg.ANON_KEY && cfg.URL.startsWith("https://") && window.supabase?.createClient)
+      ? window.supabase.createClient(cfg.URL.trim(), cfg.ANON_KEY.trim())
+      : null;
+
+    const setupBanner = document.getElementById("setupBanner");
+    const adminLoginSection = document.getElementById("adminLoginSection");
+    const adminDashboard = document.getElementById("adminDashboard");
+    const adminEmailLabel = document.getElementById("adminEmailLabel");
+    const adminLogoutBtn = document.getElementById("adminLogoutBtn");
+    const adminLoginForm = document.getElementById("adminLoginForm");
+    const adminEmailInput = document.getElementById("adminEmailInput");
+    const adminPassInput = document.getElementById("adminPassInput");
+    const adminLoginStatus = document.getElementById("adminLoginStatus");
+    const ordersTableBody = document.getElementById("ordersTableBody");
+    const orderSearchInput = document.getElementById("orderSearchInput");
+    const refreshOrdersBtn = document.getElementById("refreshOrdersBtn");
+    const grantCourse = document.getElementById("grantCourse");
+    const grantAmount = document.getElementById("grantAmount");
+    const videoCourseSelect = document.getElementById("videoCourseSelect");
+    const videoLessonSelect = document.getElementById("videoLessonSelect");
+    const videoEmbedUrl = document.getElementById("videoEmbedUrl");
+
+    let allOrders = [];
+    let activeStatusFilter = "all";
+    let savedVideoMap = {};
+
+    if (!sb) {
+      setupBanner.hidden = false;
+      adminLoginStatus.textContent = "ჯერ ჩასვი Supabase-ის მონაცემები supabase-config.js ფაილში.";
+      adminLoginStatus.classList.add("error");
+      document.getElementById("adminLoginBtn").disabled = true;
+    }
+
+    function populateCourseSelects() {
+      [grantCourse, videoCourseSelect].forEach((sel) => {
+        if (!sel) return;
+        sel.innerHTML = "";
+        Object.entries(COURSES).forEach(([id, c]) => {
+          const opt = document.createElement("option");
+          opt.value = id;
+          opt.textContent = `${c.title} (${c.price} ₾)`;
+          sel.appendChild(opt);
+        });
+      });
+      syncVideoLessons();
+    }
+
+    function syncVideoLessons() {
+      const courseId = videoCourseSelect.value;
+      const lessons = COURSES[courseId]?.lessons || [];
+      videoLessonSelect.innerHTML = "";
+      lessons.forEach((l) => {
+        const opt = document.createElement("option");
+        opt.value = l.id;
+        opt.textContent = l.title;
+        videoLessonSelect.appendChild(opt);
+      });
+      syncCurrentVideoUrl();
+    }
+
+    function syncCurrentVideoUrl() {
+      const key = `${videoCourseSelect.value}:${videoLessonSelect.value}`;
+      videoEmbedUrl.value = savedVideoMap[key] || "";
+    }
+
+    grantCourse?.addEventListener("change", () => {
+      const c = COURSES[grantCourse.value];
+      if (c) grantAmount.value = c.price;
+    });
+    videoCourseSelect?.addEventListener("change", syncVideoLessons);
+    videoLessonSelect?.addEventListener("change", syncCurrentVideoUrl);
+
+    function formatDate(iso) {
+      try {
+        const d = new Date(iso);
+        const dd = String(d.getDate()).padStart(2, "0");
+        const mm = String(d.getMonth() + 1).padStart(2, "0");
+        const hh = String(d.getHours()).padStart(2, "0");
+        const min = String(d.getMinutes()).padStart(2, "0");
+        return `${dd}.${mm}.${d.getFullYear()} · ${hh}:${min}`;
+      } catch (_) { return "—"; }
+    }
+
+    function formatMethod(m, months) {
+      if (m === "bog_installment") return `BOG განვადება (${months || 12} თვე)`;
+      if (m === "tbc_installment") return `TBC განვადება (${months || 12} თვე)`;
+      return "ბარათით გადახდა";
+    }
+
+    function renderKPIs() {
+      const total = allOrders.length;
+      const pending = allOrders.filter((o) => o.status === "pending").length;
+      const activeList = allOrders.filter((o) => o.status === "active");
+      const revenue = activeList.reduce((sum, o) => sum + Number(o.amount_gel || 0), 0);
+      document.getElementById("kpiTotal").textContent = total;
+      document.getElementById("kpiPending").textContent = pending;
+      document.getElementById("kpiActive").textContent = activeList.length;
+      document.getElementById("kpiRevenue").textContent = `${revenue} ₾`;
+    }
+
+    function renderOrdersTable() {
+      const q = (orderSearchInput.value || "").trim().toLowerCase();
+      const filtered = allOrders.filter((o) => {
+        if (activeStatusFilter !== "all" && o.status !== activeStatusFilter) return false;
+        if (!q) return true;
+        return [o.order_code, o.buyer_name, o.buyer_email, o.buyer_phone, COURSES[o.course_id]?.title || o.course_id]
+          .some((v) => String(v || "").toLowerCase().includes(q));
+      });
+
+      if (!filtered.length) {
+        ordersTableBody.innerHTML = '<tr><td colspan="7" class="empty-row">შეკვეთები ვერ მოიძებნა.</td></tr>';
+        return;
+      }
+
+      ordersTableBody.innerHTML = "";
+      filtered.forEach((order) => {
+        const tr = document.createElement("tr");
+        const badgeClass = order.status === "active"
+          ? "badge--active"
+          : order.status === "rejected" ? "badge--rejected" : "badge--pending";
+        const badgeText = order.status === "active"
+          ? "აქტიური"
+          : order.status === "rejected" ? "გათიშული" : "მოლოდინში";
+
+        tr.innerHTML = `
+          <td><span class="order-code">#${order.order_code}</span></td>
+          <td style="white-space:nowrap; color:var(--muted); font-size:0.78rem;">${formatDate(order.created_at)}</td>
+          <td class="buyer-cell">
+            <strong></strong>
+            <small class="buyer-email"></small>
+            <small class="buyer-phone"></small>
+          </td>
+          <td class="course-title"></td>
+          <td style="white-space:nowrap;">
+            <strong>${order.amount_gel} ₾</strong><br>
+            <small style="color:var(--muted);">${formatMethod(order.payment_method, order.installment_months)}</small>
+          </td>
+          <td><span class="badge ${badgeClass}">${badgeText}</span></td>
+          <td><div class="row-actions"></div></td>
+        `;
+        tr.querySelector(".buyer-cell strong").textContent = order.buyer_name;
+        tr.querySelector(".buyer-email").textContent = order.buyer_email;
+        tr.querySelector(".buyer-phone").textContent = order.buyer_phone || "";
+        tr.querySelector(".course-title").textContent = COURSES[order.course_id]?.title || order.course_id;
+
+        const actionsEl = tr.querySelector(".row-actions");
+        if (order.status !== "active") {
+          const approveBtn = document.createElement("button");
+          approveBtn.className = "btn btn-approve";
+          approveBtn.type = "button";
+          approveBtn.textContent = "✓ ჩართვა";
+          approveBtn.addEventListener("click", () => updateOrderStatus(order.id, "active"));
+          actionsEl.appendChild(approveBtn);
+        }
+        if (order.status !== "rejected") {
+          const rejectBtn = document.createElement("button");
+          rejectBtn.className = "btn btn-reject";
+          rejectBtn.type = "button";
+          rejectBtn.textContent = order.status === "active" ? "✕ გათიშვა" : "✕ უარი";
+          rejectBtn.addEventListener("click", () => updateOrderStatus(order.id, "rejected"));
+          actionsEl.appendChild(rejectBtn);
+        }
+
+        ordersTableBody.appendChild(tr);
+      });
+    }
+
+    async function loadAdminData() {
+      if (!sb) return;
+      ordersTableBody.innerHTML = '<tr><td colspan="7" class="empty-row">იტვირთება...</td></tr>';
+      const [ordersRes, videosRes] = await Promise.all([
+        sb.from("course_orders").select("*").order("created_at", { ascending: false }),
+        sb.from("course_videos").select("course_id, lesson_id, embed_url")
+      ]);
+      allOrders = ordersRes.data || [];
+      savedVideoMap = {};
+      (videosRes.data || []).forEach((row) => {
+        savedVideoMap[`${row.course_id}:${row.lesson_id}`] = row.embed_url;
+      });
+      syncCurrentVideoUrl();
+      renderKPIs();
+      renderOrdersTable();
+    }
+
+    async function updateOrderStatus(orderId, newStatus) {
+      if (!sb) return;
+      const payload = {
+        status: newStatus,
+        activated_at: newStatus === "active" ? new Date().toISOString() : null
+      };
+      const { error } = await sb.from("course_orders").update(payload).eq("id", orderId);
+      if (error) {
+        alert("სტატუსის განახლება ვერ მოხერხდა: " + error.message);
+        return;
+      }
+      await loadAdminData();
+    }
+
+    async function verifyAndEnterAdmin(user) {
+      if (!sb || !user) return false;
+      const { data: profile, error } = await sb
+        .from("profiles")
+        .select("is_admin, full_name")
+        .eq("id", user.id)
+        .maybeSingle();
+
+      if (error || !profile?.is_admin) {
+        await sb.auth.signOut();
+        adminLoginStatus.textContent = "ამ ანგარიშს არ აქვს ადმინისტრატორის უფლება (profiles.is_admin = true).";
+        adminLoginStatus.classList.add("error");
+        return false;
+      }
+
+      adminEmailLabel.textContent = user.email;
+      adminEmailLabel.hidden = false;
+      adminLogoutBtn.hidden = false;
+      adminLoginSection.hidden = true;
+      adminDashboard.hidden = false;
+      await loadAdminData();
+      return true;
+    }
+
+    adminLoginForm?.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      if (!sb) return;
+      adminLoginStatus.classList.remove("error");
+      adminLoginStatus.textContent = "მოწმდება მონაცემები...";
+      const { data, error } = await sb.auth.signInWithPassword({
+        email: adminEmailInput.value.trim(),
+        password: adminPassInput.value
+      });
+      if (error || !data?.user) {
+        adminLoginStatus.textContent = "ელ. ფოსტა ან პაროლი არასწორია.";
+        adminLoginStatus.classList.add("error");
+        return;
+      }
+      await verifyAndEnterAdmin(data.user);
+    });
+
+    adminLogoutBtn?.addEventListener("click", async () => {
+      if (sb) await sb.auth.signOut();
+      adminDashboard.hidden = true;
+      adminLoginSection.hidden = false;
+      adminEmailLabel.hidden = true;
+      adminLogoutBtn.hidden = true;
+      adminLoginStatus.textContent = "";
+    });
+
+    document.querySelectorAll("[data-admin-tab]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const target = btn.getAttribute("data-admin-tab");
+        document.querySelectorAll("[data-admin-tab]").forEach((b) => b.classList.toggle("is-active", b === btn));
+        document.getElementById("tabOrders").hidden = target !== "orders";
+        document.getElementById("tabGrant").hidden = target !== "grant";
+        document.getElementById("tabVideos").hidden = target !== "videos";
+      });
+    });
+
+    document.querySelectorAll("[data-status-filter]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        activeStatusFilter = btn.getAttribute("data-status-filter");
+        document.querySelectorAll("[data-status-filter]").forEach((b) => b.classList.toggle("is-active", b === btn));
+        renderOrdersTable();
+      });
+    });
+
+    orderSearchInput?.addEventListener("input", renderOrdersTable);
+    refreshOrdersBtn?.addEventListener("click", loadAdminData);
+
+    document.getElementById("manualGrantForm")?.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      if (!sb) return;
+      const statusEl = document.getElementById("grantStatus");
+      statusEl.classList.remove("error");
+      const name = document.getElementById("grantName").value.trim();
+      const email = document.getElementById("grantEmail").value.trim().toLowerCase();
+      const phone = document.getElementById("grantPhone").value.trim();
+      const courseId = grantCourse.value;
+      const paymentMethod = document.getElementById("grantPayment").value;
+      const amount = Number(grantAmount.value || 0);
+
+      if (name.length < 2 || !email.includes("@")) {
+        statusEl.textContent = "შეავსე სწორი სახელი და ელ. ფოსტა.";
+        statusEl.classList.add("error");
+        return;
+      }
+
+      statusEl.textContent = "ინახება...";
+      const code = `KPL-${String(new Date().getFullYear()).slice(-2)}-${Math.floor(1000 + Math.random() * 9000)}`;
+      const { error } = await sb.from("course_orders").insert({
+        order_code: code,
+        course_id: courseId,
+        buyer_name: name,
+        buyer_email: email,
+        buyer_phone: phone,
+        payment_method: paymentMethod,
+        installment_months: paymentMethod === "card" ? 1 : 12,
+        amount_gel: amount,
+        status: "active",
+        activated_at: new Date().toISOString()
+      });
+      if (error) {
+        statusEl.textContent = "შეცდომა: " + error.message;
+        statusEl.classList.add("error");
+        return;
+      }
+      e.target.reset();
+      grantAmount.value = COURSES[grantCourse.value]?.price || 119;
+      statusEl.textContent = `წვდომა გაიხსნა! შეკვეთა #${code} დაემატა აქტიური სტატუსით (${email}).`;
+      await loadAdminData();
+    });
+
+    document.getElementById("videoLinkForm")?.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      if (!sb) return;
+      const statusEl = document.getElementById("videoStatus");
+      statusEl.classList.remove("error");
+      const courseId = videoCourseSelect.value;
+      const lessonId = videoLessonSelect.value;
+      const url = videoEmbedUrl.value.trim();
+
+      if (!url.startsWith("https://")) {
+        statusEl.textContent = "გთხოვ, ჩასვი ვალიდური https:// ბმული.";
+        statusEl.classList.add("error");
+        return;
+      }
+      statusEl.textContent = "ინახება...";
+      const { error } = await sb.from("course_videos").upsert({
+        course_id: courseId,
+        lesson_id: lessonId,
+        embed_url: url,
+        updated_at: new Date().toISOString()
+      });
+      if (error) {
+        statusEl.textContent = "შეცდომა: " + error.message;
+        statusEl.classList.add("error");
+        return;
+      }
+      savedVideoMap[`${courseId}:${lessonId}`] = url;
+      statusEl.textContent = "დაცული ვიდეო-ბმული წარმატებით შეინახა!";
+    });
+
+    populateCourseSelects();
+
+    if (sb) {
+      sb.auth.getSession().then(({ data }) => {
+        if (data?.session?.user) verifyAndEnterAdmin(data.session.user);
+      });
+    }
+  </script>
+</body>
+</html>

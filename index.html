@@ -13,7 +13,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Georgian:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=202632">
+  <link rel="stylesheet" href="style.css?v=202638">
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -546,21 +546,61 @@
 
       <div id="cabinetAuthBox">
         <p class="cabinet-modal-desc" data-i18n="cabinet.desc">
-          გაიარე ავტორიზაცია იმისთვის, რომ მიიღო წვდომა სასურველ კურსზე.
+          გაიარე ავტორიზაცია ან დარეგისტრირდი, რომ ნახო შენი შეძენილი კურსები და სასწავლო მასალები.
         </p>
+
+        <div class="cabinet-auth-tabs" role="tablist" aria-label="ავტორიზაცია და რეგისტრაცია">
+          <button class="cabinet-auth-tab is-active" id="cabinetTabLogin" type="button" role="tab" aria-selected="true" data-auth-tab="login" data-i18n="cabinet.tabLogin">ავტორიზაცია</button>
+          <button class="cabinet-auth-tab" id="cabinetTabRegister" type="button" role="tab" aria-selected="false" data-auth-tab="register" data-i18n="cabinet.tabRegister">რეგისტრაცია</button>
+        </div>
+
         <form class="cabinet-login-form" id="cabinetLoginForm" novalidate>
           <label class="field">
             <span data-i18n="form.email">ელ. ფოსტა</span>
             <input type="email" id="cabinetEmailInput" name="cabinetEmail" autocomplete="email" placeholder="student@example.com" required>
           </label>
           <label class="field">
-            <span data-i18n="cabinet.code">წვდომის კოდი</span>
-            <input type="password" id="cabinetCodeInput" name="cabinetCode" autocomplete="current-password" placeholder="შეიყვანე წვდომის კოდი" data-i18n-placeholder="cabinet.codePh" required minlength="4">
+            <span data-i18n="cabinet.password">პაროლი ან წვდომის კოდი</span>
+            <input type="password" id="cabinetCodeInput" name="cabinetCode" autocomplete="current-password" placeholder="შეიყვანე პაროლი" data-i18n-placeholder="cabinet.passwordPh" required minlength="4">
           </label>
           <div class="cabinet-login-actions">
             <button class="btn btn-primary" type="submit"><span data-i18n="cabinet.login">ავტორიზაცია</span> <span class="btn-arrow">→</span></button>
+            <button class="cabinet-forgot-btn" id="cabinetForgotBtn" type="button" data-i18n="cabinet.forgot">დამავიწყდა პაროლი?</button>
           </div>
+          <p class="cabinet-auth-switch">
+            <span data-i18n="cabinet.noAccount">ჯერ არ გაქვს ანგარიში?</span>
+            <button class="inline-legal-btn" type="button" data-auth-tab="register" data-i18n="cabinet.goRegister">დარეგისტრირდი</button>
+          </p>
           <p class="form-status" id="cabinetAuthStatus" role="status" aria-live="polite"></p>
+        </form>
+
+        <form class="cabinet-login-form" id="cabinetRegisterForm" hidden novalidate>
+          <label class="field">
+            <span data-i18n="form.name">სახელი და გვარი</span>
+            <input type="text" id="cabinetRegName" name="regName" autocomplete="name" placeholder="მაგ. ნინო ბერიძე" data-i18n-placeholder="form.namePh" required minlength="2">
+          </label>
+          <label class="field">
+            <span data-i18n="form.email">ელ. ფოსტა</span>
+            <input type="email" id="cabinetRegEmail" name="regEmail" autocomplete="email" placeholder="name@example.com" required>
+          </label>
+          <div class="form-row">
+            <label class="field">
+              <span data-i18n="cabinet.regPass">პაროლი</span>
+              <input type="password" id="cabinetRegPassword" name="regPassword" autocomplete="new-password" placeholder="მინ. 6 სიმბოლო" data-i18n-placeholder="cabinet.regPassPh" required minlength="6">
+            </label>
+            <label class="field">
+              <span data-i18n="cabinet.regPassConfirm">გაიმეორე პაროლი</span>
+              <input type="password" id="cabinetRegPasswordConfirm" name="regPasswordConfirm" autocomplete="new-password" placeholder="გაიმეორე პაროლი" data-i18n-placeholder="cabinet.regPassConfirmPh" required minlength="6">
+            </label>
+          </div>
+          <div class="cabinet-login-actions">
+            <button class="btn btn-primary" type="submit"><span data-i18n="cabinet.registerBtn">რეგისტრაცია</span> <span class="btn-arrow">→</span></button>
+          </div>
+          <p class="cabinet-auth-switch">
+            <span data-i18n="cabinet.haveAccount">უკვე გაქვს ანგარიში?</span>
+            <button class="inline-legal-btn" type="button" data-auth-tab="login" data-i18n="cabinet.goLogin">შესვლა</button>
+          </p>
+          <p class="form-status" id="cabinetRegStatus" role="status" aria-live="polite"></p>
         </form>
       </div>
 
@@ -569,46 +609,86 @@
           <div>
             <span class="cabinet-status-dot" aria-hidden="true"></span>
             <strong id="cabinetStudentBadge">სტუდენტი</strong>
-            <span class="cabinet-shield-tag" data-i18n="cabinet.shield">დაცული სტრიმინგი · ჩამოტვირთვა გამორთულია</span>
+            <span class="cabinet-shield-tag" id="cabinetCoursesCountTag">0 შეძენილი კურსი</span>
           </div>
-          <button class="btn btn-secondary btn-sm" id="cabinetLogoutBtn" type="button" data-i18n="cabinet.logout">გასვლა</button>
+          <div class="cabinet-topbar-actions">
+            <a class="btn btn-secondary btn-sm" id="cabinetAdminLink" href="admin.html" hidden data-i18n="cabinet.adminPanel">ადმინ-პანელი</a>
+            <button class="btn btn-secondary btn-sm" id="cabinetLogoutBtn" type="button" data-i18n="cabinet.logout">გასვლა</button>
+          </div>
         </div>
 
-        <div class="cabinet-courses-bar" id="cabinetCourseList" role="tablist" aria-label="შეძენილი კურსები"></div>
+        <!-- OVERVIEW: MY PURCHASED COURSES -->
+        <div class="cabinet-overview" id="cabinetOverview">
+          <div class="cabinet-overview-head">
+            <div>
+              <h4 data-i18n="cabinet.purchasedTitle">ჩემი შეძენილი კურსები</h4>
+              <p class="cabinet-overview-sub" data-i18n="cabinet.purchasedSub">აქ თავმოყრილია შენი აქტიური პროგრამები, შეძენის დეტალები და სწავლის პროგრესი.</p>
+            </div>
+            <button class="btn btn-secondary btn-sm" id="cabinetBrowseCoursesBtn" type="button" data-i18n="cabinet.browseCatalog">+ კურსების კატალოგი</button>
+          </div>
 
-        <div class="cabinet-grid">
-          <div class="cabinet-player-col">
-            <div class="cabinet-player-shell" id="cabinetPlayerShell" oncontextmenu="return false;">
-              <div class="cabinet-watermark" id="cabinetWatermark" aria-hidden="true"></div>
-              <iframe
-                id="cabinetVideoFrame"
-                class="cabinet-video-frame"
-                title="Kepler დაცული ვიდეოგაკვეთილი"
-                allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; fullscreen"
-                referrerpolicy="strict-origin-when-cross-origin"
-                allowfullscreen
-                hidden
-              ></iframe>
-              <div class="cabinet-player-placeholder" id="cabinetPlayerPlaceholder">
-                <span class="player-lock-badge" data-i18n="cabinet.badge">დაცული სტრიმინგი</span>
-                <h4 id="cabinetPlaceholderTitle" data-i18n="cabinet.playerTitle">ვიდეოგაკვეთილი იტვირთება დაცული პლატფორმიდან</h4>
-                <p id="cabinetPlaceholderDesc" data-i18n="cabinet.playerDesc">
-                  ეს გაკვეთილი ხელმისაწვდომია მხოლოდ ავტორიზებული სტუდენტებისთვის დაცულ სტრიმინგ-რეჟიმში, ჩამოტვირთვის გარეშე.
-                </p>
+          <div class="cabinet-empty-state" id="cabinetEmptyState" hidden>
+            <div class="cabinet-empty-icon" aria-hidden="true">
+              <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
+            </div>
+            <h4 data-i18n="cabinet.emptyTitle">ჯერ არ გაქვს შეძენილი კურსი</h4>
+            <p data-i18n="cabinet.emptyDesc">შეარჩიე სასურველი კურსი კატალოგიდან — შეძენისთანავე ის ავტომატურად აისახება შენს სივრცეში შეძენის თარიღითა და მოდულებით.</p>
+            <button class="btn btn-primary btn-sm" id="cabinetEmptyBrowseBtn" type="button"><span data-i18n="cabinet.emptyCta">კურსების არჩევა</span> <span class="btn-arrow">→</span></button>
+          </div>
+
+          <div class="cabinet-purchased-grid" id="cabinetPurchasedGrid"></div>
+        </div>
+
+        <!-- COURSE PLAYER VIEW -->
+        <div class="cabinet-player-view" id="cabinetPlayerView" hidden>
+          <div class="cabinet-player-nav">
+            <button class="cabinet-back-btn" id="cabinetBackToCourses" type="button" data-i18n="cabinet.backToCourses">← შეძენილ კურსებზე დაბრუნება</button>
+            <span class="cabinet-shield-tag" data-i18n="cabinet.shield">დაცული სტრიმინგი · ჩამოტვირთვა გამორთულია</span>
+          </div>
+
+          <div class="cabinet-enrollment-bar" id="cabinetEnrollmentBar"></div>
+
+          <div class="cabinet-courses-bar" id="cabinetCourseList" role="tablist" aria-label="შეძენილი კურსები"></div>
+
+          <div class="cabinet-grid">
+            <div class="cabinet-player-col">
+              <div class="cabinet-player-shell" id="cabinetPlayerShell" oncontextmenu="return false;">
+                <div class="cabinet-watermark" id="cabinetWatermark" aria-hidden="true"></div>
+                <iframe
+                  id="cabinetVideoFrame"
+                  class="cabinet-video-frame"
+                  title="Kepler დაცული ვიდეოგაკვეთილი"
+                  allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; fullscreen"
+                  referrerpolicy="strict-origin-when-cross-origin"
+                  allowfullscreen
+                  hidden
+                ></iframe>
+                <div class="cabinet-player-placeholder" id="cabinetPlayerPlaceholder">
+                  <span class="player-lock-badge" data-i18n="cabinet.badge">დაცული სტრიმინგი</span>
+                  <h4 id="cabinetPlaceholderTitle" data-i18n="cabinet.playerTitle">ვიდეოგაკვეთილი იტვირთება დაცული პლატფორმიდან</h4>
+                  <p id="cabinetPlaceholderDesc" data-i18n="cabinet.playerDesc">
+                    ეს გაკვეთილი ხელმისაწვდომია მხოლოდ ავტორიზებული სტუდენტებისთვის დაცულ სტრიმინგ-რეჟიმში, ჩამოტვირთვის გარეშე.
+                  </p>
+                </div>
+              </div>
+
+              <div class="cabinet-lesson-details">
+                <div class="cabinet-lesson-head">
+                  <div>
+                    <div class="cabinet-lesson-meta" id="cabinetLessonMeta">მოდული 01 · დაცული ვიდეო</div>
+                    <h4 id="cabinetLessonTitle">გაკვეთილის სათაური</h4>
+                  </div>
+                  <button class="btn btn-secondary btn-sm cabinet-complete-btn" id="cabinetLessonCompleteBtn" type="button">გავლილად მონიშვნა</button>
+                </div>
+                <p id="cabinetLessonSummary">გაკვეთილის აღწერა.</p>
               </div>
             </div>
 
-            <div class="cabinet-lesson-details">
-              <div class="cabinet-lesson-meta" id="cabinetLessonMeta">მოდული 01 · დაცული ვიდეო</div>
-              <h4 id="cabinetLessonTitle">გაკვეთილის სათაური</h4>
-              <p id="cabinetLessonSummary">გაკვეთილის აღწერა.</p>
-            </div>
+            <aside class="cabinet-sidebar" aria-label="კურსის გაკვეთილები">
+              <h4 data-i18n="cabinet.modules">კურსის მოდულები</h4>
+              <div class="cabinet-lesson-list" id="cabinetLessonList"></div>
+            </aside>
           </div>
-
-          <aside class="cabinet-sidebar" aria-label="კურსის გაკვეთილები">
-            <h4 data-i18n="cabinet.modules">კურსის მოდულები</h4>
-            <div class="cabinet-lesson-list" id="cabinetLessonList"></div>
-          </aside>
         </div>
       </div>
     </div>
@@ -794,6 +874,8 @@
     </form>
   </section>
 
-  <script src="script.js?v=202632" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2" defer></script>
+  <script src="supabase-config.js?v=202640" defer></script>
+  <script src="script.js?v=202640" defer></script>
 </body>
 </html>

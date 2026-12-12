@@ -487,18 +487,35 @@ if ("IntersectionObserver" in window) {
   revealEls.forEach((el) => el.classList.add("in-view"));
 }
 
-/* ---------- 5. Protected Student Cabinet Modal (External Streaming, No Download) ---------- */
+/* ---------- 5. Protected Student Cabinet Modal (Auth + Registration + Purchased Courses + Streaming) ---------- */
 const cabinetModal = document.getElementById("cabinetModal");
 const cabinetModalDialog = document.getElementById("cabinetModalDialog");
 const cabinetClose = document.getElementById("cabinetClose");
 const cabinetAuthBox = document.getElementById("cabinetAuthBox");
 const cabinetWorkspace = document.getElementById("cabinetWorkspace");
+const cabinetTabLogin = document.getElementById("cabinetTabLogin");
+const cabinetTabRegister = document.getElementById("cabinetTabRegister");
 const cabinetLoginForm = document.getElementById("cabinetLoginForm");
+const cabinetRegisterForm = document.getElementById("cabinetRegisterForm");
 const cabinetEmailInput = document.getElementById("cabinetEmailInput");
 const cabinetCodeInput = document.getElementById("cabinetCodeInput");
 const cabinetAuthStatus = document.getElementById("cabinetAuthStatus");
+const cabinetRegName = document.getElementById("cabinetRegName");
+const cabinetRegEmail = document.getElementById("cabinetRegEmail");
+const cabinetRegPassword = document.getElementById("cabinetRegPassword");
+const cabinetRegPasswordConfirm = document.getElementById("cabinetRegPasswordConfirm");
+const cabinetRegStatus = document.getElementById("cabinetRegStatus");
 const cabinetLogoutBtn = document.getElementById("cabinetLogoutBtn");
 const cabinetStudentBadge = document.getElementById("cabinetStudentBadge");
+const cabinetCoursesCountTag = document.getElementById("cabinetCoursesCountTag");
+const cabinetOverview = document.getElementById("cabinetOverview");
+const cabinetEmptyState = document.getElementById("cabinetEmptyState");
+const cabinetPurchasedGrid = document.getElementById("cabinetPurchasedGrid");
+const cabinetBrowseCoursesBtn = document.getElementById("cabinetBrowseCoursesBtn");
+const cabinetEmptyBrowseBtn = document.getElementById("cabinetEmptyBrowseBtn");
+const cabinetPlayerView = document.getElementById("cabinetPlayerView");
+const cabinetBackToCourses = document.getElementById("cabinetBackToCourses");
+const cabinetEnrollmentBar = document.getElementById("cabinetEnrollmentBar");
 const cabinetCourseList = document.getElementById("cabinetCourseList");
 const cabinetLessonList = document.getElementById("cabinetLessonList");
 const cabinetPlayerShell = document.getElementById("cabinetPlayerShell");
@@ -509,15 +526,751 @@ const cabinetWatermark = document.getElementById("cabinetWatermark");
 const cabinetLessonMeta = document.getElementById("cabinetLessonMeta");
 const cabinetLessonTitle = document.getElementById("cabinetLessonTitle");
 const cabinetLessonSummary = document.getElementById("cabinetLessonSummary");
+const cabinetLessonCompleteBtn = document.getElementById("cabinetLessonCompleteBtn");
+const cabinetForgotBtn = document.getElementById("cabinetForgotBtn");
+const cabinetAdminLink = document.getElementById("cabinetAdminLink");
+
+/* ---------- Supabase Cloud Client (loaded from supabase-config.js) ---------- */
+let _supabaseClient = null;
+function getSupabaseClient() {
+  if (_supabaseClient) return _supabaseClient;
+  const cfg = window.KEPLER_SUPABASE_CONFIG || {};
+  const url = String(cfg.URL || "").trim();
+  const key = String(cfg.ANON_KEY || "").trim();
+  if (!url || !key || !url.startsWith("https://") || !window.supabase?.createClient) {
+    return null;
+  }
+  _supabaseClient = window.supabase.createClient(url, key);
+  return _supabaseClient;
+}
+
+function isSupabaseEnabled() {
+  return Boolean(getSupabaseClient());
+}
+
+async function loadCloudAccount(user) {
+  const sb = getSupabaseClient();
+  if (!sb || !user || !user.email) return null;
+  const email = user.email.trim().toLowerCase();
+
+  const [profileRes, ordersRes, progressRes, videosRes] = await Promise.all([
+    sb.from("profiles").select("full_name, is_admin").eq("id", user.id).maybeSingle(),
+    sb.from("course_orders")
+      .select("id, order_code, course_id, buyer_name, buyer_email, buyer_phone, payment_method, installment_months, amount_gel, status, created_at, activated_at")
+      .eq("buyer_email", email)
+      .order("created_at", { ascending: false }),
+    sb.from("lesson_progress").select("course_id, lesson_id").eq("user_id", user.id),
+    sb.from("course_videos").select("course_id, lesson_id, embed_url")
+  ]);
+
+  const enrollments = (ordersRes.data || [])
+    .filter((row) => row.status !== "rejected")
+    .map((row) => ({
+      id: row.id,
+      orderId: row.order_code,
+      courseId: row.course_id,
+      purchasedAt: row.created_at,
+      paymentMethod: row.payment_method,
+      months: row.installment_months || 1,
+      amountPaid: Number(row.amount_gel || 0),
+      phone: row.buyer_phone || "",
+      status: row.status
+    }));
+
+  const completedLessons = {};
+  (progressRes.data || []).forEach((row) => {
+    if (!completedLessons[row.course_id]) completedLessons[row.course_id] = [];
+    if (!completedLessons[row.course_id].includes(row.lesson_id)) {
+      completedLessons[row.course_id].push(row.lesson_id);
+    }
+  });
+
+  const videoUrls = {};
+  (videosRes.data || []).forEach((row) => {
+    if (row.embed_url) videoUrls[`${row.course_id}:${row.lesson_id}`] = row.embed_url;
+  });
+
+  return {
+    id: user.id,
+    email,
+    name: profileRes.data?.full_name || user.user_metadata?.full_name || email.split("@")[0],
+    isAdmin: Boolean(profileRes.data?.is_admin),
+    enrollments,
+    completedLessons,
+    videoUrls
+  };
+}
+
+/* Local storage repository (designed to swap cleanly to Supabase / Backend API later) */
+const CabinetStore = {
+  ACCOUNTS_KEY: "kepler_cabinet_accounts_v1",
+  SESSION_KEY: "kepler_cabinet_session_v1",
+
+  normalizeEmail(email) {
+    return String(email || "").trim().toLowerCase();
+  },
+
+  readAccounts() {
+    try {
+      const raw = localStorage.getItem(this.ACCOUNTS_KEY);
+      const parsed = raw ? JSON.parse(raw) : {};
+      return parsed && typeof parsed === "object" ? parsed : {};
+    } catch (_) {
+      return {};
+    }
+  },
+
+  writeAccounts(accounts) {
+    try {
+      localStorage.setItem(this.ACCOUNTS_KEY, JSON.stringify(accounts));
+    } catch (_) { /* ignore storage quota errors */ }
+  },
+
+  getAccount(email) {
+    const key = this.normalizeEmail(email);
+    if (!key) return null;
+    const accounts = this.readAccounts();
+    return accounts[key] || null;
+  },
+
+  getSessionEmail() {
+    try {
+      return this.normalizeEmail(localStorage.getItem(this.SESSION_KEY) || "");
+    } catch (_) {
+      return "";
+    }
+  },
+
+  setSessionEmail(email) {
+    try {
+      const key = this.normalizeEmail(email);
+      if (key) localStorage.setItem(this.SESSION_KEY, key);
+      else localStorage.removeItem(this.SESSION_KEY);
+    } catch (_) { /* ignore */ }
+  },
+
+  register({ name, email, password }) {
+    const key = this.normalizeEmail(email);
+    const accounts = this.readAccounts();
+    const existing = accounts[key];
+
+    if (existing && existing.password) {
+      return { ok: false, reason: "exists" };
+    }
+
+    const account = {
+      email: key,
+      name: String(name || "").trim(),
+      password: String(password || ""),
+      createdAt: existing?.createdAt || new Date().toISOString(),
+      enrollments: Array.isArray(existing?.enrollments) ? existing.enrollments : [],
+      completedLessons: existing?.completedLessons && typeof existing.completedLessons === "object"
+        ? existing.completedLessons
+        : {}
+    };
+
+    accounts[key] = account;
+    this.writeAccounts(accounts);
+    this.setSessionEmail(key);
+    return { ok: true, account };
+  },
+
+  loginLocal({ email, password }) {
+    const key = this.normalizeEmail(email);
+    const account = this.getAccount(key);
+    if (account && account.password && account.password === String(password || "")) {
+      this.setSessionEmail(key);
+      return { ok: true, account };
+    }
+    return { ok: false, accountExists: Boolean(account && account.password) };
+  },
+
+  generateOrderId() {
+    const yy = String(new Date().getFullYear()).slice(-2);
+    const num = Math.floor(1000 + Math.random() * 9000);
+    return `KPL-${yy}-${num}`;
+  },
+
+  ensureDemoAccount(email) {
+    const key = this.normalizeEmail(email);
+    const accounts = this.readAccounts();
+    const existing = accounts[key];
+    const nowIso = new Date().toISOString();
+    const defaultEnrollments = Object.values(CONFIG.COURSES).map((c, idx) => ({
+      orderId: `KPL-DEMO-${101 + idx}`,
+      courseId: c.id,
+      purchasedAt: nowIso,
+      paymentMethod: "card",
+      months: 1,
+      amountPaid: c.price,
+      status: "active"
+    }));
+
+    const account = existing && Array.isArray(existing.enrollments) && existing.enrollments.length
+      ? existing
+      : {
+          email: key,
+          name: existing?.name || key.split("@")[0],
+          password: existing?.password || "",
+          createdAt: existing?.createdAt || nowIso,
+          enrollments: defaultEnrollments,
+          completedLessons: existing?.completedLessons || {}
+        };
+
+    accounts[key] = account;
+    this.writeAccounts(accounts);
+    this.setSessionEmail(key);
+    return account;
+  },
+
+  addEnrollment({ email, name, phone, courseId, paymentMethod, months, amountPaid, status = "pending" }) {
+    const key = this.normalizeEmail(email);
+    if (!key || !CONFIG.COURSES[courseId]) return null;
+    const accounts = this.readAccounts();
+    const existing = accounts[key] || {
+      email: key,
+      name: String(name || "").trim() || key.split("@")[0],
+      password: "",
+      createdAt: new Date().toISOString(),
+      enrollments: [],
+      completedLessons: {}
+    };
+
+    if (name && (!existing.name || existing.name === key.split("@")[0])) {
+      existing.name = String(name).trim();
+    }
+    if (!Array.isArray(existing.enrollments)) existing.enrollments = [];
+
+    const idx = existing.enrollments.findIndex((item) => item.courseId === courseId);
+    const prev = idx >= 0 ? existing.enrollments[idx] : null;
+
+    const entry = {
+      orderId: prev?.orderId || this.generateOrderId(),
+      courseId,
+      purchasedAt: new Date().toISOString(),
+      paymentMethod: paymentMethod || "card",
+      months: Number(months || 1),
+      amountPaid: Number(amountPaid ?? CONFIG.COURSES[courseId].price),
+      phone: String(phone || prev?.phone || "").trim(),
+      status: prev?.status === "active" ? "active" : status
+    };
+
+    if (idx >= 0) {
+      existing.enrollments[idx] = { ...prev, ...entry };
+    } else {
+      existing.enrollments.unshift(entry);
+    }
+
+    accounts[key] = existing;
+    this.writeAccounts(accounts);
+    return { account: existing, enrollment: entry };
+  },
+
+  approveEnrollment(email, courseId) {
+    const key = this.normalizeEmail(email);
+    const accounts = this.readAccounts();
+    const account = accounts[key];
+    if (!account || !Array.isArray(account.enrollments)) return null;
+    const item = account.enrollments.find((e) => e.courseId === courseId);
+    if (!item) return null;
+    item.status = "active";
+    item.activatedAt = new Date().toISOString();
+    accounts[key] = account;
+    this.writeAccounts(accounts);
+    return account;
+  },
+
+  toggleLessonComplete(email, courseId, lessonId) {
+    const key = this.normalizeEmail(email);
+    const accounts = this.readAccounts();
+    const account = accounts[key];
+    if (!account) return false;
+    if (!account.completedLessons || typeof account.completedLessons !== "object") {
+      account.completedLessons = {};
+    }
+    const list = Array.isArray(account.completedLessons[courseId]) ? account.completedLessons[courseId] : [];
+    const idx = list.indexOf(lessonId);
+    let completed = false;
+    if (idx >= 0) {
+      list.splice(idx, 1);
+      completed = false;
+    } else {
+      list.push(lessonId);
+      completed = true;
+    }
+    account.completedLessons[courseId] = list;
+    accounts[key] = account;
+    this.writeAccounts(accounts);
+    return completed;
+  },
+
+  getCompletedLessons(email, courseId) {
+    const account = this.getAccount(email);
+    const list = account?.completedLessons?.[courseId];
+    return Array.isArray(list) ? list : [];
+  }
+};
 
 const cabinetState = {
+  userId: "",
   studentEmail: "",
-  unlockedCourseIds: [],
-  activeCourseId: "ai-automation",
+  studentName: "",
+  isAdmin: false,
+  enrollments: [],
+  completedLessons: {},
+  videoUrls: {},
+  activeView: "overview",
+  activeCourseId: "",
   activeLessonId: ""
 };
 
-function openCabinetModal() {
+function isEnLang() {
+  return document.documentElement.lang === "en";
+}
+
+function formatPurchaseDate(isoStr) {
+  try {
+    const d = isoStr ? new Date(isoStr) : new Date();
+    if (Number.isNaN(d.getTime())) return "—";
+    const dd = String(d.getDate()).padStart(2, "0");
+    const mm = String(d.getMonth() + 1).padStart(2, "0");
+    const yyyy = d.getFullYear();
+    return `${dd}.${mm}.${yyyy}`;
+  } catch (_) {
+    return "—";
+  }
+}
+
+function formatPaymentLabel(method, months) {
+  const en = isEnLang();
+  const m = Number(months || 12);
+  if (method === "bog_installment") {
+    return en ? `BOG 0% Installments · ${m} mo` : `BOG განვადება · ${m} თვე`;
+  }
+  if (method === "tbc_installment") {
+    return en ? `TBC 0% Installments · ${m} mo` : `TBC განვადება · ${m} თვე`;
+  }
+  return en ? "Online Card Payment" : "ბარათით გადახდა";
+}
+
+function setAuthTab(mode) {
+  const isRegister = mode === "register";
+  if (cabinetLoginForm) cabinetLoginForm.hidden = isRegister;
+  if (cabinetRegisterForm) cabinetRegisterForm.hidden = !isRegister;
+  cabinetTabLogin?.classList.toggle("is-active", !isRegister);
+  cabinetTabLogin?.setAttribute("aria-selected", String(!isRegister));
+  cabinetTabRegister?.classList.toggle("is-active", isRegister);
+  cabinetTabRegister?.setAttribute("aria-selected", String(isRegister));
+  setCabinetAuthMessage("");
+  setCabinetRegMessage("");
+  setTimeout(() => (isRegister ? cabinetRegName : cabinetEmailInput)?.focus(), 40);
+}
+
+function setCabinetAuthMessage(text, isError = false) {
+  if (!cabinetAuthStatus) return;
+  cabinetAuthStatus.textContent = text;
+  cabinetAuthStatus.classList.toggle("error", isError);
+}
+
+function setCabinetRegMessage(text, isError = false) {
+  if (!cabinetRegStatus) return;
+  cabinetRegStatus.textContent = text;
+  cabinetRegStatus.classList.toggle("error", isError);
+}
+
+function updateWatermark() {
+  if (!cabinetWatermark || !cabinetState.studentEmail) return;
+  const stamp = formatPurchaseDate(new Date().toISOString());
+  cabinetWatermark.textContent = `${cabinetState.studentEmail} · ${stamp} · KEPLER DRM`;
+}
+
+function getCourseProgress(courseId) {
+  const course = CONFIG.COURSES[courseId];
+  const total = course?.lessons?.length || 0;
+  const doneIds = isSupabaseEnabled()
+    ? (Array.isArray(cabinetState.completedLessons[courseId]) ? cabinetState.completedLessons[courseId] : [])
+    : CabinetStore.getCompletedLessons(cabinetState.studentEmail, courseId);
+  const done = course ? course.lessons.filter((l) => doneIds.includes(l.id)).length : 0;
+  const pct = total ? Math.round((done / total) * 100) : 0;
+  return { done, total, pct, doneIds };
+}
+
+function showCabinetOverview() {
+  cabinetState.activeView = "overview";
+  if (cabinetVideoFrame) {
+    cabinetVideoFrame.src = "";
+    cabinetVideoFrame.hidden = true;
+  }
+  if (cabinetOverview) cabinetOverview.hidden = false;
+  if (cabinetPlayerView) cabinetPlayerView.hidden = true;
+  renderPurchasedCoursesOverview();
+}
+
+function renderPurchasedCoursesOverview() {
+  const en = isEnLang();
+  const cloud = isSupabaseEnabled();
+  const account = cloud ? null : CabinetStore.getAccount(cabinetState.studentEmail);
+  const validEnrollments = (cloud ? cabinetState.enrollments : (account?.enrollments || cabinetState.enrollments || []))
+    .filter((item) => Boolean(CONFIG.COURSES[item.courseId]));
+  cabinetState.enrollments = validEnrollments;
+
+  const count = validEnrollments.length;
+  if (cabinetCoursesCountTag) {
+    cabinetCoursesCountTag.textContent = en
+      ? `${count} Purchased ${count === 1 ? "Course" : "Courses"}`
+      : `${count} შეძენილი კურსი`;
+  }
+
+  if (cabinetEmptyState) cabinetEmptyState.hidden = count > 0;
+  if (!cabinetPurchasedGrid) return;
+  cabinetPurchasedGrid.innerHTML = "";
+
+  validEnrollments.forEach((enrollment) => {
+    const course = CONFIG.COURSES[enrollment.courseId];
+    if (!course) return;
+    const progress = getCourseProgress(course.id);
+    const isPending = enrollment.status !== "active";
+    const orderCode = enrollment.orderId || "KPL-ORDER";
+
+    const card = document.createElement("article");
+    card.className = "purchased-course-card";
+
+    const top = document.createElement("div");
+    top.innerHTML = `
+      <div class="purchased-card-top">
+        <span class="purchased-status-pill${isPending ? " is-pending" : ""}">
+          ${isPending
+            ? (en ? "Pending Verification" : "დადასტურების მოლოდინში")
+            : (en ? "Active Access" : "აქტიური წვდომა")}
+        </span>
+        <span class="purchased-order-id">#${orderCode}</span>
+        <span class="purchased-pay-pill">${formatPaymentLabel(enrollment.paymentMethod, enrollment.months)}</span>
+      </div>
+      <h5></h5>
+      <p class="purchased-course-meta-line"></p>
+    `;
+    top.querySelector("h5").textContent = course.title;
+    top.querySelector(".purchased-course-meta-line").textContent = course.meta;
+
+    const metaGrid = document.createElement("div");
+    metaGrid.className = "purchased-meta-grid";
+    metaGrid.innerHTML = `
+      <div class="purchased-meta-item">
+        <span>${en ? "Order ID" : "შეკვეთის №"}</span>
+        <strong>${orderCode}</strong>
+      </div>
+      <div class="purchased-meta-item">
+        <span>${en ? "Order Date" : "შეძენის თარიღი"}</span>
+        <strong>${formatPurchaseDate(enrollment.purchasedAt)}</strong>
+      </div>
+      <div class="purchased-meta-item">
+        <span>${en ? "Amount" : "თანხა"}</span>
+        <strong>${enrollment.amountPaid} ₾</strong>
+      </div>
+      <div class="purchased-meta-item">
+        <span>${en ? "Access Status" : "წვდომის სტატუსი"}</span>
+        <strong>${isPending
+          ? (en ? "Awaiting Admin Approval" : "მოწმდება ადმინის მიერ")
+          : (en ? "24/7 Protected" : "24/7 დაცული")}</strong>
+      </div>
+    `;
+
+    const actions = document.createElement("div");
+    actions.className = "purchased-card-actions";
+
+    if (isPending) {
+      const note = document.createElement("div");
+      note.className = "purchased-pending-note";
+      note.textContent = en
+        ? `Once payment is verified for order #${orderCode}, the administrator will activate your course access.`
+        : `გადახდის დადასტურებისთანავე ადმინისტრატორი გაააქტიურებს წვდომას შეკვეთის ნომრით #${orderCode}.`;
+
+      const lockedBtn = document.createElement("button");
+      lockedBtn.type = "button";
+      lockedBtn.className = "btn btn-secondary btn-sm";
+      lockedBtn.disabled = true;
+      lockedBtn.textContent = en
+        ? "Access Locked · Pending Approval"
+        : "წვდომა დაბლოკილია · მოლოდინში";
+      actions.appendChild(lockedBtn);
+
+      if (!CONFIG.CABINET_AUTH_ENDPOINT && !isSupabaseEnabled()) {
+        const approveBtn = document.createElement("button");
+        approveBtn.type = "button";
+        approveBtn.className = "demo-approve-btn";
+        approveBtn.textContent = en
+          ? "Demo: Simulate Admin Approval ✓"
+          : "დემო: ადმინის დადასტურების სიმულაცია ✓";
+        approveBtn.addEventListener("click", () => {
+          const updated = CabinetStore.approveEnrollment(cabinetState.studentEmail, course.id);
+          if (updated) {
+            cabinetState.enrollments = updated.enrollments;
+            renderPurchasedCoursesOverview();
+          }
+        });
+        actions.appendChild(approveBtn);
+      }
+
+      card.append(top, metaGrid, note, actions);
+    } else {
+      const progWrap = document.createElement("div");
+      progWrap.className = "purchased-progress-wrap";
+      progWrap.innerHTML = `
+        <div class="purchased-progress-head">
+          <span>${en ? "Progress" : "სწავლის პროგრესი"}: ${progress.done}/${progress.total} ${en ? "modules" : "მოდული"}</span>
+          <span>${progress.pct}%</span>
+        </div>
+        <div class="purchased-progress-bar">
+          <div class="purchased-progress-fill" style="width: ${progress.pct}%"></div>
+        </div>
+      `;
+
+      const openBtn = document.createElement("button");
+      openBtn.type = "button";
+      openBtn.className = "btn btn-primary btn-sm";
+      openBtn.innerHTML = `${en ? "Open Course" : "კურსის გახსნა"} <span class="btn-arrow">→</span>`;
+      openBtn.addEventListener("click", () => openCabinetCoursePlayer(course.id));
+      actions.appendChild(openBtn);
+
+      card.append(top, metaGrid, progWrap, actions);
+    }
+
+    cabinetPurchasedGrid.appendChild(card);
+  });
+}
+
+function updateEnrollmentBar(courseId) {
+  if (!cabinetEnrollmentBar) return;
+  const en = isEnLang();
+  const enrollment = cabinetState.enrollments.find((item) => item.courseId === courseId);
+  const progress = getCourseProgress(courseId);
+  if (!enrollment) {
+    cabinetEnrollmentBar.hidden = true;
+    return;
+  }
+  cabinetEnrollmentBar.hidden = false;
+  const orderCode = enrollment.orderId || "KPL-ORDER";
+  cabinetEnrollmentBar.innerHTML = `
+    <span>${en ? "Order" : "შეკვეთა"}: <strong>#${orderCode}</strong></span>
+    <span>${en ? "Purchased" : "თარიღი"}: <strong>${formatPurchaseDate(enrollment.purchasedAt)}</strong></span>
+    <span>${en ? "Payment" : "გადახდა"}: <strong>${formatPaymentLabel(enrollment.paymentMethod, enrollment.months)} (${enrollment.amountPaid} ₾)</strong></span>
+    <span>${en ? "Progress" : "პროგრესი"}: <strong>${progress.done}/${progress.total} (${progress.pct}%)</strong></span>
+  `;
+}
+
+function renderCabinetLesson(course, lesson) {
+  if (!course || !lesson) return;
+  cabinetState.activeLessonId = lesson.id;
+  const en = isEnLang();
+  const doneIds = getCourseProgress(course.id).doneIds;
+  const isDone = doneIds.includes(lesson.id);
+
+  if (cabinetLessonMeta) cabinetLessonMeta.textContent = `${course.title} · ${lesson.module}`;
+  if (cabinetLessonTitle) cabinetLessonTitle.textContent = lesson.title;
+  if (cabinetLessonSummary) cabinetLessonSummary.textContent = lesson.summary;
+
+  if (cabinetLessonCompleteBtn) {
+    cabinetLessonCompleteBtn.classList.toggle("is-done", isDone);
+    cabinetLessonCompleteBtn.textContent = isDone
+      ? (en ? "Completed ✓" : "გაკვეთილი გავლილია ✓")
+      : (en ? "Mark as Completed" : "გავლილად მონიშვნა");
+  }
+
+  const protectedEmbedUrl = cabinetState.videoUrls[`${course.id}:${lesson.id}`] || lesson.embedUrl || "";
+  if (cabinetVideoFrame && cabinetPlayerPlaceholder) {
+    if (protectedEmbedUrl) {
+      cabinetVideoFrame.src = protectedEmbedUrl;
+      cabinetVideoFrame.hidden = false;
+      cabinetPlayerPlaceholder.hidden = true;
+    } else {
+      cabinetVideoFrame.src = "";
+      cabinetVideoFrame.hidden = true;
+      cabinetPlayerPlaceholder.hidden = false;
+      if (cabinetPlaceholderTitle) {
+        cabinetPlaceholderTitle.textContent = `${lesson.title} — ${en ? "Protected External Stream" : "დაცული გარე ვიდეო-სტრიმი"}`;
+      }
+    }
+  }
+
+  cabinetLessonList?.querySelectorAll(".cabinet-lesson-btn").forEach((btn) => {
+    btn.classList.toggle("active", btn.dataset.lessonId === lesson.id);
+    btn.classList.toggle("is-done", doneIds.includes(btn.dataset.lessonId));
+  });
+}
+
+function renderCabinetCourse(courseId) {
+  const course = CONFIG.COURSES[courseId] || Object.values(CONFIG.COURSES)[0];
+  if (!course) return;
+  cabinetState.activeCourseId = course.id;
+  const en = isEnLang();
+  const doneIds = getCourseProgress(course.id).doneIds;
+
+  updateEnrollmentBar(course.id);
+
+  if (cabinetCourseList) {
+    cabinetCourseList.innerHTML = "";
+    const ownedIds = cabinetState.enrollments
+      .filter((item) => item.status === "active")
+      .map((item) => item.courseId);
+    cabinetCourseList.hidden = ownedIds.length <= 1;
+    ownedIds.forEach((id) => {
+      const c = CONFIG.COURSES[id];
+      if (!c) return;
+      const tab = document.createElement("button");
+      tab.type = "button";
+      tab.className = "cabinet-course-tab";
+      tab.setAttribute("role", "tab");
+      tab.dataset.courseId = c.id;
+      tab.textContent = c.title;
+      const active = c.id === course.id;
+      tab.classList.toggle("active", active);
+      tab.setAttribute("aria-selected", String(active));
+      tab.addEventListener("click", () => renderCabinetCourse(c.id));
+      cabinetCourseList.appendChild(tab);
+    });
+  }
+
+  if (cabinetLessonList) {
+    cabinetLessonList.innerHTML = "";
+    course.lessons.forEach((lesson) => {
+      const done = doneIds.includes(lesson.id);
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = `cabinet-lesson-btn${done ? " is-done" : ""}`;
+      btn.dataset.lessonId = lesson.id;
+
+      const titleEl = document.createElement("strong");
+      titleEl.textContent = `${done ? "✓ " : ""}${lesson.title}`;
+      const metaEl = document.createElement("small");
+      metaEl.textContent = `${lesson.module} · ${done ? (en ? "Completed" : "გავლილია") : (en ? "Streaming only" : "ჩამოტვირთვის გარეშე")}`;
+
+      btn.append(titleEl, metaEl);
+      btn.addEventListener("click", () => renderCabinetLesson(course, lesson));
+      cabinetLessonList.appendChild(btn);
+    });
+  }
+
+  renderCabinetLesson(course, course.lessons[0]);
+}
+
+function openCabinetCoursePlayer(courseId) {
+  const enrollment = cabinetState.enrollments.find((item) => item.courseId === courseId);
+  if (!enrollment || enrollment.status !== "active") {
+    showCabinetOverview();
+    return;
+  }
+  cabinetState.activeView = "player";
+  if (cabinetOverview) cabinetOverview.hidden = true;
+  if (cabinetPlayerView) cabinetPlayerView.hidden = false;
+  renderCabinetCourse(courseId);
+}
+
+async function openCabinetAuthForOrder({ email, name, orderId }) {
+  if (!cabinetModal) return;
+  const en = isEnLang();
+  const normEmail = CabinetStore.normalizeEmail(email);
+
+  setMenu(false);
+  cabinetModal.hidden = false;
+  cabinetModal.classList.add("is-open");
+  cabinetModal.setAttribute("aria-hidden", "false");
+  document.body.classList.add("modal-open");
+
+  if (isSupabaseEnabled()) {
+    const sb = getSupabaseClient();
+    const { data } = await sb.auth.getSession();
+    const sessionUser = data?.session?.user;
+    if (sessionUser && CabinetStore.normalizeEmail(sessionUser.email) === normEmail) {
+      const cloudAccount = await loadCloudAccount(sessionUser);
+      if (cloudAccount) {
+        openStudentCabinet(cloudAccount);
+        return;
+      }
+    }
+
+    if (cabinetWorkspace) cabinetWorkspace.hidden = true;
+    if (cabinetAuthBox) cabinetAuthBox.hidden = false;
+    cabinetModalDialog?.classList.remove("kepler-modal-dialog--wide");
+    setAuthTab("register");
+    if (cabinetRegName && name) cabinetRegName.value = name;
+    if (cabinetRegEmail) cabinetRegEmail.value = normEmail;
+    if (cabinetEmailInput) cabinetEmailInput.value = normEmail;
+    setCabinetRegMessage(
+      en
+        ? `Order #${orderId} is linked to ${normEmail}. Register with this email (or switch to Sign In if you already have an account).`
+        : `შეკვეთა #${orderId} მიბმულია ელ. ფოსტაზე ${normEmail}. გაიარე რეგისტრაცია ამ მეილით (ან გადადი „ავტორიზაციაზე“, თუ უკვე გაქვს ანგარიში).`
+    );
+    setTimeout(() => cabinetRegPassword?.focus(), 60);
+    return;
+  }
+
+  const currentSession = CabinetStore.getSessionEmail();
+  const existingAccount = CabinetStore.getAccount(normEmail);
+
+  if (currentSession && currentSession === normEmail && existingAccount) {
+    openStudentCabinet(existingAccount);
+    return;
+  }
+
+  if (cabinetWorkspace) cabinetWorkspace.hidden = true;
+  if (cabinetAuthBox) cabinetAuthBox.hidden = false;
+  cabinetModalDialog?.classList.remove("kepler-modal-dialog--wide");
+
+  const hasRegisteredPassword = Boolean(existingAccount && existingAccount.password);
+  if (hasRegisteredPassword) {
+    setAuthTab("login");
+    if (cabinetEmailInput) cabinetEmailInput.value = normEmail;
+    setCabinetAuthMessage(
+      en
+        ? `Order #${orderId} is linked to ${normEmail}. Sign in with your password to view your course.`
+        : `შეკვეთა #${orderId} მიბმულია ელ. ფოსტაზე ${normEmail}. კურსის სანახავად შეიყვანე პაროლი.`
+    );
+    setTimeout(() => cabinetCodeInput?.focus(), 60);
+  } else {
+    setAuthTab("register");
+    if (cabinetRegName && name) cabinetRegName.value = name;
+    if (cabinetRegEmail) cabinetRegEmail.value = normEmail;
+    setCabinetRegMessage(
+      en
+        ? `Order #${orderId} is linked to ${normEmail}. Set a password below to access your personal space.`
+        : `შეკვეთა #${orderId} მიბმულია ელ. ფოსტაზე ${normEmail}. შექმენი პაროლი კაბინეტში შესასვლელად.`
+    );
+    setTimeout(() => cabinetRegPassword?.focus(), 60);
+  }
+}
+
+function openStudentCabinet(account) {
+  if (!account || !account.email) return;
+  cabinetState.userId = account.id || "";
+  cabinetState.studentEmail = account.email;
+  cabinetState.studentName = account.name || account.email;
+  cabinetState.isAdmin = Boolean(account.isAdmin);
+  cabinetState.enrollments = Array.isArray(account.enrollments) ? account.enrollments : [];
+  cabinetState.completedLessons = account.completedLessons && typeof account.completedLessons === "object"
+    ? account.completedLessons
+    : {};
+  cabinetState.videoUrls = account.videoUrls && typeof account.videoUrls === "object"
+    ? account.videoUrls
+    : {};
+
+  if (cabinetStudentBadge) {
+    cabinetStudentBadge.textContent = account.name && account.name !== account.email
+      ? `${account.name} · ${account.email}`
+      : account.email;
+  }
+  if (cabinetAdminLink) {
+    cabinetAdminLink.hidden = !cabinetState.isAdmin;
+  }
+  updateWatermark();
+
+  if (cabinetAuthBox) cabinetAuthBox.hidden = true;
+  if (cabinetWorkspace) cabinetWorkspace.hidden = false;
+  cabinetModalDialog?.classList.add("kepler-modal-dialog--wide");
+
+  showCabinetOverview();
+}
+
+async function openCabinetModal() {
   if (!cabinetModal) return;
   setMenu(false);
   cabinetModal.hidden = false;
@@ -525,11 +1278,34 @@ function openCabinetModal() {
   cabinetModal.setAttribute("aria-hidden", "false");
   document.body.classList.add("modal-open");
 
-  if (cabinetState.studentEmail) {
-    renderCabinetCourse(cabinetState.activeCourseId);
+  if (isSupabaseEnabled()) {
+    const sb = getSupabaseClient();
+    const { data } = await sb.auth.getSession();
+    const sessionUser = data?.session?.user;
+    if (sessionUser) {
+      const cloudAccount = await loadCloudAccount(sessionUser);
+      if (cloudAccount) {
+        openStudentCabinet(cloudAccount);
+        return;
+      }
+    }
+    if (cabinetWorkspace) cabinetWorkspace.hidden = true;
+    if (cabinetAuthBox) cabinetAuthBox.hidden = false;
+    cabinetModalDialog?.classList.remove("kepler-modal-dialog--wide");
+    setAuthTab("login");
+    return;
+  }
+
+  const savedEmail = CabinetStore.getSessionEmail();
+  const savedAccount = savedEmail ? CabinetStore.getAccount(savedEmail) : null;
+
+  if (savedAccount) {
+    openStudentCabinet(savedAccount);
   } else {
-    setCabinetAuthMessage("");
-    setTimeout(() => cabinetEmailInput?.focus(), 60);
+    if (cabinetWorkspace) cabinetWorkspace.hidden = true;
+    if (cabinetAuthBox) cabinetAuthBox.hidden = false;
+    cabinetModalDialog?.classList.remove("kepler-modal-dialog--wide");
+    setAuthTab("login");
   }
 }
 
@@ -542,116 +1318,21 @@ function closeCabinetModal() {
   document.body.classList.remove("modal-open");
 }
 
-function setCabinetAuthMessage(text, isError = false) {
-  if (!cabinetAuthStatus) return;
-  cabinetAuthStatus.textContent = text;
-  cabinetAuthStatus.classList.toggle("error", isError);
-}
-
-function updateWatermark() {
-  if (!cabinetWatermark || !cabinetState.studentEmail) return;
-  const stamp = new Date().toLocaleDateString("ka-GE");
-  cabinetWatermark.textContent = `${cabinetState.studentEmail} · ${stamp} · KEPLER DRM`;
-}
-
-function renderCabinetLesson(course, lesson) {
-  if (!course || !lesson) return;
-  cabinetState.activeLessonId = lesson.id;
-
-  if (cabinetLessonMeta) cabinetLessonMeta.textContent = `${course.title} · ${lesson.module}`;
-  if (cabinetLessonTitle) cabinetLessonTitle.textContent = lesson.title;
-  if (cabinetLessonSummary) cabinetLessonSummary.textContent = lesson.summary;
-
-  if (cabinetVideoFrame && cabinetPlayerPlaceholder) {
-    if (lesson.embedUrl) {
-      cabinetVideoFrame.src = lesson.embedUrl;
-      cabinetVideoFrame.hidden = false;
-      cabinetPlayerPlaceholder.hidden = true;
-    } else {
-      cabinetVideoFrame.src = "";
-      cabinetVideoFrame.hidden = true;
-      cabinetPlayerPlaceholder.hidden = false;
-      if (cabinetPlaceholderTitle) {
-        cabinetPlaceholderTitle.textContent = `${lesson.title} — დაცული გარე ვიდეო-სტრიმი`;
-      }
-    }
+async function closeStudentCabinet() {
+  if (isSupabaseEnabled()) {
+    try {
+      await getSupabaseClient().auth.signOut();
+    } catch (_) { /* ignore */ }
   }
-
-  cabinetLessonList?.querySelectorAll(".cabinet-lesson-btn").forEach((btn) => {
-    btn.classList.toggle("active", btn.dataset.lessonId === lesson.id);
-  });
-}
-
-function renderCabinetCourse(courseId) {
-  const course = CONFIG.COURSES[courseId] || Object.values(CONFIG.COURSES)[0];
-  if (!course) return;
-  cabinetState.activeCourseId = course.id;
-
-  cabinetCourseList?.querySelectorAll(".cabinet-course-tab").forEach((tab) => {
-    const active = tab.dataset.courseId === course.id;
-    tab.classList.toggle("active", active);
-    tab.setAttribute("aria-selected", String(active));
-  });
-
-  if (cabinetLessonList) {
-    cabinetLessonList.innerHTML = "";
-    course.lessons.forEach((lesson) => {
-      const btn = document.createElement("button");
-      btn.type = "button";
-      btn.className = "cabinet-lesson-btn";
-      btn.dataset.lessonId = lesson.id;
-
-      const titleEl = document.createElement("strong");
-      titleEl.textContent = lesson.title;
-      const metaEl = document.createElement("small");
-      metaEl.textContent = `${lesson.module} · ჩამოტვირთვის გარეშე`;
-
-      btn.append(titleEl, metaEl);
-      btn.addEventListener("click", () => renderCabinetLesson(course, lesson));
-      cabinetLessonList.appendChild(btn);
-    });
-  }
-
-  renderCabinetLesson(course, course.lessons[0]);
-}
-
-function openStudentCabinet(email, courseIds, preferredCourseId) {
-  const validIds = (courseIds || []).filter((id) => Boolean(CONFIG.COURSES[id]));
-  const unlocked = validIds.length ? validIds : Object.keys(CONFIG.COURSES);
-
-  cabinetState.studentEmail = email;
-  cabinetState.unlockedCourseIds = unlocked;
-
-  if (cabinetStudentBadge) cabinetStudentBadge.textContent = email;
-  updateWatermark();
-
-  if (cabinetCourseList) {
-    cabinetCourseList.innerHTML = "";
-    unlocked.forEach((id) => {
-      const course = CONFIG.COURSES[id];
-      const tab = document.createElement("button");
-      tab.type = "button";
-      tab.className = "cabinet-course-tab";
-      tab.setAttribute("role", "tab");
-      tab.dataset.courseId = course.id;
-      tab.textContent = course.title;
-      tab.addEventListener("click", () => renderCabinetCourse(course.id));
-      cabinetCourseList.appendChild(tab);
-    });
-  }
-
-  if (cabinetAuthBox) cabinetAuthBox.hidden = true;
-  if (cabinetWorkspace) cabinetWorkspace.hidden = false;
-  cabinetModalDialog?.classList.add("kepler-modal-dialog--wide");
-
-  const initialCourse = preferredCourseId && unlocked.includes(preferredCourseId)
-    ? preferredCourseId
-    : unlocked[0];
-  renderCabinetCourse(initialCourse);
-}
-
-function closeStudentCabinet() {
+  CabinetStore.setSessionEmail("");
+  cabinetState.userId = "";
   cabinetState.studentEmail = "";
+  cabinetState.studentName = "";
+  cabinetState.isAdmin = false;
+  cabinetState.enrollments = [];
+  cabinetState.completedLessons = {};
+  cabinetState.videoUrls = {};
+  if (cabinetAdminLink) cabinetAdminLink.hidden = true;
   if (cabinetVideoFrame) {
     cabinetVideoFrame.src = "";
     cabinetVideoFrame.hidden = true;
@@ -659,7 +1340,15 @@ function closeStudentCabinet() {
   if (cabinetWorkspace) cabinetWorkspace.hidden = true;
   if (cabinetAuthBox) cabinetAuthBox.hidden = false;
   cabinetModalDialog?.classList.remove("kepler-modal-dialog--wide");
-  setCabinetAuthMessage("");
+  setAuthTab("login");
+}
+
+function goToCatalogFromCabinet() {
+  closeCabinetModal();
+  const coursesEl = document.getElementById("courses");
+  if (coursesEl) {
+    coursesEl.scrollIntoView({ behavior: "smooth", block: "start" });
+  }
 }
 
 /* კაბინეტში ჩამოტვირთვისა და კონტექსტური მენიუს შეზღუდვა */
@@ -671,8 +1360,186 @@ cabinetWorkspace?.addEventListener("keydown", (e) => {
   }
 });
 
+document.querySelectorAll("[data-auth-tab]").forEach((btn) => {
+  btn.addEventListener("click", () => setAuthTab(btn.getAttribute("data-auth-tab")));
+});
+
+cabinetBackToCourses?.addEventListener("click", showCabinetOverview);
+cabinetBrowseCoursesBtn?.addEventListener("click", goToCatalogFromCabinet);
+cabinetEmptyBrowseBtn?.addEventListener("click", goToCatalogFromCabinet);
+
+cabinetLessonCompleteBtn?.addEventListener("click", async () => {
+  if (!cabinetState.studentEmail || !cabinetState.activeCourseId || !cabinetState.activeLessonId) return;
+  const courseId = cabinetState.activeCourseId;
+  const lessonId = cabinetState.activeLessonId;
+
+  if (isSupabaseEnabled() && cabinetState.userId) {
+    const sb = getSupabaseClient();
+    const list = Array.isArray(cabinetState.completedLessons[courseId])
+      ? cabinetState.completedLessons[courseId]
+      : [];
+    const alreadyDone = list.includes(lessonId);
+    if (alreadyDone) {
+      await sb.from("lesson_progress")
+        .delete()
+        .eq("user_id", cabinetState.userId)
+        .eq("course_id", courseId)
+        .eq("lesson_id", lessonId);
+      cabinetState.completedLessons[courseId] = list.filter((id) => id !== lessonId);
+    } else {
+      await sb.from("lesson_progress").upsert({
+        user_id: cabinetState.userId,
+        course_id: courseId,
+        lesson_id: lessonId
+      });
+      cabinetState.completedLessons[courseId] = [...list, lessonId];
+    }
+  } else {
+    CabinetStore.toggleLessonComplete(cabinetState.studentEmail, courseId, lessonId);
+  }
+
+  const course = CONFIG.COURSES[courseId];
+  const lesson = course?.lessons?.find((l) => l.id === lessonId);
+  if (course && lesson) {
+    renderCabinetCourse(course.id);
+    renderCabinetLesson(course, lesson);
+  }
+});
+
+cabinetForgotBtn?.addEventListener("click", async () => {
+  const en = isEnLang();
+  const email = cabinetEmailInput?.value.trim() || "";
+  const emailOk = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+  if (!emailOk) {
+    cabinetEmailInput?.classList.add("invalid");
+    setCabinetAuthMessage(
+      en
+        ? "Enter your email address first to receive a password reset link."
+        : "პაროლის აღსადგენად ჯერ შეიყვანე შენი ელ. ფოსტა.",
+      true
+    );
+    cabinetEmailInput?.focus();
+    return;
+  }
+
+  if (!isSupabaseEnabled()) {
+    setCabinetAuthMessage(
+      en
+        ? "Password recovery email activates automatically once Supabase is connected."
+        : "პაროლის აღდგენა ელ. ფოსტით ავტომატურად ჩაირთვება Supabase ბაზის მიბმისთანავე."
+    );
+    return;
+  }
+
+  setCabinetAuthMessage(en ? "Sending reset link..." : "იგზავნება აღდგენის ბმული...");
+  const { error } = await getSupabaseClient().auth.resetPasswordForEmail(email, {
+    redirectTo: window.location.origin
+  });
+  if (error) {
+    setCabinetAuthMessage(
+      en ? "Could not send reset email. Please try again." : "ბმულის გაგზავნა ვერ მოხერხდა. სცადეთ თავიდან.",
+      true
+    );
+    return;
+  }
+  setCabinetAuthMessage(
+    en
+      ? `Password reset link sent to ${email}. Please check your inbox.`
+      : `პაროლის აღდგენის ბმული გაგზავნილია ელ. ფოსტაზე ${email}. შეამოწმე შემოსული წერილები.`
+  );
+});
+
+cabinetRegisterForm?.addEventListener("submit", async (e) => {
+  e.preventDefault();
+  const en = isEnLang();
+  const name = cabinetRegName?.value.trim() || "";
+  const email = cabinetRegEmail?.value.trim() || "";
+  const password = cabinetRegPassword?.value || "";
+  const confirm = cabinetRegPasswordConfirm?.value || "";
+  const emailOk = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+
+  cabinetRegName?.classList.toggle("invalid", name.length < 2);
+  cabinetRegEmail?.classList.toggle("invalid", !emailOk);
+  cabinetRegPassword?.classList.toggle("invalid", password.length < 6);
+  cabinetRegPasswordConfirm?.classList.toggle("invalid", confirm !== password || confirm.length < 6);
+
+  if (name.length < 2 || !emailOk) {
+    setCabinetRegMessage(
+      en ? "Please enter your full name and a valid email address." : "გთხოვთ, შეიყვანოთ სახელი და სწორი ელ. ფოსტა.",
+      true
+    );
+    return;
+  }
+  if (password.length < 6) {
+    setCabinetRegMessage(
+      en ? "Password must be at least 6 characters long." : "პაროლი უნდა შედგებოდეს მინიმუმ 6 სიმბოლოსგან.",
+      true
+    );
+    return;
+  }
+  if (password !== confirm) {
+    setCabinetRegMessage(
+      en ? "Passwords do not match." : "პაროლები არ ემთხვევა ერთმანეთს.",
+      true
+    );
+    return;
+  }
+
+  if (isSupabaseEnabled()) {
+    setCabinetRegMessage(en ? "Creating your account..." : "მიმდინარეობს რეგისტრაცია...");
+    const sb = getSupabaseClient();
+    const { data, error } = await sb.auth.signUp({
+      email,
+      password,
+      options: {
+        data: { full_name: name },
+        emailRedirectTo: window.location.origin
+      }
+    });
+    if (error) {
+      const msg = /already registered/i.test(error.message)
+        ? (en ? "An account with this email already exists. Please sign in." : "ამ ელ. ფოსტით ანგარიში უკვე არსებობს. გაიარე ავტორიზაცია.")
+        : (error.message || (en ? "Registration failed." : "რეგისტრაცია ვერ შესრულდა."));
+      setCabinetRegMessage(msg, true);
+      return;
+    }
+    if (data?.user && !data?.session) {
+      cabinetRegisterForm.reset();
+      setCabinetRegMessage(
+        en
+          ? `Account created! Please check ${email} and click the verification link, then sign in.`
+          : `რეგისტრაცია წარმატებულია! შეამოწმე ელ. ფოსტა (${email}), დააჭირე დადასტურების ბმულს და შემდეგ გაიარე ავტორიზაცია.`
+      );
+      return;
+    }
+    if (data?.user) {
+      cabinetRegisterForm.reset();
+      setCabinetRegMessage("");
+      const cloudAccount = await loadCloudAccount(data.user);
+      if (cloudAccount) openStudentCabinet(cloudAccount);
+    }
+    return;
+  }
+
+  const result = CabinetStore.register({ name, email, password });
+  if (!result.ok) {
+    setCabinetRegMessage(
+      en
+        ? "An account with this email already exists. Please sign in."
+        : "ამ ელ. ფოსტით ანგარიში უკვე არსებობს. გაიარე ავტორიზაცია.",
+      true
+    );
+    return;
+  }
+
+  cabinetRegisterForm.reset();
+  setCabinetRegMessage("");
+  openStudentCabinet(result.account);
+});
+
 cabinetLoginForm?.addEventListener("submit", async (e) => {
   e.preventDefault();
+  const en = isEnLang();
   const email = cabinetEmailInput?.value.trim() || "";
   const code = cabinetCodeInput?.value.trim() || "";
   const emailOk = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
@@ -681,12 +1548,40 @@ cabinetLoginForm?.addEventListener("submit", async (e) => {
   cabinetCodeInput?.classList.toggle("invalid", code.length < 4);
 
   if (!emailOk || code.length < 4) {
-    setCabinetAuthMessage("გთხოვთ, შეიყვანოთ სწორი ელ. ფოსტა და წვდომის კოდი.", true);
+    setCabinetAuthMessage(
+      en ? "Please enter a valid email and password." : "გთხოვთ, შეიყვანოთ სწორი ელ. ფოსტა და პაროლი.",
+      true
+    );
+    return;
+  }
+
+  if (isSupabaseEnabled()) {
+    setCabinetAuthMessage(en ? "Signing in..." : "მიმდინარეობს ავტორიზაცია...");
+    const sb = getSupabaseClient();
+    const { data, error } = await sb.auth.signInWithPassword({ email, password: code });
+    if (error) {
+      const notConfirmed = /email not confirmed/i.test(error.message);
+      setCabinetAuthMessage(
+        notConfirmed
+          ? (en
+              ? "Please verify your email address first — check your inbox for the confirmation link."
+              : "გთხოვთ, ჯერ დაადასტუროთ ელ. ფოსტა — შეამოწმეთ მეილზე გამოგზავნილი ბმული.")
+          : (en ? "Invalid email or password." : "ელ. ფოსტა ან პაროლი არასწორია."),
+        true
+      );
+      return;
+    }
+    if (data?.user) {
+      cabinetLoginForm.reset();
+      setCabinetAuthMessage("");
+      const cloudAccount = await loadCloudAccount(data.user);
+      if (cloudAccount) openStudentCabinet(cloudAccount);
+    }
     return;
   }
 
   if (CONFIG.CABINET_AUTH_ENDPOINT) {
-    setCabinetAuthMessage("მოწმდება წვდომა...");
+    setCabinetAuthMessage(en ? "Checking access..." : "მოწმდება წვდომა...");
     try {
       const res = await fetch(CONFIG.CABINET_AUTH_ENDPOINT, {
         method: "POST",
@@ -695,29 +1590,65 @@ cabinetLoginForm?.addEventListener("submit", async (e) => {
       });
       const data = await res.json().catch(() => ({}));
       if (!res.ok || !data.authorized) {
-        setCabinetAuthMessage(data.message || "არასწორი ელ. ფოსტა ან წვდომის კოდი.", true);
+        setCabinetAuthMessage(
+          data.message || (en ? "Invalid email or password." : "არასწორი ელ. ფოსტა ან პაროლი."),
+          true
+        );
         return;
       }
-      openStudentCabinet(email, data.courses);
+      const enrollments = (data.courses || []).map((courseId) => ({
+        courseId,
+        purchasedAt: new Date().toISOString(),
+        paymentMethod: "card",
+        months: 1,
+        amountPaid: CONFIG.COURSES[courseId]?.price || 0,
+        status: "active"
+      }));
+      openStudentCabinet({ email, name: data.name || email, enrollments });
       return;
     } catch (_) {
-      setCabinetAuthMessage("კაბინეტის სერვერთან კავშირი ვერ დამყარდა. სცადეთ თავიდან.", true);
+      setCabinetAuthMessage(
+        en ? "Could not reach the server. Please try again." : "კაბინეტის სერვერთან კავშირი ვერ დამყარდა. სცადეთ თავიდან.",
+        true
+      );
       return;
     }
   }
 
-  if (code.toUpperCase() === CONFIG.DEMO_ACCESS_CODE) {
+  const localResult = CabinetStore.loginLocal({ email, password: code });
+  if (localResult.ok) {
+    cabinetLoginForm.reset();
     setCabinetAuthMessage("");
-    openStudentCabinet(email, Object.keys(CONFIG.COURSES));
-  } else {
-    setCabinetAuthMessage(
-      `წვდომის კოდი არასწორია. ტესტირებისთვის გამოიყენეთ კოდი: ${CONFIG.DEMO_ACCESS_CODE}`,
-      true
-    );
+    openStudentCabinet(localResult.account);
+    return;
   }
+
+  if (code.toUpperCase() === CONFIG.DEMO_ACCESS_CODE) {
+    cabinetLoginForm.reset();
+    setCabinetAuthMessage("");
+    const demoAccount = CabinetStore.ensureDemoAccount(email);
+    openStudentCabinet(demoAccount);
+    return;
+  }
+
+  setCabinetAuthMessage(
+    localResult.accountExists
+      ? (en ? "Incorrect password. Please try again." : "პაროლი არასწორია. სცადეთ თავიდან.")
+      : (en
+          ? "Account not found. Please register or use demo code KEPLER-2026."
+          : "ანგარიში ვერ მოიძებნა. გაიარე რეგისტრაცია ან გამოიყენე სატესტო კოდი: KEPLER-2026"),
+    true
+  );
 });
 
-[cabinetEmailInput, cabinetCodeInput].forEach((el) => {
+[
+  cabinetEmailInput,
+  cabinetCodeInput,
+  cabinetRegName,
+  cabinetRegEmail,
+  cabinetRegPassword,
+  cabinetRegPasswordConfirm
+].forEach((el) => {
   el?.addEventListener("input", () => el.classList.remove("invalid"));
 });
 
@@ -806,6 +1737,14 @@ function openCheckoutModal(courseId) {
   }
   if (checkoutDemoUnlock) checkoutDemoUnlock.hidden = true;
   [checkoutName, checkoutEmail, checkoutPhone].forEach((el) => el?.classList.remove("invalid"));
+  const loggedEmail = CabinetStore.getSessionEmail();
+  const loggedAccount = loggedEmail ? CabinetStore.getAccount(loggedEmail) : null;
+  const prefillName = cabinetState.studentName || loggedAccount?.name || "";
+  const prefillEmail = cabinetState.studentEmail || loggedAccount?.email || "";
+  if (prefillEmail) {
+    if (checkoutName && !checkoutName.value.trim()) checkoutName.value = prefillName;
+    if (checkoutEmail && !checkoutEmail.value.trim()) checkoutEmail.value = prefillEmail;
+  }
   setCheckoutStatus("");
   updateInstallmentCalculator();
 
@@ -914,18 +1853,73 @@ checkoutForm?.addEventListener("submit", async (e) => {
       ? `თიბისი ბანკის (TBC) ${months}-თვიანი განვადება`
       : "ბარათით ონლაინ გადახდა";
 
+  let orderId = "KPL-ORDER";
+  let alreadySignedInSameEmail = false;
+
+  if (isSupabaseEnabled()) {
+    if (checkoutSubmitBtn) checkoutSubmitBtn.disabled = true;
+    setCheckoutStatus("მიმდინარეობს შეკვეთის დაფიქსირება...");
+    try {
+      const sb = getSupabaseClient();
+      const { data: rpcData, error: rpcError } = await sb.rpc("create_course_order", {
+        p_course_id: activeCheckoutCourse.id,
+        p_buyer_name: name,
+        p_buyer_email: email,
+        p_buyer_phone: phone,
+        p_payment_method: method,
+        p_installment_months: months,
+        p_amount_gel: activeCheckoutCourse.price
+      });
+      if (rpcError || !rpcData?.order_code) {
+        throw new Error(rpcError?.message || "Order creation failed");
+      }
+      orderId = rpcData.order_code;
+      const { data: sessData } = await sb.auth.getSession();
+      alreadySignedInSameEmail = CabinetStore.normalizeEmail(sessData?.session?.user?.email) === CabinetStore.normalizeEmail(email);
+    } catch (_) {
+      setCheckoutStatus("შეკვეთის შენახვა ვერ მოხერხდა. სცადეთ თავიდან ან დაგვიკავშირდით.", true);
+      if (checkoutSubmitBtn) checkoutSubmitBtn.disabled = false;
+      return;
+    } finally {
+      if (checkoutSubmitBtn) checkoutSubmitBtn.disabled = false;
+    }
+  } else {
+    const created = CabinetStore.addEnrollment({
+      email,
+      name,
+      phone,
+      courseId: activeCheckoutCourse.id,
+      paymentMethod: method,
+      months,
+      amountPaid: activeCheckoutCourse.price,
+      status: "pending"
+    });
+    orderId = created?.enrollment?.orderId || "KPL-ORDER";
+    alreadySignedInSameEmail = CabinetStore.getSessionEmail() === CabinetStore.normalizeEmail(email);
+  }
+
+  checkoutForm.dataset.lastOrderId = orderId;
+  checkoutForm.dataset.lastBuyerEmail = email;
+  checkoutForm.dataset.lastBuyerName = name;
+
   setCheckoutStatus(
-    `დემო რეჟიმი: შეკვეთა მზადაა (${providerLabel} · ${activeCheckoutCourse.price} ₾). რეალური გადახდისთვის მიუთითეთ ბანკის API ბმული CONFIG.PAYMENTS-ში.`
+    `შეკვეთა დაფიქსირდა! შეკვეთის №: #${orderId} (${providerLabel} · ${activeCheckoutCourse.price} ₾). კურსზე წვდომისთვის გაიარე ავტორიზაცია იმავე ელ. ფოსტით (${email}).`
   );
-  if (checkoutDemoUnlock) checkoutDemoUnlock.hidden = false;
+  if (checkoutDemoUnlock) {
+    checkoutDemoUnlock.textContent = alreadySignedInSameEmail
+      ? (isEnLang() ? "Open My Space →" : "ჩემს სივრცეში გადასვლა →")
+      : (isEnLang() ? "Sign In / Register to Access Course →" : "ავტორიზაცია / რეგისტრაცია წვდომისთვის →");
+    checkoutDemoUnlock.hidden = false;
+  }
 });
 
 checkoutDemoUnlock?.addEventListener("click", () => {
   if (!activeCheckoutCourse) return;
-  const email = checkoutEmail?.value.trim() || "student@keplerdigitalinstitute.com";
+  const email = checkoutForm?.dataset.lastBuyerEmail || checkoutEmail?.value.trim() || "";
+  const name = checkoutForm?.dataset.lastBuyerName || checkoutName?.value.trim() || "";
+  const orderId = checkoutForm?.dataset.lastOrderId || "KPL-ORDER";
   closeCheckoutModal();
-  openStudentCabinet(email, [activeCheckoutCourse.id], activeCheckoutCourse.id);
-  openCabinetModal();
+  openCabinetAuthForOrder({ email, name, orderId });
 });
 
 /* ---------- 7. Contact form ---------- */
@@ -1162,10 +2156,30 @@ if (yearEl) yearEl.textContent = String(new Date().getFullYear());
       "checkout.legalPrefix": "გადახდაზე გადასვლით ეთანხმებით",
       "checkout.legalAnd": "და",
       "cabinet.eyebrow": "KEPLER DIGITAL INSTITUTE · ჩემი სივრცე",
-      "cabinet.desc": "გაიარე ავტორიზაცია იმისთვის, რომ მიიღო წვდომა სასურველ კურსზე.",
-      "cabinet.code": "წვდომის კოდი",
-      "cabinet.codePh": "შეიყვანე წვდომის კოდი",
+      "cabinet.desc": "გაიარე ავტორიზაცია ან დარეგისტრირდი, რომ ნახო შენი შეძენილი კურსები და სასწავლო მასალები.",
+      "cabinet.tabLogin": "ავტორიზაცია",
+      "cabinet.tabRegister": "რეგისტრაცია",
+      "cabinet.password": "პაროლი ან წვდომის კოდი",
+      "cabinet.passwordPh": "შეიყვანე პაროლი",
       "cabinet.login": "ავტორიზაცია",
+      "cabinet.forgot": "დამავიწყდა პაროლი?",
+      "cabinet.adminPanel": "ადმინ-პანელი",
+      "cabinet.noAccount": "ჯერ არ გაქვს ანგარიში?",
+      "cabinet.goRegister": "დარეგისტრირდი",
+      "cabinet.regPass": "პაროლი",
+      "cabinet.regPassPh": "მინ. 6 სიმბოლო",
+      "cabinet.regPassConfirm": "გაიმეორე პაროლი",
+      "cabinet.regPassConfirmPh": "გაიმეორე პაროლი",
+      "cabinet.registerBtn": "რეგისტრაცია",
+      "cabinet.haveAccount": "უკვე გაქვს ანგარიში?",
+      "cabinet.goLogin": "შესვლა",
+      "cabinet.purchasedTitle": "ჩემი შეძენილი კურსები",
+      "cabinet.purchasedSub": "აქ თავმოყრილია შენი აქტიური პროგრამები, შეძენის დეტალები და სწავლის პროგრესი.",
+      "cabinet.browseCatalog": "+ კურსების კატალოგი",
+      "cabinet.emptyTitle": "ჯერ არ გაქვს შეძენილი კურსი",
+      "cabinet.emptyDesc": "შეარჩიე სასურველი კურსი კატალოგიდან — შეძენისთანავე ის ავტომატურად აისახება შენს სივრცეში შეძენის თარიღითა და მოდულებით.",
+      "cabinet.emptyCta": "კურსების არჩევა",
+      "cabinet.backToCourses": "← შეძენილ კურსებზე დაბრუნება",
       "cabinet.shield": "დაცული სტრიმინგი · ჩამოტვირთვა გამორთულია",
       "cabinet.logout": "გასვლა",
       "cabinet.badge": "დაცული სტრიმინგი",
@@ -1359,10 +2373,30 @@ if (yearEl) yearEl.textContent = String(new Date().getFullYear());
       "checkout.legalPrefix": "By proceeding to payment, you agree to the",
       "checkout.legalAnd": "and",
       "cabinet.eyebrow": "KEPLER DIGITAL INSTITUTE · MY SPACE",
-      "cabinet.desc": "Sign in to access your selected course.",
-      "cabinet.code": "Access Code",
-      "cabinet.codePh": "Enter your access code",
+      "cabinet.desc": "Sign in or create an account to view your purchased courses and learning materials.",
+      "cabinet.tabLogin": "Sign In",
+      "cabinet.tabRegister": "Register",
+      "cabinet.password": "Password or Access Code",
+      "cabinet.passwordPh": "Enter your password",
       "cabinet.login": "Sign In",
+      "cabinet.forgot": "Forgot password?",
+      "cabinet.adminPanel": "Admin Panel",
+      "cabinet.noAccount": "Don't have an account yet?",
+      "cabinet.goRegister": "Create account",
+      "cabinet.regPass": "Password",
+      "cabinet.regPassPh": "Min. 6 characters",
+      "cabinet.regPassConfirm": "Confirm Password",
+      "cabinet.regPassConfirmPh": "Repeat password",
+      "cabinet.registerBtn": "Register",
+      "cabinet.haveAccount": "Already have an account?",
+      "cabinet.goLogin": "Sign In",
+      "cabinet.purchasedTitle": "My Purchased Courses",
+      "cabinet.purchasedSub": "All your active programs, purchase details, and learning progress in one place.",
+      "cabinet.browseCatalog": "+ Course Catalog",
+      "cabinet.emptyTitle": "No purchased courses yet",
+      "cabinet.emptyDesc": "Choose a program from our catalog — once purchased, it will appear here automatically with purchase details and modules.",
+      "cabinet.emptyCta": "Browse Courses",
+      "cabinet.backToCourses": "← Back to Purchased Courses",
       "cabinet.shield": "Protected Stream · Downloads Disabled",
       "cabinet.logout": "Sign Out",
       "cabinet.badge": "Protected Stream",
@@ -1435,6 +2469,14 @@ if (yearEl) yearEl.textContent = String(new Date().getFullYear());
       opt.classList.toggle("active", active);
       opt.setAttribute("aria-selected", String(active));
     });
+
+    if (cabinetState.studentEmail) {
+      if (cabinetState.activeView === "player" && cabinetState.activeCourseId) {
+        renderCabinetCourse(cabinetState.activeCourseId);
+      } else {
+        renderPurchasedCoursesOverview();
+      }
+    }
 
     try {
       localStorage.setItem("kepler_lang", code);
