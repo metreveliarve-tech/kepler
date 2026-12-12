@@ -1000,9 +1000,16 @@
         .eq("id", user.id)
         .maybeSingle();
 
-      if (error || !profile?.is_admin) {
+      if (error) {
         await sb.auth.signOut();
-        adminLoginStatus.textContent = "ამ ანგარიშს არ აქვს ადმინისტრატორის უფლება (profiles.is_admin = true).";
+        adminLoginStatus.textContent = "ბაზის შეცდომა (profiles): " + error.message;
+        adminLoginStatus.classList.add("error");
+        return false;
+      }
+
+      if (!profile?.is_admin) {
+        await sb.auth.signOut();
+        adminLoginStatus.textContent = `ანგარიშს (${user.email}) არ აქვს ადმინისტრატორის უფლება (profiles.is_admin = true).`;
         adminLoginStatus.classList.add("error");
         return false;
       }
