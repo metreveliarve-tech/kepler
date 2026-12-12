@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="robots" content="noindex, nofollow">
-  <title>KEPLER ADMIN — შეკვეთებისა და წვდომის მართვა</title>
+  <title>KEPLER ADMIN — შეკვეთების, კურსებისა და გაკვეთილების მართვა</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Georgian:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
@@ -32,7 +32,7 @@
       line-height: 1.5;
       min-height: 100vh;
     }
-    button, input, select { font-family: inherit; }
+    button, input, select, textarea { font-family: inherit; }
     [hidden] { display: none !important; }
 
     .topbar {
@@ -41,7 +41,7 @@
       position: sticky; top: 0; z-index: 20;
     }
     .topbar-inner {
-      max-width: 1200px; margin: 0 auto; padding: 14px 20px;
+      max-width: 1220px; margin: 0 auto; padding: 14px 20px;
       display: flex; align-items: center; justify-content: space-between; gap: 14px; flex-wrap: wrap;
     }
     .brand {
@@ -55,7 +55,7 @@
     .topbar-right { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
     .admin-email { font-size: 0.84rem; color: var(--text-soft); font-weight: 600; }
 
-    .wrap { max-width: 1200px; margin: 28px auto 60px; padding: 0 20px; }
+    .wrap { max-width: 1220px; margin: 28px auto 60px; padding: 0 20px; }
 
     .card {
       background: var(--surface);
@@ -64,6 +64,7 @@
       padding: 24px;
       box-shadow: 0 6px 24px rgba(15, 28, 46, 0.05);
     }
+    .card + .card { margin-top: 18px; }
 
     .setup-banner {
       background: #fffbeb; border: 1px solid #fde68a; color: #92400e;
@@ -82,19 +83,26 @@
     .login-box p.sub { font-size: 0.88rem; color: var(--muted); margin-bottom: 20px; }
 
     .field { display: flex; flex-direction: column; gap: 6px; margin-bottom: 14px; }
-    .field span { font-size: 0.82rem; font-weight: 700; color: var(--text-soft); }
-    .field input, .field select {
-      padding: 11px 13px; border-radius: 10px; border: 1px solid var(--border-strong);
-      background: #ffffff; color: var(--text); font-size: 0.9rem; outline: none;
+    .field span { font-size: 0.81rem; font-weight: 700; color: var(--text-soft); }
+    .field small { font-size: 0.74rem; color: var(--muted); }
+    .field input, .field select, .field textarea {
+      padding: 10px 13px; border-radius: 10px; border: 1px solid var(--border-strong);
+      background: #ffffff; color: var(--text); font-size: 0.88rem; outline: none;
     }
-    .field input:focus, .field select:focus {
+    .field textarea { min-height: 82px; resize: vertical; }
+    .field input:focus, .field select:focus, .field textarea:focus {
       border-color: var(--primary); box-shadow: 0 0 0 3px rgba(0, 173, 238, 0.16);
     }
+    .checkbox-field {
+      display: inline-flex; align-items: center; gap: 8px; cursor: pointer;
+      font-size: 0.85rem; font-weight: 600; color: var(--text-soft); margin: 4px 0 14px;
+    }
+    .checkbox-field input { width: 16px; height: 16px; accent-color: var(--primary); }
 
     .btn {
       display: inline-flex; align-items: center; justify-content: center; gap: 6px;
       padding: 10px 16px; border-radius: 10px; border: 1px solid transparent;
-      font-size: 0.86rem; font-weight: 700; cursor: pointer; text-decoration: none;
+      font-size: 0.85rem; font-weight: 700; cursor: pointer; text-decoration: none;
       transition: background .15s, border-color .15s, opacity .15s;
     }
     .btn-primary { background: var(--primary); color: #ffffff; }
@@ -103,12 +111,15 @@
     .btn-secondary:hover { border-color: var(--primary); color: var(--accent-dark); }
     .btn-approve { background: #10b981; color: #ffffff; padding: 6px 11px; font-size: 0.78rem; }
     .btn-approve:hover { background: #059669; }
+    .btn-edit { background: var(--accent-soft); color: var(--accent-dark); border-color: rgba(0, 173, 238, 0.3); padding: 6px 10px; font-size: 0.78rem; }
+    .btn-edit:hover { background: #d4f1fc; }
     .btn-reject { background: #fef2f2; color: #b91c1c; border-color: #fecaca; padding: 6px 10px; font-size: 0.78rem; }
     .btn-reject:hover { background: #fee2e2; }
     .btn-sm { padding: 7px 12px; font-size: 0.8rem; }
     .btn:disabled { opacity: 0.55; cursor: not-allowed; }
+    .btn-row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
 
-    .status-msg { font-size: 0.85rem; margin-top: 10px; min-height: 20px; color: var(--accent-dark); font-weight: 600; }
+    .status-msg { font-size: 0.84rem; margin-top: 10px; min-height: 20px; color: var(--accent-dark); font-weight: 600; }
     .status-msg.error { color: #dc2626; }
 
     .kpi-grid {
@@ -143,16 +154,17 @@
     }
     .filter-pill.is-active { background: var(--text); border-color: var(--text); color: #ffffff; }
     .search-box { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
-    .search-box input {
-      width: 260px; max-width: 100%; padding: 8px 12px; border-radius: 9px;
-      border: 1px solid var(--border-strong); font-size: 0.84rem; outline: none;
+    .search-box input, .search-box select {
+      padding: 8px 12px; border-radius: 9px;
+      border: 1px solid var(--border-strong); font-size: 0.84rem; outline: none; background: #fff;
     }
-    .search-box input:focus { border-color: var(--primary); }
+    .search-box input { width: 260px; max-width: 100%; }
+    .search-box input:focus, .search-box select:focus { border-color: var(--primary); }
 
     .table-wrap { overflow-x: auto; }
     table { width: 100%; border-collapse: collapse; font-size: 0.84rem; }
     th, td { padding: 12px 10px; text-align: left; border-bottom: 1px solid var(--border); vertical-align: middle; }
-    th { font-size: 0.74rem; text-transform: uppercase; letter-spacing: 0.04em; color: var(--muted); background: var(--bg); }
+    th { font-size: 0.73rem; text-transform: uppercase; letter-spacing: 0.04em; color: var(--muted); background: var(--bg); }
     .order-code {
       font-family: var(--font-en); font-weight: 800; font-size: 0.8rem;
       padding: 3px 8px; border-radius: 6px; background: #f1f5f9; border: 1px solid var(--border-strong);
@@ -162,19 +174,29 @@
     .buyer-cell small { display: block; color: var(--muted); font-size: 0.76rem; }
     .badge {
       display: inline-flex; align-items: center; gap: 5px; padding: 4px 9px; border-radius: 999px;
-      font-size: 0.74rem; font-weight: 700; white-space: nowrap;
+      font-size: 0.73rem; font-weight: 700; white-space: nowrap;
     }
     .badge--pending { background: #fffbeb; color: #b45309; }
     .badge--active { background: #ecfdf5; color: #047857; }
     .badge--rejected { background: #fef2f2; color: #b91c1c; }
+    .badge--info { background: var(--accent-soft); color: var(--accent-dark); }
     .row-actions { display: flex; gap: 6px; flex-wrap: nowrap; }
 
+    .section-title { font-size: 1.06rem; margin-bottom: 5px; }
+    .section-sub { font-size: 0.84rem; color: var(--muted); margin-bottom: 16px; }
+
     .form-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
-    .empty-row { text-align: center; color: var(--muted); padding: 32px 12px; }
+    .form-grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+    .empty-row { text-align: center; color: var(--muted); padding: 28px 12px; }
+
+    .sql-hint {
+      background: #f0f9ff; border: 1px solid #bae6fd; color: #0c4a6e;
+      border-radius: 12px; padding: 14px 16px; font-size: 0.84rem; margin-bottom: 16px;
+    }
 
     @media (max-width: 820px) {
       .kpi-grid { grid-template-columns: repeat(2, 1fr); }
-      .form-grid { grid-template-columns: 1fr; }
+      .form-grid, .form-grid-3 { grid-template-columns: 1fr; }
     }
   </style>
 </head>
@@ -207,7 +229,7 @@
     <!-- ADMIN LOGIN -->
     <section class="card login-box" id="adminLoginSection">
       <h1>ადმინისტრატორის შესვლა</h1>
-      <p class="sub">შეიყვანე ადმინისტრატორის ელ. ფოსტა და პაროლი შეკვეთების დასადასტურებლად.</p>
+      <p class="sub">შეიყვანე ადმინისტრატორის ელ. ფოსტა და პაროლი შეკვეთებისა და კურსების სამართავად.</p>
       <form id="adminLoginForm" novalidate>
         <label class="field">
           <span>ელ. ფოსტა</span>
@@ -246,7 +268,8 @@
       <div class="tabs-bar" role="tablist">
         <button class="tab-btn is-active" type="button" data-admin-tab="orders">შეკვეთები და დადასტურება</button>
         <button class="tab-btn" type="button" data-admin-tab="grant">+ ხელით წვდომის გახსნა</button>
-        <button class="tab-btn" type="button" data-admin-tab="videos">ვიდეო-ბმულების მართვა</button>
+        <button class="tab-btn" type="button" data-admin-tab="courses">კურსების მართვა</button>
+        <button class="tab-btn" type="button" data-admin-tab="lessons">გაკვეთილები და ვიდეოები</button>
       </div>
 
       <!-- TAB 1: ORDERS -->
@@ -286,8 +309,8 @@
 
       <!-- TAB 2: MANUAL GRANT -->
       <div class="card" id="tabGrant" hidden>
-        <h2 style="font-size: 1.08rem; margin-bottom: 6px;">ხელით წვდომის გახსნა (აქტიური შეკვეთის დამატება)</h2>
-        <p style="font-size: 0.85rem; color: var(--muted); margin-bottom: 18px;">
+        <h2 class="section-title">ხელით წვდომის გახსნა (აქტიური შეკვეთის დამატება)</h2>
+        <p class="section-sub">
           გამოიყენე მაშინ, როცა სტუდენტმა ან კორპორაციულმა კლიენტმა პირდაპირ გადმორიცხვით გადაიხადა. მითითებულ ელ. ფოსტაზე კურსი მომენტალურად გაიხსნება.
         </p>
         <form id="manualGrantForm" novalidate>
@@ -326,84 +349,197 @@
         </form>
       </div>
 
-      <!-- TAB 3: PROTECTED VIDEOS -->
-      <div class="card" id="tabVideos" hidden>
-        <h2 style="font-size: 1.08rem; margin-bottom: 6px;">დაცული ვიდეოგაკვეთილების ბმულები</h2>
-        <p style="font-size: 0.85rem; color: var(--muted); margin-bottom: 18px;">
-          აქ შენახული Bunny Stream / Cloudflare Stream / Vimeo Private embed ბმულები ხელმისაწვდომია <strong>მხოლოდ</strong> აქტიური წვდომის მქონე სტუდენტებისთვის (დაცულია Postgres RLS-ით).
-        </p>
-        <form id="videoLinkForm" novalidate>
-          <div class="form-grid">
-            <label class="field">
-              <span>კურსი</span>
-              <select id="videoCourseSelect" required></select>
-            </label>
-            <label class="field">
-              <span>მოდული / გაკვეთილი</span>
-              <select id="videoLessonSelect" required></select>
-            </label>
+      <!-- TAB 3: COURSES MANAGER -->
+      <div id="tabCourses" hidden>
+        <div class="sql-hint" id="coursesSqlHint" hidden>
+          <strong>შენიშვნა:</strong> კურსებისა და გაკვეთილების დინამიკური მენეჯერის გასააქტიურებლად Supabase SQL Editor-ში გაუშვი ფაილი <code>supabase-courses-lessons.sql</code>.
+        </div>
+
+        <div class="card">
+          <div class="toolbar">
+            <div>
+              <h2 class="section-title">ყველა კურსი</h2>
+              <p class="section-sub" style="margin-bottom:0;">აქ დამატებული ან შეცვლილი კურსები, ფასები და ფასდაკლებები ავტომატურად განახლდება მთავარ საიტზე.</p>
+            </div>
+            <button class="btn btn-primary btn-sm" id="newCourseBtn" type="button">+ ახალი კურსი</button>
           </div>
-          <label class="field">
-            <span>დაცული Embed URL (https://...)</span>
-            <input type="url" id="videoEmbedUrl" placeholder="https://iframe.mediadelivery.net/embed/..." required>
-          </label>
-          <button class="btn btn-primary" type="submit">ბმულის შენახვა</button>
-          <p class="status-msg" id="videoStatus" role="status" aria-live="polite"></p>
-        </form>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>№</th>
+                  <th>კურსის დასახელება</th>
+                  <th>ბეჯი / მეტა</th>
+                  <th>ფასი</th>
+                  <th>სტატუსი</th>
+                  <th>მოქმედება</th>
+                </tr>
+              </thead>
+              <tbody id="coursesTableBody">
+                <tr><td colspan="6" class="empty-row">იტვირთება კურსები...</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="card" id="courseFormCard">
+          <h2 class="section-title" id="courseFormHeading">ახალი კურსის დამატება</h2>
+          <p class="section-sub">შეავსე კურსის დეტალები — ფასდაკლების პროცენტი ავტომატურად დაითვლება ძველი და ახალი ფასის მიხედვით.</p>
+          <form id="courseEditorForm" novalidate>
+            <div class="form-grid">
+              <label class="field">
+                <span>კურსის სათაური *</span>
+                <input type="text" id="courseTitleInput" placeholder="მაგ. Python და მონაცემთა ავტომატიზაცია" required>
+              </label>
+              <label class="field">
+                <span>კურსის ID (ლათინური ასოებით, ტირეთი) *</span>
+                <input type="text" id="courseIdInput" placeholder="მაგ. python-automation" required>
+                <small>რედაქტირებისას ID უცვლელია, რომ შეკვეთები და გაკვეთილები არ დაიკარგოს.</small>
+              </label>
+              <label class="field">
+                <span>ბეჯი</span>
+                <input type="text" id="courseBadgeInput" placeholder="მაგ. ახალი კურსი · სერტიფიცირებული" value="ახალი კურსი">
+              </label>
+              <label class="field">
+                <span>ხანგრძლივობა და მოდულები (მეტა)</span>
+                <input type="text" id="courseMetaInput" placeholder="მაგ. 6 კვირა · 14 გაკვეთილი">
+              </label>
+            </div>
+
+            <label class="field">
+              <span>მოკლე აღწერა</span>
+              <textarea id="courseDescInput" placeholder="რას ისწავლის სტუდენტი ამ კურსზე..."></textarea>
+            </label>
+
+            <label class="field">
+              <span>მთავარი პუნქტები (თითო ხაზზე თითო, მაქს. 3–4)</span>
+              <textarea id="courseFeaturesInput" placeholder="პრაქტიკული ქეისები და პროექტები&#10;დაცული ვიდეო-სივრცე 24/7&#10;ორენოვანი სერტიფიკატი"></textarea>
+            </label>
+
+            <div class="form-grid-3">
+              <label class="field">
+                <span>ძველი ფასი (₾)</span>
+                <input type="number" id="courseOldPriceInput" min="0" step="1" value="790">
+              </label>
+              <label class="field">
+                <span>ახალი ფასი (₾) *</span>
+                <input type="number" id="coursePriceInput" min="0" step="1" value="149" required>
+              </label>
+              <label class="field">
+                <span>რიგითობა (სლაიდერში)</span>
+                <input type="number" id="courseOrderInput" min="1" step="1" value="6">
+              </label>
+            </div>
+
+            <label class="checkbox-field">
+              <input type="checkbox" id="coursePublishedInput" checked>
+              <span>გამოჩნდეს მთავარ საიტზე (გამოქვეყნებული)</span>
+            </label>
+
+            <div class="btn-row">
+              <button class="btn btn-primary" type="submit" id="saveCourseBtn">კურსის შენახვა</button>
+              <button class="btn btn-secondary" type="button" id="resetCourseFormBtn">გასუფთავება / ახალი</button>
+            </div>
+            <p class="status-msg" id="courseFormStatus" role="status" aria-live="polite"></p>
+          </form>
+        </div>
+      </div>
+
+      <!-- TAB 4: LESSONS & VIDEOS MANAGER -->
+      <div id="tabLessons" hidden>
+        <div class="sql-hint" id="lessonsSqlHint" hidden>
+          <strong>შენიშვნა:</strong> გაკვეთილების მენეჯერის გასააქტიურებლად Supabase SQL Editor-ში გაუშვი ფაილი <code>supabase-courses-lessons.sql</code>.
+        </div>
+
+        <div class="card">
+          <div class="toolbar">
+            <div>
+              <h2 class="section-title">კურსის გაკვეთილები და ვიდეოები</h2>
+              <p class="section-sub" style="margin-bottom:0;">აირჩიე კურსი და მართე გაკვეთილების სია, დაცული ვიდეო-ბმულები (Bunny Stream / Vimeo / YouTube) და PDF მასალები.</p>
+            </div>
+            <div class="search-box">
+              <select id="lessonsCourseSelect" aria-label="კურსის არჩევა"></select>
+              <button class="btn btn-primary btn-sm" id="newLessonBtn" type="button">+ ახალი გაკვეთილი</button>
+            </div>
+          </div>
+
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>№</th>
+                  <th>მოდული</th>
+                  <th>გაკვეთილის სათაური</th>
+                  <th>ვიდეო / მასალა</th>
+                  <th>მოქმედება</th>
+                </tr>
+              </thead>
+              <tbody id="lessonsTableBody">
+                <tr><td colspan="5" class="empty-row">იტვირთება გაკვეთილები...</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="card" id="lessonFormCard">
+          <h2 class="section-title" id="lessonFormHeading">ახალი გაკვეთილის დამატება</h2>
+          <p class="section-sub">ჩასვი დაცული ვიდეოს ბმული (Bunny Stream, Vimeo Private, Cloudflare Stream ან YouTube) — ბმულები ხელმისაწვდომია მხოლოდ აქტიური სტუდენტებისთვის.</p>
+          <form id="lessonEditorForm" novalidate>
+            <input type="hidden" id="lessonEditingId" value="">
+            <div class="form-grid-3">
+              <label class="field">
+                <span>რიგითი № *</span>
+                <input type="number" id="lessonSortInput" min="1" step="1" value="1" required>
+              </label>
+              <label class="field">
+                <span>მოდული / ხანგრძლივობა *</span>
+                <input type="text" id="lessonModuleInput" placeholder="მაგ. მოდული 04 · 28 წთ" required>
+              </label>
+              <label class="field">
+                <span>გაკვეთილის სათაური *</span>
+                <input type="text" id="lessonTitleInput" placeholder="მაგ. პრაქტიკული ქეისის გარჩევა" required>
+              </label>
+            </div>
+
+            <label class="field">
+              <span>გაკვეთილის მოკლე აღწერა</span>
+              <textarea id="lessonSummaryInput" placeholder="რა თემებს მოიცავს ეს გაკვეთილი..."></textarea>
+            </label>
+
+            <div class="form-grid">
+              <label class="field">
+                <span>დაცული ვიდეო Embed URL (https://...)</span>
+                <input type="url" id="lessonEmbedInput" placeholder="https://iframe.mediadelivery.net/embed/...">
+                <small>მუშაობს Bunny Stream, Vimeo, Cloudflare Stream და YouTube (ჩვეულებრივი YouTube ბმულიც ავტომატურად გადაიქცევა Embed-ზე).</small>
+              </label>
+              <label class="field">
+                <span>PDF / დავალების / მასალის ბმული (არასავალდებულო)</span>
+                <input type="url" id="lessonResourceInput" placeholder="https://drive.google.com/...">
+                <small>გამოჩნდება გაკვეთილის ქვემოთ ღილაკად „სასწავლო მასალა / დავალება“.</small>
+              </label>
+            </div>
+
+            <div class="btn-row">
+              <button class="btn btn-primary" type="submit" id="saveLessonBtn">გაკვეთილის შენახვა</button>
+              <button class="btn btn-secondary" type="button" id="resetLessonFormBtn">გასუფთავება / ახალი</button>
+            </div>
+            <p class="status-msg" id="lessonFormStatus" role="status" aria-live="polite"></p>
+          </form>
+        </div>
       </div>
     </section>
   </main>
 
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-  <script src="supabase-config.js?v=202640"></script>
+  <script src="supabase-config.js?v=202642"></script>
   <script>
-    const COURSES = {
-      "ai-automation": {
-        title: "AI და ბიზნესპროცესების ავტომატიზაცია",
-        price: 119,
-        lessons: [
-          { id: "ai-1", title: "მოდული 01 · AI ეკოსისტემა და პრომპტ-ინჟინერია" },
-          { id: "ai-2", title: "მოდული 02 · სამუშაო ნაკადების ავტომატიზაცია" },
-          { id: "ai-3", title: "მოდული 03 · AI ასისტენტების დანერგვა" }
-        ]
-      },
-      "sql-databases": {
-        title: "SQL და მონაცემთა ბაზების პრაქტიკული კურსი",
-        price: 71,
-        lessons: [
-          { id: "sql-1", title: "მოდული 01 · რელაციური ბაზები, SELECT და აგრეგაცია" },
-          { id: "sql-2", title: "მოდული 02 · JOIN-ები, Subqueries და CTE" },
-          { id: "sql-3", title: "მოდული 03 · Window Functions და რეპორტინგი" }
-        ]
-      },
-      "operational-risk": {
-        title: "საოპერაციო რისკების მართვა და შიდა კონტროლი",
-        price: 212,
-        lessons: [
-          { id: "risk-1", title: "მოდული 01 · საოპერაციო რისკები და RCSA" },
-          { id: "risk-2", title: "მოდული 02 · KRI და შიდა კონტროლი" },
-          { id: "risk-3", title: "მოდული 03 · BCP და აუდიტის მზადყოფნა" }
-        ]
-      },
-      "digital-marketing": {
-        title: "ციფრული მარკეტინგი, Meta/Google Ads & AI კონტენტი",
-        price: 158,
-        lessons: [
-          { id: "mkt-1", title: "მოდული 01 · ციფრული სტრატეგია და ძაბრი" },
-          { id: "mkt-2", title: "მოდული 02 · Meta Ads და Google Ads" },
-          { id: "mkt-3", title: "მოდული 03 · AI ვიზუალური და ვიდეო კონტენტი" }
-        ]
-      },
-      "data-analytics": {
-        title: "მონაცემთა ანალიტიკა, Power BI & AI რეპორტინგი",
-        price: 237,
-        lessons: [
-          { id: "data-1", title: "მოდული 01 · მონაცემთა გაწმენდა და მოდელირება" },
-          { id: "data-2", title: "მოდული 02 · Power BI ინტერაქტიული დაშბორდები" },
-          { id: "data-3", title: "მოდული 03 · AI რეპორტინგი და KPI ანალიტიკა" }
-        ]
-      }
-    };
+    const FALLBACK_COURSES = [
+      { id: "ai-automation", title: "AI და ბიზნესპროცესების ავტომატიზაცია", price_gel: 119, old_price_gel: 790, discount_label: "-85%", badge: "ყველაზე მოთხოვნადი", meta: "8 კვირა · 16 გაკვეთილი", sort_order: 1, is_published: true },
+      { id: "sql-databases", title: "SQL და მონაცემთა ბაზების პრაქტიკული კურსი", price_gel: 71, old_price_gel: 890, discount_label: "-92%", badge: "სერტიფიცირებული", meta: "6 კვირა · 14 გაკვეთილი", sort_order: 2, is_published: true },
+      { id: "operational-risk", title: "საოპერაციო რისკების მართვა და შიდა კონტროლი", price_gel: 212, old_price_gel: 850, discount_label: "-75%", badge: "პრაქტიკული", meta: "6 კვირა · 12 გაკვეთილი", sort_order: 3, is_published: true },
+      { id: "digital-marketing", title: "ციფრული მარკეტინგი, Meta/Google Ads & AI კონტენტი", price_gel: 148, old_price_gel: 740, discount_label: "-80%", badge: "განახლებული პროგრამა", meta: "8 კვირა · 18 გაკვეთილი", sort_order: 4, is_published: true },
+      { id: "data-analytics", title: "მონაცემთა ანალიტიკა, Power BI & AI რეპორტინგი", price_gel: 234, old_price_gel: 780, discount_label: "-70%", badge: "პოპულარული", meta: "6 კვირა · 14 გაკვეთილი", sort_order: 5, is_published: true }
+    ];
 
     const cfg = window.KEPLER_SUPABASE_CONFIG || {};
     const sb = (cfg.URL && cfg.ANON_KEY && cfg.URL.startsWith("https://") && window.supabase?.createClient)
@@ -419,18 +555,24 @@
     const adminEmailInput = document.getElementById("adminEmailInput");
     const adminPassInput = document.getElementById("adminPassInput");
     const adminLoginStatus = document.getElementById("adminLoginStatus");
+
     const ordersTableBody = document.getElementById("ordersTableBody");
     const orderSearchInput = document.getElementById("orderSearchInput");
     const refreshOrdersBtn = document.getElementById("refreshOrdersBtn");
     const grantCourse = document.getElementById("grantCourse");
     const grantAmount = document.getElementById("grantAmount");
-    const videoCourseSelect = document.getElementById("videoCourseSelect");
-    const videoLessonSelect = document.getElementById("videoLessonSelect");
-    const videoEmbedUrl = document.getElementById("videoEmbedUrl");
+
+    const coursesTableBody = document.getElementById("coursesTableBody");
+    const coursesSqlHint = document.getElementById("coursesSqlHint");
+    const lessonsSqlHint = document.getElementById("lessonsSqlHint");
+    const lessonsCourseSelect = document.getElementById("lessonsCourseSelect");
+    const lessonsTableBody = document.getElementById("lessonsTableBody");
 
     let allOrders = [];
+    let allCourses = [...FALLBACK_COURSES];
+    let allLessons = [];
     let activeStatusFilter = "all";
-    let savedVideoMap = {};
+    let editingCourseId = "";
 
     if (!sb) {
       setupBanner.hidden = false;
@@ -439,44 +581,71 @@
       document.getElementById("adminLoginBtn").disabled = true;
     }
 
-    function populateCourseSelects() {
-      [grantCourse, videoCourseSelect].forEach((sel) => {
+    function getCourseTitle(courseId) {
+      const found = allCourses.find((c) => c.id === courseId);
+      return found ? found.title : courseId;
+    }
+
+    function normalizeVideoUrl(raw) {
+      const url = String(raw || "").trim();
+      if (!url) return "";
+      /* Auto-convert YouTube watch / short links to embed format */
+      const ytWatch = url.match(/(?:youtube\.com\/watch\?v=|youtu\.be\/)([A-Za-z0-9_-]{6,})/);
+      if (ytWatch) return `https://www.youtube.com/embed/${ytWatch[1]}?rel=0&modestbranding=1`;
+      /* Auto-convert standard Vimeo URL to player embed format */
+      const vimeo = url.match(/^https?:\/\/(?:www\.)?vimeo\.com\/(\d+)/);
+      if (vimeo) return `https://player.vimeo.com/video/${vimeo[1]}`;
+      return url;
+    }
+
+    function slugifyId(text) {
+      const clean = String(text || "")
+        .toLowerCase()
+        .replace(/[^a-z0-9]+/g, "-")
+        .replace(/^-+|-+$/g, "");
+      return clean || `course-${Date.now().toString(36)}`;
+    }
+
+    function calcDiscountLabel(oldP, newP) {
+      const o = Number(oldP || 0);
+      const n = Number(newP || 0);
+      if (o > n && o > 0) {
+        return `-${Math.round(((o - n) / o) * 100)}%`;
+      }
+      return "";
+    }
+
+    function populateCourseDropdowns() {
+      const prevGrant = grantCourse?.value;
+      const prevLessons = lessonsCourseSelect?.value;
+
+      [grantCourse, lessonsCourseSelect].forEach((sel) => {
         if (!sel) return;
         sel.innerHTML = "";
-        Object.entries(COURSES).forEach(([id, c]) => {
+        allCourses.forEach((c) => {
           const opt = document.createElement("option");
-          opt.value = id;
-          opt.textContent = `${c.title} (${c.price} ₾)`;
+          opt.value = c.id;
+          opt.textContent = `${c.title} (${c.price_gel} ₾)`;
           sel.appendChild(opt);
         });
       });
-      syncVideoLessons();
-    }
 
-    function syncVideoLessons() {
-      const courseId = videoCourseSelect.value;
-      const lessons = COURSES[courseId]?.lessons || [];
-      videoLessonSelect.innerHTML = "";
-      lessons.forEach((l) => {
-        const opt = document.createElement("option");
-        opt.value = l.id;
-        opt.textContent = l.title;
-        videoLessonSelect.appendChild(opt);
-      });
-      syncCurrentVideoUrl();
-    }
+      if (prevGrant && allCourses.some((c) => c.id === prevGrant)) grantCourse.value = prevGrant;
+      if (prevLessons && allCourses.some((c) => c.id === prevLessons)) lessonsCourseSelect.value = prevLessons;
 
-    function syncCurrentVideoUrl() {
-      const key = `${videoCourseSelect.value}:${videoLessonSelect.value}`;
-      videoEmbedUrl.value = savedVideoMap[key] || "";
+      const selectedGrant = allCourses.find((c) => c.id === grantCourse?.value);
+      if (selectedGrant && grantAmount) grantAmount.value = selectedGrant.price_gel;
     }
 
     grantCourse?.addEventListener("change", () => {
-      const c = COURSES[grantCourse.value];
-      if (c) grantAmount.value = c.price;
+      const c = allCourses.find((item) => item.id === grantCourse.value);
+      if (c && grantAmount) grantAmount.value = c.price_gel;
     });
-    videoCourseSelect?.addEventListener("change", syncVideoLessons);
-    videoLessonSelect?.addEventListener("change", syncCurrentVideoUrl);
+
+    lessonsCourseSelect?.addEventListener("change", () => {
+      renderLessonsTable();
+      resetLessonForm();
+    });
 
     function formatDate(iso) {
       try {
@@ -511,7 +680,7 @@
       const filtered = allOrders.filter((o) => {
         if (activeStatusFilter !== "all" && o.status !== activeStatusFilter) return false;
         if (!q) return true;
-        return [o.order_code, o.buyer_name, o.buyer_email, o.buyer_phone, COURSES[o.course_id]?.title || o.course_id]
+        return [o.order_code, o.buyer_name, o.buyer_email, o.buyer_phone, getCourseTitle(o.course_id)]
           .some((v) => String(v || "").toLowerCase().includes(q));
       });
 
@@ -549,7 +718,7 @@
         tr.querySelector(".buyer-cell strong").textContent = order.buyer_name;
         tr.querySelector(".buyer-email").textContent = order.buyer_email;
         tr.querySelector(".buyer-phone").textContent = order.buyer_phone || "";
-        tr.querySelector(".course-title").textContent = COURSES[order.course_id]?.title || order.course_id;
+        tr.querySelector(".course-title").textContent = getCourseTitle(order.course_id);
 
         const actionsEl = tr.querySelector(".row-actions");
         if (order.status !== "active") {
@@ -573,21 +742,206 @@
       });
     }
 
+    function renderCoursesTable() {
+      if (!allCourses.length) {
+        coursesTableBody.innerHTML = '<tr><td colspan="6" class="empty-row">კურსები ჯერ არ არის დამატებული.</td></tr>';
+        return;
+      }
+      coursesTableBody.innerHTML = "";
+      allCourses.forEach((c) => {
+        const lessonCount = allLessons.filter((l) => l.course_id === c.id).length;
+        const tr = document.createElement("tr");
+        tr.innerHTML = `
+          <td><strong>${c.sort_order ?? "—"}</strong></td>
+          <td class="buyer-cell">
+            <strong></strong>
+            <small class="c-id"></small>
+          </td>
+          <td>
+            <span class="badge badge--info c-badge"></span><br>
+            <small style="color:var(--muted);" class="c-meta"></small>
+          </td>
+          <td style="white-space:nowrap;">
+            <strong>${c.price_gel} ₾</strong>
+            ${c.old_price_gel > c.price_gel ? `<small style="color:var(--muted); text-decoration:line-through; margin-left:4px;">${c.old_price_gel} ₾</small>` : ""}
+            ${c.discount_label ? `<br><span class="badge badge--pending">${c.discount_label}</span>` : ""}
+          </td>
+          <td>
+            <span class="badge ${c.is_published ? "badge--active" : "badge--rejected"}">${c.is_published ? "გამოქვეყნებული" : "დამალული"}</span>
+            <br><small style="color:var(--muted);">${lessonCount} გაკვეთილი</small>
+          </td>
+          <td><div class="row-actions"></div></td>
+        `;
+        tr.querySelector(".buyer-cell strong").textContent = c.title;
+        tr.querySelector(".c-id").textContent = `ID: ${c.id}`;
+        tr.querySelector(".c-badge").textContent = c.badge || "კურსი";
+        tr.querySelector(".c-meta").textContent = c.meta || "";
+
+        const actionsEl = tr.querySelector(".row-actions");
+        const editBtn = document.createElement("button");
+        editBtn.className = "btn btn-edit";
+        editBtn.type = "button";
+        editBtn.textContent = "რედაქტირება";
+        editBtn.addEventListener("click", () => loadCourseIntoForm(c));
+        actionsEl.appendChild(editBtn);
+
+        const lessonsBtn = document.createElement("button");
+        lessonsBtn.className = "btn btn-secondary btn-sm";
+        lessonsBtn.type = "button";
+        lessonsBtn.textContent = "გაკვეთილები";
+        lessonsBtn.addEventListener("click", () => {
+          lessonsCourseSelect.value = c.id;
+          switchAdminTab("lessons");
+          renderLessonsTable();
+          resetLessonForm();
+        });
+        actionsEl.appendChild(lessonsBtn);
+
+        const delBtn = document.createElement("button");
+        delBtn.className = "btn btn-reject";
+        delBtn.type = "button";
+        delBtn.textContent = "წაშლა";
+        delBtn.addEventListener("click", () => deleteCourse(c));
+        actionsEl.appendChild(delBtn);
+
+        coursesTableBody.appendChild(tr);
+      });
+    }
+
+    function loadCourseIntoForm(c) {
+      editingCourseId = c.id;
+      document.getElementById("courseFormHeading").textContent = `კურსის რედაქტირება: ${c.title}`;
+      document.getElementById("courseTitleInput").value = c.title || "";
+      const idInput = document.getElementById("courseIdInput");
+      idInput.value = c.id || "";
+      idInput.readOnly = true;
+      document.getElementById("courseBadgeInput").value = c.badge || "";
+      document.getElementById("courseMetaInput").value = c.meta || "";
+      document.getElementById("courseDescInput").value = c.description || "";
+      document.getElementById("courseFeaturesInput").value = Array.isArray(c.features) ? c.features.join("\n") : "";
+      document.getElementById("courseOldPriceInput").value = c.old_price_gel || 0;
+      document.getElementById("coursePriceInput").value = c.price_gel || 0;
+      document.getElementById("courseOrderInput").value = c.sort_order || 1;
+      document.getElementById("coursePublishedInput").checked = c.is_published !== false;
+      document.getElementById("courseFormStatus").textContent = "";
+      document.getElementById("courseFormCard").scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+
+    function resetCourseForm() {
+      editingCourseId = "";
+      document.getElementById("courseFormHeading").textContent = "ახალი კურსის დამატება";
+      document.getElementById("courseEditorForm").reset();
+      const idInput = document.getElementById("courseIdInput");
+      idInput.readOnly = false;
+      document.getElementById("courseBadgeInput").value = "ახალი კურსი";
+      document.getElementById("courseOrderInput").value = allCourses.length + 1;
+      document.getElementById("coursePublishedInput").checked = true;
+      document.getElementById("courseFormStatus").textContent = "";
+    }
+
+    function renderLessonsTable() {
+      const courseId = lessonsCourseSelect?.value;
+      const list = allLessons
+        .filter((l) => l.course_id === courseId)
+        .sort((a, b) => (a.sort_order || 0) - (b.sort_order || 0));
+
+      if (!list.length) {
+        lessonsTableBody.innerHTML = '<tr><td colspan="5" class="empty-row">ამ კურსზე გაკვეთილები ჯერ არ არის დამატებული. დაამატე ქვედა ფორმიდან.</td></tr>';
+        return;
+      }
+
+      lessonsTableBody.innerHTML = "";
+      list.forEach((lesson) => {
+        const tr = document.createElement("tr");
+        const hasVideo = Boolean(lesson.embed_url && lesson.embed_url.trim());
+        const hasResource = Boolean(lesson.resource_url && lesson.resource_url.trim());
+        tr.innerHTML = `
+          <td><strong>${lesson.sort_order}</strong></td>
+          <td style="white-space:nowrap; color:var(--accent-dark); font-weight:600;" class="l-mod"></td>
+          <td class="buyer-cell">
+            <strong></strong>
+            <small class="l-sum"></small>
+          </td>
+          <td>
+            <span class="badge ${hasVideo ? "badge--active" : "badge--pending"}">${hasVideo ? "✓ ვიდეო მიბმულია" : "ვიდეო არაა"}</span>
+            ${hasResource ? ' <span class="badge badge--info">📄 მასალა</span>' : ""}
+          </td>
+          <td><div class="row-actions"></div></td>
+        `;
+        tr.querySelector(".l-mod").textContent = lesson.module_label || `მოდული ${lesson.sort_order}`;
+        tr.querySelector(".buyer-cell strong").textContent = lesson.title;
+        tr.querySelector(".l-sum").textContent = lesson.summary || "";
+
+        const actionsEl = tr.querySelector(".row-actions");
+        const editBtn = document.createElement("button");
+        editBtn.className = "btn btn-edit";
+        editBtn.type = "button";
+        editBtn.textContent = "რედაქტირება";
+        editBtn.addEventListener("click", () => loadLessonIntoForm(lesson));
+        actionsEl.appendChild(editBtn);
+
+        const delBtn = document.createElement("button");
+        delBtn.className = "btn btn-reject";
+        delBtn.type = "button";
+        delBtn.textContent = "წაშლა";
+        delBtn.addEventListener("click", () => deleteLesson(lesson));
+        actionsEl.appendChild(delBtn);
+
+        lessonsTableBody.appendChild(tr);
+      });
+    }
+
+    function loadLessonIntoForm(lesson) {
+      document.getElementById("lessonEditingId").value = lesson.id;
+      document.getElementById("lessonFormHeading").textContent = `გაკვეთილის რედაქტირება: ${lesson.title}`;
+      document.getElementById("lessonSortInput").value = lesson.sort_order || 1;
+      document.getElementById("lessonModuleInput").value = lesson.module_label || "";
+      document.getElementById("lessonTitleInput").value = lesson.title || "";
+      document.getElementById("lessonSummaryInput").value = lesson.summary || "";
+      document.getElementById("lessonEmbedInput").value = lesson.embed_url || "";
+      document.getElementById("lessonResourceInput").value = lesson.resource_url || "";
+      document.getElementById("lessonFormStatus").textContent = "";
+      document.getElementById("lessonFormCard").scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+
+    function resetLessonForm() {
+      const courseId = lessonsCourseSelect?.value;
+      const list = allLessons.filter((l) => l.course_id === courseId);
+      const nextNum = list.length ? Math.max(...list.map((l) => Number(l.sort_order || 0))) + 1 : 1;
+      document.getElementById("lessonEditingId").value = "";
+      document.getElementById("lessonFormHeading").textContent = "ახალი გაკვეთილის დამატება";
+      document.getElementById("lessonEditorForm").reset();
+      document.getElementById("lessonSortInput").value = nextNum;
+      document.getElementById("lessonModuleInput").value = `მოდული ${String(nextNum).padStart(2, "0")} · 25 წთ`;
+      document.getElementById("lessonFormStatus").textContent = "";
+    }
+
     async function loadAdminData() {
       if (!sb) return;
       ordersTableBody.innerHTML = '<tr><td colspan="7" class="empty-row">იტვირთება...</td></tr>';
-      const [ordersRes, videosRes] = await Promise.all([
+      const [ordersRes, coursesRes, lessonsRes] = await Promise.all([
         sb.from("course_orders").select("*").order("created_at", { ascending: false }),
-        sb.from("course_videos").select("course_id, lesson_id, embed_url")
+        sb.from("courses").select("*").order("sort_order", { ascending: true }),
+        sb.from("course_lessons").select("*").order("sort_order", { ascending: true })
       ]);
+
       allOrders = ordersRes.data || [];
-      savedVideoMap = {};
-      (videosRes.data || []).forEach((row) => {
-        savedVideoMap[`${row.course_id}:${row.lesson_id}`] = row.embed_url;
-      });
-      syncCurrentVideoUrl();
+
+      const tablesMissing = Boolean(coursesRes.error || lessonsRes.error);
+      coursesSqlHint.hidden = !tablesMissing;
+      lessonsSqlHint.hidden = !tablesMissing;
+
+      allCourses = (!coursesRes.error && Array.isArray(coursesRes.data) && coursesRes.data.length)
+        ? coursesRes.data
+        : [...FALLBACK_COURSES];
+      allLessons = (!lessonsRes.error && Array.isArray(lessonsRes.data)) ? lessonsRes.data : [];
+
+      populateCourseDropdowns();
       renderKPIs();
       renderOrdersTable();
+      renderCoursesTable();
+      renderLessonsTable();
+      if (!document.getElementById("lessonEditingId").value) resetLessonForm();
     }
 
     async function updateOrderStatus(orderId, newStatus) {
@@ -602,6 +956,40 @@
         return;
       }
       await loadAdminData();
+    }
+
+    async function deleteCourse(course) {
+      if (!sb) return;
+      if (!confirm(`ნამდვილად გინდა კურსის „${course.title}“ და მისი ყველა გაკვეთილის წაშლა?`)) return;
+      const { error } = await sb.from("courses").delete().eq("id", course.id);
+      if (error) {
+        alert("წაშლა ვერ მოხერხდა: " + error.message);
+        return;
+      }
+      resetCourseForm();
+      await loadAdminData();
+    }
+
+    async function deleteLesson(lesson) {
+      if (!sb) return;
+      if (!confirm(`წავშალოთ გაკვეთილი „${lesson.title}“?`)) return;
+      const { error } = await sb.from("course_lessons").delete().eq("id", lesson.id);
+      if (error) {
+        alert("წაშლა ვერ მოხერხდა: " + error.message);
+        return;
+      }
+      resetLessonForm();
+      await loadAdminData();
+    }
+
+    function switchAdminTab(target) {
+      document.querySelectorAll("[data-admin-tab]").forEach((b) => {
+        b.classList.toggle("is-active", b.getAttribute("data-admin-tab") === target);
+      });
+      document.getElementById("tabOrders").hidden = target !== "orders";
+      document.getElementById("tabGrant").hidden = target !== "grant";
+      document.getElementById("tabCourses").hidden = target !== "courses";
+      document.getElementById("tabLessons").hidden = target !== "lessons";
     }
 
     async function verifyAndEnterAdmin(user) {
@@ -655,13 +1043,7 @@
     });
 
     document.querySelectorAll("[data-admin-tab]").forEach((btn) => {
-      btn.addEventListener("click", () => {
-        const target = btn.getAttribute("data-admin-tab");
-        document.querySelectorAll("[data-admin-tab]").forEach((b) => b.classList.toggle("is-active", b === btn));
-        document.getElementById("tabOrders").hidden = target !== "orders";
-        document.getElementById("tabGrant").hidden = target !== "grant";
-        document.getElementById("tabVideos").hidden = target !== "videos";
-      });
+      btn.addEventListener("click", () => switchAdminTab(btn.getAttribute("data-admin-tab")));
     });
 
     document.querySelectorAll("[data-status-filter]").forEach((btn) => {
@@ -674,6 +1056,117 @@
 
     orderSearchInput?.addEventListener("input", renderOrdersTable);
     refreshOrdersBtn?.addEventListener("click", loadAdminData);
+    document.getElementById("newCourseBtn")?.addEventListener("click", () => {
+      resetCourseForm();
+      document.getElementById("courseFormCard").scrollIntoView({ behavior: "smooth", block: "start" });
+    });
+    document.getElementById("resetCourseFormBtn")?.addEventListener("click", resetCourseForm);
+    document.getElementById("newLessonBtn")?.addEventListener("click", () => {
+      resetLessonForm();
+      document.getElementById("lessonFormCard").scrollIntoView({ behavior: "smooth", block: "start" });
+    });
+    document.getElementById("resetLessonFormBtn")?.addEventListener("click", resetLessonForm);
+
+    document.getElementById("courseEditorForm")?.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      if (!sb) return;
+      const statusEl = document.getElementById("courseFormStatus");
+      statusEl.classList.remove("error");
+
+      const title = document.getElementById("courseTitleInput").value.trim();
+      const rawId = document.getElementById("courseIdInput").value.trim();
+      const id = editingCourseId || slugifyId(rawId || title);
+      const badge = document.getElementById("courseBadgeInput").value.trim() || "ახალი კურსი";
+      const meta = document.getElementById("courseMetaInput").value.trim();
+      const description = document.getElementById("courseDescInput").value.trim();
+      const features = document.getElementById("courseFeaturesInput").value
+        .split("\n")
+        .map((s) => s.trim())
+        .filter(Boolean);
+      const oldPrice = Number(document.getElementById("courseOldPriceInput").value || 0);
+      const price = Number(document.getElementById("coursePriceInput").value || 0);
+      const sortOrder = Number(document.getElementById("courseOrderInput").value || 1);
+      const isPublished = document.getElementById("coursePublishedInput").checked;
+
+      if (title.length < 2) {
+        statusEl.textContent = "შეიყვანე კურსის დასახელება.";
+        statusEl.classList.add("error");
+        return;
+      }
+
+      statusEl.textContent = "ინახება კურსი...";
+      const { error } = await sb.from("courses").upsert({
+        id,
+        title,
+        badge,
+        meta,
+        description,
+        features,
+        old_price_gel: oldPrice,
+        price_gel: price,
+        discount_label: calcDiscountLabel(oldPrice, price),
+        sort_order: sortOrder,
+        is_published: isPublished,
+        updated_at: new Date().toISOString()
+      });
+
+      if (error) {
+        statusEl.textContent = "შეცდომა (დარწმუნდი, რომ supabase-courses-lessons.sql გაშვებულია): " + error.message;
+        statusEl.classList.add("error");
+        return;
+      }
+
+      statusEl.textContent = `კურსი „${title}“ წარმატებით შეინახა! ცვლილება უკვე აისახა საიტზე.`;
+      resetCourseForm();
+      await loadAdminData();
+    });
+
+    document.getElementById("lessonEditorForm")?.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      if (!sb) return;
+      const statusEl = document.getElementById("lessonFormStatus");
+      statusEl.classList.remove("error");
+
+      const courseId = lessonsCourseSelect.value;
+      const existingId = document.getElementById("lessonEditingId").value.trim();
+      const sortOrder = Number(document.getElementById("lessonSortInput").value || 1);
+      const moduleLabel = document.getElementById("lessonModuleInput").value.trim();
+      const title = document.getElementById("lessonTitleInput").value.trim();
+      const summary = document.getElementById("lessonSummaryInput").value.trim();
+      const embedUrl = normalizeVideoUrl(document.getElementById("lessonEmbedInput").value);
+      const resourceUrl = document.getElementById("lessonResourceInput").value.trim();
+
+      if (!courseId || title.length < 2) {
+        statusEl.textContent = "აირჩიე კურსი და შეიყვანე გაკვეთილის სათაური.";
+        statusEl.classList.add("error");
+        return;
+      }
+
+      const id = existingId || `${courseId}-l${Date.now().toString(36)}`;
+      statusEl.textContent = "ინახება გაკვეთილი...";
+
+      const { error } = await sb.from("course_lessons").upsert({
+        id,
+        course_id: courseId,
+        sort_order: sortOrder,
+        module_label: moduleLabel || `მოდული ${String(sortOrder).padStart(2, "0")}`,
+        title,
+        summary,
+        embed_url: embedUrl,
+        resource_url: resourceUrl,
+        updated_at: new Date().toISOString()
+      });
+
+      if (error) {
+        statusEl.textContent = "შეცდომა (დარწმუნდი, რომ supabase-courses-lessons.sql გაშვებულია): " + error.message;
+        statusEl.classList.add("error");
+        return;
+      }
+
+      statusEl.textContent = `გაკვეთილი „${title}“ წარმატებით შეინახა!`;
+      resetLessonForm();
+      await loadAdminData();
+    });
 
     document.getElementById("manualGrantForm")?.addEventListener("submit", async (e) => {
       e.preventDefault();
@@ -713,42 +1206,13 @@
         return;
       }
       e.target.reset();
-      grantAmount.value = COURSES[grantCourse.value]?.price || 119;
+      const c = allCourses.find((item) => item.id === grantCourse.value);
+      if (c) grantAmount.value = c.price_gel;
       statusEl.textContent = `წვდომა გაიხსნა! შეკვეთა #${code} დაემატა აქტიური სტატუსით (${email}).`;
       await loadAdminData();
     });
 
-    document.getElementById("videoLinkForm")?.addEventListener("submit", async (e) => {
-      e.preventDefault();
-      if (!sb) return;
-      const statusEl = document.getElementById("videoStatus");
-      statusEl.classList.remove("error");
-      const courseId = videoCourseSelect.value;
-      const lessonId = videoLessonSelect.value;
-      const url = videoEmbedUrl.value.trim();
-
-      if (!url.startsWith("https://")) {
-        statusEl.textContent = "გთხოვ, ჩასვი ვალიდური https:// ბმული.";
-        statusEl.classList.add("error");
-        return;
-      }
-      statusEl.textContent = "ინახება...";
-      const { error } = await sb.from("course_videos").upsert({
-        course_id: courseId,
-        lesson_id: lessonId,
-        embed_url: url,
-        updated_at: new Date().toISOString()
-      });
-      if (error) {
-        statusEl.textContent = "შეცდომა: " + error.message;
-        statusEl.classList.add("error");
-        return;
-      }
-      savedVideoMap[`${courseId}:${lessonId}`] = url;
-      statusEl.textContent = "დაცული ვიდეო-ბმული წარმატებით შეინახა!";
-    });
-
-    populateCourseSelects();
+    populateCourseDropdowns();
 
     if (sb) {
       sb.auth.getSession().then(({ data }) => {

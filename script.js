@@ -243,13 +243,11 @@ const CONFIG = {
   const dotsWrap = document.getElementById("coursesDots");
 
   if (!track) return;
-  const items = Array.from(track.querySelectorAll(".course-card"));
-  if (!items.length) return;
 
   let autoTimer = null;
 
   function getStepWidth() {
-    const first = items[0];
+    const first = track.querySelector(".course-card");
     if (!first) return track.clientWidth;
     const style = window.getComputedStyle(track);
     const gap = parseFloat(style.columnGap || style.gap || "16") || 16;
@@ -338,6 +336,12 @@ const CONFIG = {
     buildDots();
     syncSliderUI();
   });
+
+  window.refreshKeplerCoursesSlider = () => {
+    buildDots();
+    syncSliderUI();
+    restartAuto();
+  };
 
   buildDots();
   syncSliderUI();
@@ -526,6 +530,7 @@ const cabinetWatermark = document.getElementById("cabinetWatermark");
 const cabinetLessonMeta = document.getElementById("cabinetLessonMeta");
 const cabinetLessonTitle = document.getElementById("cabinetLessonTitle");
 const cabinetLessonSummary = document.getElementById("cabinetLessonSummary");
+const cabinetLessonResource = document.getElementById("cabinetLessonResource");
 const cabinetLessonCompleteBtn = document.getElementById("cabinetLessonCompleteBtn");
 const cabinetForgotBtn = document.getElementById("cabinetForgotBtn");
 const cabinetAdminLink = document.getElementById("cabinetAdminLink");
@@ -548,19 +553,107 @@ function isSupabaseEnabled() {
   return Boolean(getSupabaseClient());
 }
 
+async function syncCoursesCatalogFromSupabase() {
+  const sb = getSupabaseClient();
+  if (!sb) return;
+  try {
+    const { data, error } = await sb
+      .from("courses")
+      .select("*")
+      .eq("is_published", true)
+      .order("sort_order", { ascending: true });
+    if (error || !Array.isArray(data) || !data.length) return;
+
+    const updatedCatalog = {};
+    data.forEach((row) => {
+      const existing = CONFIG.COURSES[row.id];
+      updatedCatalog[row.id] = {
+        id: row.id,
+        title: row.title,
+        badge: row.badge || "კურსი",
+        meta: row.meta || "",
+        description: row.description || "",
+        features: Array.isArray(row.features) ? row.features : [],
+        price: Number(row.price_gel || 0),
+        oldPrice: Number(row.old_price_gel || 0),
+        discount: row.discount_label || "",
+        lessons: existing?.lessons || []
+      };
+    });
+    CONFIG.COURSES = updatedCatalog;
+
+    const grid = document.getElementById("coursesGrid");
+    if (!grid) return;
+    const en = isEnLang();
+    grid.innerHTML = "";
+
+    data.forEach((row, idx) => {
+      const price = Number(row.price_gel || 0);
+      const oldPrice = Number(row.old_price_gel || 0);
+      const monthly = Math.max(1, Math.ceil(price / 12));
+      const badgeClass = idx === 0 ? "badge-popular" : idx === 3 ? "badge-new" : "badge-pro";
+      const features = Array.isArray(row.features) ? row.features : [];
+
+      const card = document.createElement("article");
+      card.className = "course-card reveal in-view";
+      card.innerHTML = `
+        <div class="course-top">
+          <span class="course-badge ${badgeClass}"></span>
+          <span class="course-meta"></span>
+        </div>
+        <h3></h3>
+        <p class="course-desc"></p>
+        <ul class="course-features"></ul>
+        <div class="course-pricing">
+          <div>
+            <div class="price-row">
+              <span class="course-price">${price} ₾</span>
+              ${oldPrice > price ? `<span class="course-price-old">${oldPrice} ₾</span>` : ""}
+              ${row.discount_label ? `<span class="discount-tag">${row.discount_label}</span>` : ""}
+            </div>
+            <span class="course-installment">${en ? `From ${monthly} ₾/mo with 0% installments (BOG / TBC)` : `0% განვადებით ${monthly} ₾/თვე-დან (BOG / TBC)`}</span>
+          </div>
+          <button class="btn btn-primary" type="button" data-buy-course="">
+            <span>${en ? "Buy / Installments" : "ყიდვა / განვადება"}</span> <span class="btn-arrow">→</span>
+          </button>
+        </div>
+      `;
+      card.querySelector(".course-badge").textContent = row.badge || "კურსი";
+      card.querySelector(".course-meta").textContent = row.meta || "";
+      card.querySelector("h3").textContent = row.title;
+      card.querySelector(".course-desc").textContent = row.description || "";
+      const ul = card.querySelector(".course-features");
+      features.forEach((f) => {
+        const li = document.createElement("li");
+        li.textContent = f;
+        ul.appendChild(li);
+      });
+      card.querySelector("[data-buy-course]").setAttribute("data-buy-course", row.id);
+      grid.appendChild(card);
+    });
+
+    if (typeof window.refreshKeplerCoursesSlider === "function") {
+      window.refreshKeplerCoursesSlider();
+    }
+  } catch (_) { /* keep static fallback on error */ }
+}
+
 async function loadCloudAccount(user) {
   const sb = getSupabaseClient();
   if (!sb || !user || !user.email) return null;
   const email = user.email.trim().toLowerCase();
 
-  const [profileRes, ordersRes, progressRes, videosRes] = await Promise.all([
+  await syncCoursesCatalogFromSupabase();
+
+  const [profileRes, ordersRes, progressRes, videosRes, lessonsRes] = await Promise.all([
     sb.from("profiles").select("full_name, is_admin").eq("id", user.id).maybeSingle(),
     sb.from("course_orders")
       .select("id, order_code, course_id, buyer_name, buyer_email, buyer_phone, payment_method, installment_months, amount_gel, status, created_at, activated_at")
       .eq("buyer_email", email)
       .order("created_at", { ascending: false }),
     sb.from("lesson_progress").select("course_id, lesson_id").eq("user_id", user.id),
-    sb.from("course_videos").select("course_id, lesson_id, embed_url")
+    sb.from("course_videos").select("course_id, lesson_id, embed_url"),
+    sb.from("course_lessons").select("*").order("sort_order", { ascending: true })
   ]);
 
   const enrollments = (ordersRes.data || [])
@@ -590,6 +683,28 @@ async function loadCloudAccount(user) {
     if (row.embed_url) videoUrls[`${row.course_id}:${row.lesson_id}`] = row.embed_url;
   });
 
+  /* Hydrate dynamic lessons per course from protected course_lessons table */
+  if (!lessonsRes.error && Array.isArray(lessonsRes.data) && lessonsRes.data.length) {
+    const grouped = {};
+    lessonsRes.data.forEach((row) => {
+      if (!grouped[row.course_id]) grouped[row.course_id] = [];
+      grouped[row.course_id].push({
+        id: row.id,
+        module: row.module_label || `მოდული ${row.sort_order}`,
+        title: row.title,
+        summary: row.summary || "",
+        embedUrl: row.embed_url || videoUrls[`${row.course_id}:${row.id}`] || "",
+        resourceUrl: row.resource_url || ""
+      });
+      if (row.embed_url) videoUrls[`${row.course_id}:${row.id}`] = row.embed_url;
+    });
+    Object.entries(grouped).forEach(([courseId, list]) => {
+      if (CONFIG.COURSES[courseId]) {
+        CONFIG.COURSES[courseId].lessons = list;
+      }
+    });
+  }
+
   return {
     id: user.id,
     email,
@@ -599,6 +714,10 @@ async function loadCloudAccount(user) {
     completedLessons,
     videoUrls
   };
+}
+
+if (isSupabaseEnabled()) {
+  syncCoursesCatalogFromSupabase();
 }
 
 /* Local storage repository (designed to swap cleanly to Supabase / Backend API later) */
@@ -1069,6 +1188,17 @@ function renderCabinetLesson(course, lesson) {
   if (cabinetLessonTitle) cabinetLessonTitle.textContent = lesson.title;
   if (cabinetLessonSummary) cabinetLessonSummary.textContent = lesson.summary;
 
+  if (cabinetLessonResource) {
+    if (lesson.resourceUrl && /^https?:\/\//i.test(lesson.resourceUrl)) {
+      cabinetLessonResource.href = lesson.resourceUrl;
+      cabinetLessonResource.textContent = en ? "📄 Course Material / Assignment ↗" : "📄 სასწავლო მასალა / დავალება ↗";
+      cabinetLessonResource.hidden = false;
+    } else {
+      cabinetLessonResource.hidden = true;
+      cabinetLessonResource.href = "#";
+    }
+  }
+
   if (cabinetLessonCompleteBtn) {
     cabinetLessonCompleteBtn.classList.toggle("is-done", isDone);
     cabinetLessonCompleteBtn.textContent = isDone
@@ -1150,7 +1280,24 @@ function renderCabinetCourse(courseId) {
     });
   }
 
-  renderCabinetLesson(course, course.lessons[0]);
+  if (course.lessons && course.lessons.length) {
+    renderCabinetLesson(course, course.lessons[0]);
+  } else {
+    cabinetState.activeLessonId = "";
+    if (cabinetLessonMeta) cabinetLessonMeta.textContent = course.title;
+    if (cabinetLessonTitle) cabinetLessonTitle.textContent = en ? "Lessons coming soon" : "გაკვეთილები მალე დაემატება";
+    if (cabinetLessonSummary) {
+      cabinetLessonSummary.textContent = en
+        ? "Course lessons are being uploaded by the instructor."
+        : "კურსის ვიდეოგაკვეთილები მალე გამოჩნდება ამ სივრცეში.";
+    }
+    if (cabinetVideoFrame) {
+      cabinetVideoFrame.src = "";
+      cabinetVideoFrame.hidden = true;
+    }
+    if (cabinetPlayerPlaceholder) cabinetPlayerPlaceholder.hidden = false;
+    if (cabinetLessonResource) cabinetLessonResource.hidden = true;
+  }
 }
 
 function openCabinetCoursePlayer(courseId) {
@@ -1763,8 +1910,9 @@ function closeCheckoutModal() {
   document.body.classList.remove("modal-open");
 }
 
-document.querySelectorAll("[data-buy-course]").forEach((btn) => {
-  btn.addEventListener("click", () => openCheckoutModal(btn.getAttribute("data-buy-course")));
+document.addEventListener("click", (e) => {
+  const buyBtn = e.target.closest("[data-buy-course]");
+  if (buyBtn) openCheckoutModal(buyBtn.getAttribute("data-buy-course"));
 });
 
 checkoutClose?.addEventListener("click", closeCheckoutModal);

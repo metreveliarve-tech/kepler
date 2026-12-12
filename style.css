@@ -689,6 +689,8 @@ img, svg { display: block; max-width: 100%; }
 .cabinet-lesson-meta { font-size: 0.8rem; font-weight: 700; color: var(--accent-dark); margin-bottom: 4px; }
 .cabinet-lesson-details h4 { font-size: 1.12rem; margin-bottom: 6px; }
 .cabinet-lesson-details p { font-size: 0.9rem; color: var(--muted); }
+.cabinet-resource-link { margin-top: 12px; display: inline-flex; }
+.cabinet-resource-link[hidden] { display: none; }
 
 .cabinet-sidebar {
   background: var(--bg-alt); border: 1px solid var(--border);
