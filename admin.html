@@ -123,14 +123,18 @@
     .status-msg.error { color: #dc2626; }
 
     .kpi-grid {
-      display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px;
+      display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 12px;
       margin-bottom: 22px;
     }
     .kpi-card {
-      background: #ffffff; border: 1px solid var(--border); border-radius: 14px; padding: 16px 18px;
+      background: #ffffff; border: 1px solid var(--border); border-radius: 14px; padding: 15px 16px;
+      transition: border-color .15s, box-shadow .15s;
     }
-    .kpi-card span { display: block; font-size: 0.78rem; color: var(--muted); font-weight: 600; }
-    .kpi-card strong { display: block; font-family: var(--font-en); font-size: 1.55rem; font-weight: 800; margin-top: 4px; }
+    .kpi-card--clickable { cursor: pointer; }
+    .kpi-card--clickable:hover { border-color: var(--primary); box-shadow: 0 4px 16px rgba(0, 173, 238, 0.12); }
+    .kpi-card span { display: block; font-size: 0.76rem; color: var(--muted); font-weight: 600; }
+    .kpi-card strong { display: block; font-family: var(--font-en); font-size: 1.48rem; font-weight: 800; margin-top: 4px; }
+    .kpi-card--users strong { color: var(--accent-dark); }
     .kpi-card--pending strong { color: #d97706; }
     .kpi-card--active strong { color: #059669; }
 
@@ -180,7 +184,69 @@
     .badge--active { background: #ecfdf5; color: #047857; }
     .badge--rejected { background: #fef2f2; color: #b91c1c; }
     .badge--info { background: var(--accent-soft); color: var(--accent-dark); }
+    .badge--free { background: #f3e8ff; color: #7e22ce; }
+    .badge--neutral { background: #f1f5f9; color: #475569; }
     .row-actions { display: flex; gap: 6px; flex-wrap: nowrap; }
+
+    .mini-progress { min-width: 120px; }
+    .mini-progress-head {
+      display: flex; justify-content: space-between; font-size: 0.74rem; font-weight: 700; color: var(--text-soft);
+      margin-bottom: 4px;
+    }
+    .mini-progress-bar {
+      width: 100%; height: 6px; border-radius: 999px; background: #e8eef4; overflow: hidden;
+    }
+    .mini-progress-fill {
+      height: 100%; border-radius: 999px; background: var(--primary); transition: width .25s;
+    }
+
+    .admin-modal {
+      position: fixed; inset: 0; z-index: 100;
+      display: flex; align-items: center; justify-content: center; padding: 18px;
+    }
+    .admin-modal-backdrop {
+      position: absolute; inset: 0; background: rgba(15, 28, 46, 0.52);
+      -webkit-backdrop-filter: blur(4px); backdrop-filter: blur(4px);
+    }
+    .admin-modal-dialog {
+      position: relative; z-index: 1; width: min(780px, 100%); max-height: calc(100vh - 36px);
+      overflow-y: auto; background: #ffffff; border-radius: 18px; padding: 24px;
+      border: 1px solid var(--border); box-shadow: 0 24px 60px rgba(15, 28, 46, 0.22);
+      display: flex; flex-direction: column; gap: 16px;
+    }
+    .admin-modal-head {
+      display: flex; justify-content: space-between; align-items: flex-start; gap: 12px;
+      padding-bottom: 12px; border-bottom: 1px solid var(--border);
+    }
+    .admin-modal-head h3 { font-size: 1.15rem; }
+    .admin-modal-head p { font-size: 0.82rem; color: var(--muted); margin-top: 2px; }
+    .user-summary-strip {
+      display: flex; flex-wrap: wrap; gap: 8px 18px; padding: 12px 14px;
+      border-radius: 12px; background: var(--bg); border: 1px solid var(--border);
+      font-size: 0.82rem; color: var(--text-soft);
+    }
+    .user-summary-strip strong { color: var(--text); }
+    .progress-course-box {
+      border: 1px solid var(--border-strong); border-radius: 14px; padding: 16px;
+      background: #ffffff; display: flex; flex-direction: column; gap: 12px;
+    }
+    .progress-course-top {
+      display: flex; justify-content: space-between; align-items: flex-start; flex-wrap: wrap; gap: 8px;
+    }
+    .progress-course-top h4 { font-size: 0.96rem; color: var(--text); }
+    .progress-lessons-list {
+      display: flex; flex-direction: column; gap: 6px;
+    }
+    .progress-lesson-row {
+      display: flex; justify-content: space-between; align-items: center; gap: 10px;
+      padding: 8px 11px; border-radius: 9px; background: var(--bg); border: 1px solid var(--border);
+      font-size: 0.81rem;
+    }
+    .progress-lesson-row.is-done {
+      background: #ecfdf5; border-color: #a7f3d0; color: #065f46;
+    }
+    .progress-lesson-row small { color: var(--muted); font-size: 0.74rem; white-space: nowrap; }
+    .progress-lesson-row.is-done small { color: #047857; font-weight: 600; }
 
     .section-title { font-size: 1.06rem; margin-bottom: 5px; }
     .section-sub { font-size: 0.84rem; color: var(--muted); margin-bottom: 16px; }
@@ -247,6 +313,10 @@
     <!-- ADMIN DASHBOARD -->
     <section id="adminDashboard" hidden>
       <div class="kpi-grid">
+        <div class="kpi-card kpi-card--users kpi-card--clickable" id="kpiUsersCard" title="მომხმარებლების სიაზე გადასვლა">
+          <span>რეგისტრირებული იუზერები</span>
+          <strong id="kpiUsers">0</strong>
+        </div>
         <div class="kpi-card">
           <span>სულ შეკვეთები</span>
           <strong id="kpiTotal">0</strong>
@@ -267,6 +337,7 @@
 
       <div class="tabs-bar" role="tablist">
         <button class="tab-btn is-active" type="button" data-admin-tab="orders">შეკვეთები და დადასტურება</button>
+        <button class="tab-btn" type="button" data-admin-tab="users">მომხმარებლები და პროგრესი</button>
         <button class="tab-btn" type="button" data-admin-tab="grant">+ ხელით წვდომის გახსნა</button>
         <button class="tab-btn" type="button" data-admin-tab="courses">კურსების მართვა</button>
         <button class="tab-btn" type="button" data-admin-tab="lessons">გაკვეთილები და ვიდეოები</button>
@@ -307,6 +378,44 @@
         </div>
       </div>
 
+      <!-- TAB 1.5: REGISTERED USERS & COURSE PROGRESS -->
+      <div class="card" id="tabUsers" hidden>
+        <div class="sql-hint" id="usersSqlHint" hidden>
+          <strong>შენიშვნა:</strong> ყველა რეგისტრირებული მომხმარებლის სანახავად Supabase SQL Editor-ში გაუშვი ფაილი <code>supabase-users-overview.sql</code>.
+        </div>
+
+        <div class="toolbar">
+          <div class="filter-pills">
+            <button class="filter-pill is-active" type="button" data-user-filter="all">ყველა (<span id="usersCountAll">0</span>)</button>
+            <button class="filter-pill" type="button" data-user-filter="paid">ფასიანი კურსით</button>
+            <button class="filter-pill" type="button" data-user-filter="free">უფასო კურსით</button>
+            <button class="filter-pill" type="button" data-user-filter="none">კურსის გარეშე</button>
+          </div>
+          <div class="search-box">
+            <input type="search" id="userSearchInput" placeholder="ძებნა: სახელი, ელ. ფოსტა...">
+            <button class="btn btn-secondary btn-sm" id="refreshUsersBtn" type="button">↻ განახლება</button>
+          </div>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>მომხმარებელი</th>
+                <th>რეგისტრაცია / ბოლო შესვლა</th>
+                <th>ფასიანი კურსები</th>
+                <th>უფასო კურსები</th>
+                <th>სწავლის პროგრესი</th>
+                <th>მოქმედება</th>
+              </tr>
+            </thead>
+            <tbody id="usersTableBody">
+              <tr><td colspan="6" class="empty-row">იტვირთება მომხმარებლები...</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
       <!-- TAB 2: MANUAL GRANT -->
       <div class="card" id="tabGrant" hidden>
         <h2 class="section-title">ხელით წვდომის გახსნა (აქტიური შეკვეთის დამატება)</h2>
@@ -337,6 +446,7 @@
                 <option value="card">ბარათით / გადმორიცხვით</option>
                 <option value="bog_installment">საქართველოს ბანკის განვადება (BOG)</option>
                 <option value="tbc_installment">თიბისი ბანკის განვადება (TBC)</option>
+                <option value="free">უფასო წვდომა (0 ₾)</option>
               </select>
             </label>
             <label class="field">
@@ -530,6 +640,25 @@
     </section>
   </main>
 
+  <!-- USER COURSE PROGRESS MODAL -->
+  <div class="admin-modal" id="userProgressModal" role="dialog" aria-modal="true" hidden>
+    <div class="admin-modal-backdrop" id="userProgressBackdrop"></div>
+    <div class="admin-modal-dialog">
+      <div class="admin-modal-head">
+        <div>
+          <h3 id="progressModalName">მომხმარებლის პროგრესი</h3>
+          <p id="progressModalEmail">email@example.com</p>
+        </div>
+        <button class="btn btn-secondary btn-sm" id="progressModalClose" type="button">✕ დახურვა</button>
+      </div>
+      <div class="user-summary-strip" id="progressModalSummary"></div>
+      <div id="progressModalBody" style="display:flex; flex-direction:column; gap:12px;"></div>
+      <div class="btn-row" style="justify-content:flex-end; padding-top:6px; border-top:1px solid var(--border);">
+        <button class="btn btn-primary btn-sm" id="progressModalGrantBtn" type="button">+ ამ მომხმარებელზე კურსის გახსნა</button>
+      </div>
+    </div>
+  </div>
+
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script src="supabase-config.js?v=202642"></script>
   <script>
@@ -565,14 +694,24 @@
     const coursesTableBody = document.getElementById("coursesTableBody");
     const coursesSqlHint = document.getElementById("coursesSqlHint");
     const lessonsSqlHint = document.getElementById("lessonsSqlHint");
+    const usersSqlHint = document.getElementById("usersSqlHint");
+    const usersTableBody = document.getElementById("usersTableBody");
+    const userSearchInput = document.getElementById("userSearchInput");
+    const refreshUsersBtn = document.getElementById("refreshUsersBtn");
     const lessonsCourseSelect = document.getElementById("lessonsCourseSelect");
     const lessonsTableBody = document.getElementById("lessonsTableBody");
+    const grantPayment = document.getElementById("grantPayment");
+    const userProgressModal = document.getElementById("userProgressModal");
 
     let allOrders = [];
+    let allUsers = [];
+    let allProgress = [];
     let allCourses = [...FALLBACK_COURSES];
     let allLessons = [];
     let activeStatusFilter = "all";
+    let activeUserFilter = "all";
     let editingCourseId = "";
+    let activeProgressUser = null;
 
     if (!sb) {
       setupBanner.hidden = false;
@@ -638,8 +777,21 @@
     }
 
     grantCourse?.addEventListener("change", () => {
+      if (grantPayment?.value === "free") {
+        grantAmount.value = 0;
+        return;
+      }
       const c = allCourses.find((item) => item.id === grantCourse.value);
       if (c && grantAmount) grantAmount.value = c.price_gel;
+    });
+
+    grantPayment?.addEventListener("change", () => {
+      if (grantPayment.value === "free") {
+        grantAmount.value = 0;
+      } else {
+        const c = allCourses.find((item) => item.id === grantCourse.value);
+        if (c && grantAmount) grantAmount.value = c.price_gel;
+      }
     });
 
     lessonsCourseSelect?.addEventListener("change", () => {
@@ -659,9 +811,248 @@
     }
 
     function formatMethod(m, months) {
+      if (m === "free") return "უფასო წვდომა";
       if (m === "bog_installment") return `BOG განვადება (${months || 12} თვე)`;
       if (m === "tbc_installment") return `TBC განვადება (${months || 12} თვე)`;
       return "ბარათით გადახდა";
+    }
+
+    function isFreeOrder(order) {
+      return order.payment_method === "free" || Number(order.amount_gel || 0) <= 0;
+    }
+
+    function getUserStats(user) {
+      const email = String(user.email || "").trim().toLowerCase();
+      const userOrders = allOrders.filter(
+        (o) => String(o.buyer_email || "").trim().toLowerCase() === email && o.status !== "rejected"
+      );
+      const activeOrders = userOrders.filter((o) => o.status === "active");
+      const pendingOrders = userOrders.filter((o) => o.status === "pending");
+
+      /* Deduplicate by course_id for accurate paid / free counts */
+      const activeByCourse = new Map();
+      activeOrders.forEach((o) => {
+        if (!activeByCourse.has(o.course_id)) activeByCourse.set(o.course_id, o);
+      });
+      const uniqueActive = Array.from(activeByCourse.values());
+      const paidCourses = uniqueActive.filter((o) => !isFreeOrder(o));
+      const freeCourses = uniqueActive.filter((o) => isFreeOrder(o));
+
+      const userProgressRows = allProgress.filter((p) => p.user_id === user.user_id);
+      let totalLessons = 0;
+      let doneLessons = 0;
+
+      uniqueActive.forEach((o) => {
+        const courseLessons = allLessons.filter((l) => l.course_id === o.course_id);
+        const lessonIds = new Set(courseLessons.map((l) => l.id));
+        const courseDone = userProgressRows.filter((p) => p.course_id === o.course_id && (!lessonIds.size || lessonIds.has(p.lesson_id))).length;
+        totalLessons += courseLessons.length || 3;
+        doneLessons += Math.min(courseDone, courseLessons.length || 3);
+      });
+
+      const pct = totalLessons > 0 ? Math.round((doneLessons / totalLessons) * 100) : 0;
+
+      return {
+        userOrders,
+        uniqueActive,
+        pendingOrders,
+        paidCount: paidCourses.length,
+        freeCount: freeCourses.length,
+        doneLessons,
+        totalLessons,
+        pct,
+        userProgressRows
+      };
+    }
+
+    function renderUsersTable() {
+      const countAllEl = document.getElementById("usersCountAll");
+      if (countAllEl) countAllEl.textContent = allUsers.length;
+
+      const q = (userSearchInput?.value || "").trim().toLowerCase();
+      const filtered = allUsers.filter((u) => {
+        const stats = getUserStats(u);
+        if (activeUserFilter === "paid" && stats.paidCount === 0) return false;
+        if (activeUserFilter === "free" && stats.freeCount === 0) return false;
+        if (activeUserFilter === "none" && (stats.paidCount > 0 || stats.freeCount > 0)) return false;
+        if (!q) return true;
+        return [u.full_name, u.email].some((v) => String(v || "").toLowerCase().includes(q));
+      });
+
+      if (!filtered.length) {
+        usersTableBody.innerHTML = '<tr><td colspan="6" class="empty-row">მომხმარებლები ვერ მოიძებნა.</td></tr>';
+        return;
+      }
+
+      usersTableBody.innerHTML = "";
+      filtered.forEach((user) => {
+        const stats = getUserStats(user);
+        const tr = document.createElement("tr");
+        tr.innerHTML = `
+          <td class="buyer-cell">
+            <strong class="u-name"></strong>
+            <small class="u-email"></small>
+          </td>
+          <td style="white-space:nowrap; font-size:0.78rem; color:var(--muted);">
+            რეგ: <strong style="color:var(--text);">${formatDate(user.created_at)}</strong><br>
+            ბოლო: ${user.last_sign_in_at ? formatDate(user.last_sign_in_at) : "—"}
+          </td>
+          <td>
+            <span class="badge ${stats.paidCount > 0 ? "badge--active" : "badge--neutral"}">${stats.paidCount} ფასიანი</span>
+            ${stats.pendingOrders.length ? `<br><span class="badge badge--pending" style="margin-top:4px;">+${stats.pendingOrders.length} მოლოდინში</span>` : ""}
+          </td>
+          <td>
+            <span class="badge ${stats.freeCount > 0 ? "badge--free" : "badge--neutral"}">${stats.freeCount} უფასო</span>
+          </td>
+          <td>
+            ${stats.uniqueActive.length > 0 ? `
+              <div class="mini-progress">
+                <div class="mini-progress-head">
+                  <span>${stats.doneLessons}/${stats.totalLessons} გაკვ.</span>
+                  <span>${stats.pct}%</span>
+                </div>
+                <div class="mini-progress-bar">
+                  <div class="mini-progress-fill" style="width:${stats.pct}%"></div>
+                </div>
+              </div>
+            ` : '<span style="color:var(--muted); font-size:0.78rem;">—</span>'}
+          </td>
+          <td><div class="row-actions"></div></td>
+        `;
+
+        const nameEl = tr.querySelector(".u-name");
+        nameEl.textContent = user.full_name || user.email;
+        if (user.is_admin) {
+          const adm = document.createElement("span");
+          adm.className = "badge badge--info";
+          adm.style.marginLeft = "6px";
+          adm.textContent = "ADMIN";
+          nameEl.appendChild(adm);
+        }
+        tr.querySelector(".u-email").textContent = user.email;
+
+        const actionsEl = tr.querySelector(".row-actions");
+        const progBtn = document.createElement("button");
+        progBtn.type = "button";
+        progBtn.className = "btn btn-edit";
+        progBtn.textContent = "პროგრესი →";
+        progBtn.addEventListener("click", () => openUserProgressModal(user));
+        actionsEl.appendChild(progBtn);
+
+        const grantBtn = document.createElement("button");
+        grantBtn.type = "button";
+        grantBtn.className = "btn btn-secondary btn-sm";
+        grantBtn.textContent = "+ კურსი";
+        grantBtn.addEventListener("click", () => jumpToGrantForUser(user));
+        actionsEl.appendChild(grantBtn);
+
+        usersTableBody.appendChild(tr);
+      });
+    }
+
+    function jumpToGrantForUser(user) {
+      closeUserProgressModal();
+      document.getElementById("grantName").value = user.full_name || "";
+      document.getElementById("grantEmail").value = user.email || "";
+      switchAdminTab("grant");
+      document.getElementById("grantCourse")?.focus();
+    }
+
+    function openUserProgressModal(user) {
+      activeProgressUser = user;
+      const stats = getUserStats(user);
+      document.getElementById("progressModalName").textContent = user.full_name || user.email;
+      document.getElementById("progressModalEmail").textContent = user.email;
+      document.getElementById("progressModalSummary").innerHTML = `
+        <span>რეგისტრაცია: <strong>${formatDate(user.created_at)}</strong></span>
+        <span>ფასიანი კურსი: <strong>${stats.paidCount}</strong></span>
+        <span>უფასო კურსი: <strong>${stats.freeCount}</strong></span>
+        <span>საერთო პროგრესი: <strong>${stats.doneLessons}/${stats.totalLessons} (${stats.pct}%)</strong></span>
+      `;
+
+      const body = document.getElementById("progressModalBody");
+      body.innerHTML = "";
+
+      if (!stats.userOrders.length) {
+        body.innerHTML = '<div class="empty-row" style="border:1px dashed var(--border-strong); border-radius:12px;">ამ მომხმარებელს ჯერ არ აქვს ფასიანი ან უფასო კურსი. შეგიძლია დაუმატო ქვედა ღილაკით.</div>';
+      } else {
+        stats.userOrders.forEach((order) => {
+          const isFree = isFreeOrder(order);
+          const isPending = order.status !== "active";
+          const courseLessons = allLessons
+            .filter((l) => l.course_id === order.course_id)
+            .sort((a, b) => (a.sort_order || 0) - (b.sort_order || 0));
+          const progressMap = new Map();
+          stats.userProgressRows
+            .filter((p) => p.course_id === order.course_id)
+            .forEach((p) => progressMap.set(p.lesson_id, p.completed_at));
+
+          const total = courseLessons.length;
+          const done = courseLessons.filter((l) => progressMap.has(l.id)).length;
+          const pct = total > 0 ? Math.round((done / total) * 100) : 0;
+
+          const box = document.createElement("div");
+          box.className = "progress-course-box";
+
+          const top = document.createElement("div");
+          top.className = "progress-course-top";
+          top.innerHTML = `
+            <div>
+              <h4 class="pc-title"></h4>
+              <small style="color:var(--muted);">შეკვეთა #${order.order_code} · ${formatDate(order.created_at)} · ${formatMethod(order.payment_method, order.installment_months)}</small>
+            </div>
+            <div style="display:flex; gap:6px; flex-wrap:wrap;">
+              <span class="badge ${isFree ? "badge--free" : "badge--info"}">${isFree ? "უფასო (0 ₾)" : `ფასიანი (${order.amount_gel} ₾)`}</span>
+              <span class="badge ${isPending ? "badge--pending" : "badge--active"}">${isPending ? "მოლოდინში" : "აქტიური"}</span>
+            </div>
+          `;
+          top.querySelector(".pc-title").textContent = getCourseTitle(order.course_id);
+          box.appendChild(top);
+
+          if (!isPending) {
+            const prog = document.createElement("div");
+            prog.className = "mini-progress";
+            prog.innerHTML = `
+              <div class="mini-progress-head">
+                <span>გავლილი გაკვეთილები: ${done} / ${total}</span>
+                <span>${pct}%</span>
+              </div>
+              <div class="mini-progress-bar">
+                <div class="mini-progress-fill" style="width:${pct}%"></div>
+              </div>
+            `;
+            box.appendChild(prog);
+
+            const listEl = document.createElement("div");
+            listEl.className = "progress-lessons-list";
+            if (!courseLessons.length) {
+              listEl.innerHTML = '<small style="color:var(--muted);">ამ კურსზე გაკვეთილები ჯერ არ არის დამატებული.</small>';
+            } else {
+              courseLessons.forEach((lesson) => {
+                const completedAt = progressMap.get(lesson.id);
+                const row = document.createElement("div");
+                row.className = `progress-lesson-row${completedAt ? " is-done" : ""}`;
+                const left = document.createElement("span");
+                left.textContent = `${completedAt ? "✓" : "○"} ${lesson.module_label ? lesson.module_label + " — " : ""}${lesson.title}`;
+                const right = document.createElement("small");
+                right.textContent = completedAt ? `გავლილია · ${formatDate(completedAt)}` : "გასავლელია";
+                row.append(left, right);
+                listEl.appendChild(row);
+              });
+            }
+            box.appendChild(listEl);
+          }
+
+          body.appendChild(box);
+        });
+      }
+
+      userProgressModal.hidden = false;
+    }
+
+    function closeUserProgressModal() {
+      userProgressModal.hidden = true;
+      activeProgressUser = null;
     }
 
     function renderKPIs() {
@@ -669,6 +1060,7 @@
       const pending = allOrders.filter((o) => o.status === "pending").length;
       const activeList = allOrders.filter((o) => o.status === "active");
       const revenue = activeList.reduce((sum, o) => sum + Number(o.amount_gel || 0), 0);
+      document.getElementById("kpiUsers").textContent = allUsers.length;
       document.getElementById("kpiTotal").textContent = total;
       document.getElementById("kpiPending").textContent = pending;
       document.getElementById("kpiActive").textContent = activeList.length;
@@ -919,18 +1311,23 @@
     async function loadAdminData() {
       if (!sb) return;
       ordersTableBody.innerHTML = '<tr><td colspan="7" class="empty-row">იტვირთება...</td></tr>';
-      const [ordersRes, coursesRes, lessonsRes] = await Promise.all([
+      const [ordersRes, coursesRes, lessonsRes, usersRes, progressRes] = await Promise.all([
         sb.from("course_orders").select("*").order("created_at", { ascending: false }),
         sb.from("courses").select("*").order("sort_order", { ascending: true }),
-        sb.from("course_lessons").select("*").order("sort_order", { ascending: true })
+        sb.from("course_lessons").select("*").order("sort_order", { ascending: true }),
+        sb.rpc("admin_get_users_overview"),
+        sb.from("lesson_progress").select("user_id, course_id, lesson_id, completed_at")
       ]);
 
       allOrders = ordersRes.data || [];
+      allProgress = (!progressRes.error && Array.isArray(progressRes.data)) ? progressRes.data : [];
 
       const tablesMissing = Boolean(coursesRes.error || lessonsRes.error);
       coursesSqlHint.hidden = !tablesMissing;
       lessonsSqlHint.hidden = !tablesMissing;
+      if (usersSqlHint) usersSqlHint.hidden = !usersRes.error;
 
+      allUsers = (!usersRes.error && Array.isArray(usersRes.data)) ? usersRes.data : [];
       allCourses = (!coursesRes.error && Array.isArray(coursesRes.data) && coursesRes.data.length)
         ? coursesRes.data
         : [...FALLBACK_COURSES];
@@ -939,6 +1336,7 @@
       populateCourseDropdowns();
       renderKPIs();
       renderOrdersTable();
+      renderUsersTable();
       renderCoursesTable();
       renderLessonsTable();
       if (!document.getElementById("lessonEditingId").value) resetLessonForm();
@@ -987,6 +1385,7 @@
         b.classList.toggle("is-active", b.getAttribute("data-admin-tab") === target);
       });
       document.getElementById("tabOrders").hidden = target !== "orders";
+      document.getElementById("tabUsers").hidden = target !== "users";
       document.getElementById("tabGrant").hidden = target !== "grant";
       document.getElementById("tabCourses").hidden = target !== "courses";
       document.getElementById("tabLessons").hidden = target !== "lessons";
@@ -1063,6 +1462,27 @@
 
     orderSearchInput?.addEventListener("input", renderOrdersTable);
     refreshOrdersBtn?.addEventListener("click", loadAdminData);
+
+    document.getElementById("kpiUsersCard")?.addEventListener("click", () => switchAdminTab("users"));
+    document.querySelectorAll("[data-user-filter]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        activeUserFilter = btn.getAttribute("data-user-filter");
+        document.querySelectorAll("[data-user-filter]").forEach((b) => b.classList.toggle("is-active", b === btn));
+        renderUsersTable();
+      });
+    });
+    userSearchInput?.addEventListener("input", renderUsersTable);
+    refreshUsersBtn?.addEventListener("click", loadAdminData);
+    document.getElementById("progressModalClose")?.addEventListener("click", closeUserProgressModal);
+    document.getElementById("userProgressBackdrop")?.addEventListener("click", closeUserProgressModal);
+    document.getElementById("progressModalGrantBtn")?.addEventListener("click", () => {
+      if (activeProgressUser) jumpToGrantForUser(activeProgressUser);
+    });
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape" && userProgressModal && !userProgressModal.hidden) {
+        closeUserProgressModal();
+      }
+    });
     document.getElementById("newCourseBtn")?.addEventListener("click", () => {
       resetCourseForm();
       document.getElementById("courseFormCard").scrollIntoView({ behavior: "smooth", block: "start" });
